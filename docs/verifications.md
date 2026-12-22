@@ -109,11 +109,11 @@ Bordeaux, Vannes, Vézelay et Ajain ne renvoient aucune zone, aucun document et 
 
 ---
 
-## Ce que je propose de changer dans le cahier des charges
+## Ce qui a changé dans le cahier des charges
 
-Rien n'est modifié sans votre accord.
+Changements validés et appliqués le 22 décembre 2026 (version 1.1).
 
-| Partie | Aujourd'hui | Proposition | Pourquoi |
+| Partie | Avant | Maintenant | Pourquoi |
 |---|---|---|---|
 | 6 | Papier : 2 exemplaires | 2 dossiers complets, **plus 2 exemplaires supplémentaires de DPC1 et de DPC2** | Bordereau du Cerfa |
 | 8 | Codes DP1, DP2… | Codes DPC1, DPC2… sur les pièces | Imprimés sur le formulaire, qui demande de les reporter |
@@ -131,4 +131,3 @@ Rien n'est modifié sans votre accord.
 1. **20 photos** : 10 pour des pergolas, 5 pour des abris, 5 pour des clims, sans visage ni plaque, avec les dimensions d'une ouverture ou des repères au sol. À joindre à la conversation. Elles iront dans `essais/fichiers/`, qui n'est pas versionné.
 2. **Le comparatif d'IA** : un accord pour environ 5 $ et une clé Vercel AI Gateway, par le formulaire sécurisé.
 3. **La page de test** : éditeur, contact, hébergeur, et votre feu vert avant toute mise en ligne.
-4. **Un oui ou un non** sur le tableau de changements ci-dessus.

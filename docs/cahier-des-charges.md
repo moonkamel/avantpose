@@ -1,6 +1,6 @@
 # Avant-Pose, cahier des charges
 
-Version 1, 22 décembre 2026. À valider avant d'écrire du code.
+Version 1.1, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`.
 
 Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les parties 7 à 18 servent à le construire. La partie 21 liste ce que je n'ai pas pu vérifier.
 
@@ -145,7 +145,7 @@ Le réseau peut manquer dans un jardin : le brouillon et les photos sont gardés
 **La marche à suivre pour déposer**
 - En ligne : le service de la commune, ou le service national AD'AU sur service-public.gouv.fr. À Paris, c'est la seule voie.
 - Par e-mail ou formulaire de contact, si la commune l'accepte.
-- Sur papier : recommandé avec accusé de réception ou guichet, en 2 exemplaires.
+- Sur papier : recommandé avec accusé de réception ou guichet : 2 dossiers complets, plus 2 exemplaires supplémentaires du plan de situation (DPC1) et du plan de masse (DPC2).
 - L'application affiche les coordonnées de la mairie et garde la date de dépôt.
 
 ### Seul, en tant que particulier
@@ -218,7 +218,7 @@ Les fiches sont sur `https://www.service-public.gouv.fr/particuliers/vosdroits/`
 
 ## 8. Les pièces du dossier
 
-D'après la notice officielle 51434. Les codes affichés (DP1, DP2…) sont configurables : plusieurs sites disent que le formulaire imprimé utilise DPC1, DPC2…, à lire sur le PDF en phase 0.
+D'après la notice officielle 51434. Le formulaire 16702*03 imprime les codes DPC1, DPC2… et demande de les reporter sur chaque pièce : ce sont eux qui figurent sur les pièces. Ils restent configurables. Dans ce cahier, « DP1 » désigne la pièce DPC1, et ainsi de suite.
 
 | Pièce | Quand la mairie l'exige | Pergola | Abri | Clim |
 |---|---|---|---|---|
@@ -228,14 +228,14 @@ D'après la notice officielle 51434. Les codes affichés (DP1, DP2…) sont conf
 | DP3 Coupe | Profil du terrain modifié | non | non, sauf terrassement : hors offre à l'ouverture | non |
 | DP4 Façades et toitures | Si modifiées. État actuel et état futur | oui | oui, celles de l'abri | oui |
 | DP6 Insertion | Visible de l'espace public, ou secteur protégé | oui | oui | oui |
-| DP7 Photo proche | En principe toujours | oui | oui | oui |
-| DP8 Photo lointaine | En principe toujours | oui | oui | oui |
+| DP7 Photo proche | Visible de l'espace public, ou secteur protégé | oui | oui | oui |
+| DP8 Photo lointaine | Visible de l'espace public, ou secteur protégé | oui | oui | oui |
 | Notice | Facultative ici, une page : matériaux, teintes, implantation | oui | oui | oui |
 | Mandat | Quand le poseur dépose ou échange pour le client | oui | oui | oui |
 
 DP5 ne sert que si DP4 ne suffit pas à montrer l'aspect extérieur, DP11 seulement en secteur protégé.
 
-On joint DP6 et la notice même quand elles ne sont pas exigées : elles ne coûtent rien et évitent une demande de complément.
+On joint DP6, DP7, DP8 et la notice même quand elles ne sont pas exigées : elles ne coûtent rien et évitent une demande de complément. La case DPC11 du bordereau reste vide : cette notice-là ne concerne que les secteurs protégés.
 
 ---
 
@@ -250,7 +250,7 @@ On joint DP6 et la notice même quand elles ne sont pas exigées : elles ne coû
 - Cartouche : pièce, adresse, parcelles, échelle et règle graphique, nord, date, nom ou logo du poseur, mention « établi d'après les cotes fournies par le déclarant ».
 - Aucun texte ne chevauche un autre texte ou une cote. À vérifier sur le plus petit et le plus grand projet de chaque type.
 
-**DP1.** Carte IGN entre 1/5 000 et 1/25 000, terrain repéré, nord, échelle, points de vue des photos avec leur angle, mention de la source.
+**DP1.** Carte IGN au 1/5 000 par défaut, jusqu'au 1/25 000, demandée à 200 points par pouce (à 300, les noms de rues sont illisibles), terrain repéré, nord, échelle, points de vue des photos avec leur angle, mention de la source.
 
 **DP2.** Limites et surface du terrain, parcelles voisines en gris, rue, bâtiments existants, projet avec longueur, largeur et hauteur, distances aux deux limites les plus proches et à la maison si l'ouvrage est isolé, arbres gardés ou supprimés, points de vue DP7 et DP8 avec leur angle.
 
@@ -264,7 +264,8 @@ On joint DP6 et la notice même quand elles ne sont pas exigées : elles ne coû
 
 - Formulaire : `https://www.formulaires.service-public.gouv.fr/gf/cerfa_16702.do`. Version 16702*03, en vigueur le 22 décembre 2026.
 - À enregistrer dans `ressources/cerfa/` avec sa date de téléchargement et son empreinte.
-- Phase 0 : lister les champs du PDF. S'ils se remplissent, on les remplit (la bibliothèque sait conserver les formulaires administratifs de type XFA). Sinon, on écrit le texte par-dessus, à des positions rangées dans un fichier.
+- Le PDF se remplit : 386 champs ordinaires, ni chiffrés ni XFA, listés dans `essais/cerfa-champs.json`. Trois pièges : aplatir seulement un fichier enregistré puis relu, sinon le lieu et la date disparaissent ; fixer la taille du texte de la description ; redessiner la coche de DPC1.
+- Trois parcelles au maximum sur le formulaire. Au-delà, il faut l'annexe « Références cadastrales complémentaires ».
 - Une table de correspondance « champ du formulaire, donnée du dossier », séparée du code.
 - Ce qu'on ne sait pas reste vide et apparaît dans une liste « à compléter ». On n'invente jamais une case.
 - Données à prévoir : identité et naissance du déclarant, coordonnées, accord pour recevoir les courriers par e-mail, adresse du terrain, références cadastrales de toutes les parcelles et surface, nature des travaux, description courte, surfaces avant et après, résidence principale ou non, date, lieu, signature. Liste à caler sur le PDF.
@@ -277,8 +278,8 @@ On joint DP6 et la notice même quand elles ne sont pas exigées : elles ne coû
 
 La taille et la position viennent de la géométrie, jamais de l'IA.
 
-1. L'utilisateur touche quatre points dont on connaît les distances réelles.
-   - Pergola accolée, clim : les quatre coins d'une porte ou d'une fenêtre du mur, déjà mesurée à l'étape façade.
+1. L'utilisateur touche quatre points dont on connaît les distances réelles, avec une loupe sous le doigt : un point mal placé fausse la taille de plus de 25 % dans les pires cas.
+   - Pergola accolée, clim : les quatre coins de la plus grande porte ou fenêtre du mur, déjà mesurée à l'étape façade.
    - Abri, ouvrage isolé : quatre repères posés au sol à ses coins avant la photo (un pot, une chaise, un trait de craie).
 2. Avec ces points et la focale lue dans la photo (26 mm par défaut si l'information manque), on calcule la position de l'appareil et on affiche l'ouvrage en 3D, à la bonne taille et au bon endroit. Un réglage fin reste possible au doigt.
 3. Cette première version est déjà utilisable. Elle ne coûte rien et reste disponible quoi qu'il arrive.
@@ -293,22 +294,29 @@ La taille et la position viennent de la géométrie, jamais de l'IA.
 
 ## 12. Les données publiques
 
-Les six premières ont répondu correctement les 21 et 22 décembre 2026.
+Toutes ont répondu correctement les 21 et 22 décembre 2026.
 
 | Besoin | Appel | Ce qu'on lit |
 |---|---|---|
 | Adresse | `https://data.geopf.fr/geocodage/search?q=…&limit=5` | `label`, `postcode`, `citycode`, `x`, `y` (Lambert-93), coordonnées GPS |
 | Parcelle | `https://apicarto.ign.fr/api/cadastre/parcelle?geom={"type":"Point","coordinates":[lon,lat]}` | contour (GPS), `section`, `numero`, `idu`, `contenance` (m²), `code_insee` |
 | Zone du PLU | `https://apicarto.ign.fr/api/gpu/zone-urba?geom=…` | `typezone`, `libelle`, `libelong`, `partition`, `gpu_doc_id`, `nomfic` |
-| Secteurs protégés | `https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom=…&categorie=AC1` (monuments, testé), puis `AC2` (sites), `AC3` (réserves naturelles) et `AC4` (sites patrimoniaux), à tester | `suptype`, `typeass`, `nomsuplitt` |
+| Secteurs protégés | `https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom=…&categorie=AC1` (monuments, testé), puis `AC2` (sites), `AC3` (réserves naturelles) et `AC4` (sites patrimoniaux), testés. Toujours interroger les quatre | `suptype`, `typeass`, `nomsuplitt` |
 | Altitude | `https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=…&lat=…&resource=ign_rge_alti_wld&zonly=false` | `z` |
-| Bâtiments | `https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=50&BBOX=xmin,ymin,xmax,ymax,EPSG:2154` | contour, `hauteur`, altitudes |
-| Fond de carte du plan de situation | Images de `data.geopf.fr` (WMS ou WMTS) | À tester en phase 0 |
-| Coordonnées de la mairie | Annuaire de l'administration | À tester en phase 0 |
+| Contour des bâtiments | Même appel que la ligne suivante, avec `TYPENAMES=CADASTRALPARCELS.PARCELLAIRE_EXPRESS:batiment` | contour, cohérent avec les parcelles |
+| Hauteur des bâtiments | `https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=50&BBOX=xmin,ymin,xmax,ymax,EPSG:2154` | `hauteur`, altitudes. Pas le contour |
+| Fond de carte du plan de situation | WMS `https://data.geopf.fr/wms-r/wms`, couche `GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2`, `CRS=EPSG:2154` | image à l'échelle, testée |
+| Commune sans PLU | `https://apicarto.ign.fr/api/gpu/municipality?insee=…` | `is_rnu` |
+| Coordonnées de la mairie | `https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records`, par code de commune | adresse, e-mail, téléphone, horaires. Une commune fusionnée renvoie aussi ses mairies déléguées |
+| Monuments historiques | data.gouv.fr, « Immeubles protégés au titre des Monuments Historiques », copié chez nous chaque mois | position, commune, type de protection |
 
 **Règlement du PLU** : `https://data.geopf.fr/annexes/gpu/documents/{partition}/{gpu_doc_id}/{nomfic}`. Pour une des communes testées, ce fichier n'était qu'une note renvoyant ailleurs : toujours proposer aussi le lien vers le Géoportail de l'urbanisme.
 
-**Le piège des secteurs protégés.** Une réponse vide veut dire « rien de publié ici », pas « rien de protégé » : toutes les servitudes ne sont pas forcément en ligne. Deuxième contrôle à prévoir : la liste nationale des monuments historiques. S'il y en a un à moins de 500 m, on demande une vérification manuelle. L'écran dit « aucun secteur protégé trouvé dans les données publiées », jamais « vous n'êtes pas en secteur protégé ».
+**Le piège des secteurs protégés.** Une réponse vide veut dire « rien de publié ici », pas « rien de protégé » : toutes les servitudes ne sont pas forcément en ligne. En phase 0, 3 monuments sur 90 ne ressortaient pas. Deuxième contrôle obligatoire : la liste nationale des monuments historiques. S'il y en a un à moins de 500 m, ou un sans position dans la commune, on demande une vérification manuelle. L'écran dit « aucun secteur protégé trouvé dans les données publiées », jamais « vous n'êtes pas en secteur protégé ».
+
+**Le piège de la zone vide.** Bordeaux, Vannes, Vézelay et Ajain ne renvoient aucune zone sans être « sans PLU ». Zone vide et `is_rnu` faux : l'écran dit « zone non publiée, à vérifier en mairie ».
+
+**Le piège des deux cartes.** Une distance ne se calcule jamais entre un bâtiment de l'IGN et une limite du cadastre : l'écart dépasse 1 m une fois sur huit.
 
 **Précautions**
 - Appels depuis le serveur, 8 secondes maximum, deux nouvelles tentatives, réponses gardées 30 jours.
@@ -486,7 +494,6 @@ L'offre gratuite de Supabase se met en pause après 7 jours de faible activité.
 | Les poseurs ne paient pas | Test : 3 inscrits ou moins sur 100 contactés | Particuliers d'abord, ou l'autre piste gardée en réserve (factures impayées) |
 | Un plan est faux | Écart entre plan et mesure sur place | Cotes confirmées par une personne, assurance, correction immédiate |
 | La mairie demande des compléments | 2 dossiers réels sur 5 ou plus, par notre faute | On n'ouvre pas avant d'avoir corrigé |
-| Le Cerfa ne se remplit pas | Phase 0 | Texte posé par-dessus |
 | La signature à l'écran est refusée | Dossiers réels de la phase 2 | Signature sur papier, le reste ne change pas |
 | Une règle change | Vérification mensuelle, date sur chaque règle | Mise à jour d'un seul fichier |
 | Un service public tombe | Alerte | Réponses gardées 30 jours, saisie manuelle |
@@ -510,11 +517,11 @@ L'offre gratuite de Supabase se met en pause après 7 jours de faible activité.
 
 ## 21. Ce que je n'ai pas vérifié
 
-- Si le PDF du Cerfa 16702*03 se remplit automatiquement, et les codes de pièces qu'il affiche.
-- L'export des cartes IGN en image et l'annuaire des mairies : je les connais, je ne les ai pas testés.
+- L'affichage du Cerfa rempli dans Adobe Acrobat, et l'impression des plans mesurée à la règle.
 - Si les mairies acceptent une signature tracée à l'écran.
 - Si les modèles d'image respectent bien une zone à modifier.
-- Si les secteurs protégés sont tous publiés en ligne, et la liste nationale des monuments historiques comme deuxième contrôle.
+- La précision du bord des périmètres de protection. On sait seulement que 3 monuments sur 90 manquent.
+- La méthode des quatre points sur de vraies photos : elle n'est testée qu'en simulation.
 - La fonction de rétractation en ligne, obligatoire d'après mes connaissances pour les contrats conclus en ligne avec des particuliers depuis juin 2026.
 - Que les poseurs font aujourd'hui ces dossiers eux-mêmes et que cela leur coûte du temps. C'est l'hypothèse centrale : la page de test est là pour ça.
 - Les seuils gratuits de Resend et de PostHog, la commission Stripe, le prix d'une assurance.
