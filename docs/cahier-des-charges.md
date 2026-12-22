@@ -27,7 +27,7 @@ Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les partie
 
 | Sujet | Mon choix | Pourquoi | Si tu changes |
 |---|---|---|---|
-| Nom | Avant-Pose | avantpose.fr et avantpose.com étaient libres le 22 décembre. Reste la recherche INPI. | Rechercher-remplacer dans la page et les textes |
+| Nom | Avant-Pose | avantpose.fr et avantpose.com étaient libres le 22 décembre. Recherche INPI encore à faire à la main : le 22 décembre, la base a refusé la consultation automatique. À comparer surtout avec « Avant / Après® » (avantapres.fr), service en ligne de déclaration préalable au nom proche. | Rechercher-remplacer dans la page et les textes |
 | Prix poseur | 79 € HT par mois, 10 dossiers compris, 9 € HT le dossier en plus | Moins cher qu'un seul dossier Urbassist | Page de test et Stripe |
 | Prix particulier | 59 € TTC le dossier, payé après l'avoir vu | Entre les petits acteurs (39 €) et Urbassist (139 €) | Page de test et Stripe |
 | Cas couverts à l'ouverture | Pergola et carport, abri de jardin, clim et pompe à chaleur | Peu de pièces, des plans faciles à dessiner, la même formalité | Règles, dessins, textes |
