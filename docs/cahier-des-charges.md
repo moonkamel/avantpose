@@ -81,7 +81,7 @@ La page est dans `landing/`. Elle a deux entrées : `#poseur` et `#particulier`.
 
 Entre les deux, on prolonge. Cent visites suffisent à écarter une page qui n'intéresse personne, pas à mesurer un taux précis : une page qui convertit réellement 2 % des visiteurs n'atteindrait 5 inscrits que 5 fois sur 100.
 
-Les phases 0 et 1 avancent pendant le test. La suite attend la décision du 17 janvier, sauf le lot A de la phase 2 (`docs/plan-phase-2.md`), sans photo ni dépense : exception acceptée le 22 décembre 2026.
+Les phases 0 et 1 avancent pendant le test. La suite attend la décision du 17 janvier, sauf le lot A de la phase 2 (`docs/plan-phase-2.md`), sans photo ni dépense, puis le lot B, avec les photos : exceptions acceptées le 22 décembre 2026. Dans le lot B, l'essai de l'IA attend toujours un accord sur la dépense.
 
 ---
 

@@ -1,15 +1,17 @@
 import type { Adresse, Voisinage } from '@/services/publics';
-import { SANS_OBJET, type Declarant, type Dossier, type Face, type Mandataire, type Ouverture, type Ouvrage, type Terrain, type Toit, type ToitAbri, type TypeOuvrage } from './dossier';
+import { SANS_OBJET, SANS_PHOTO, type Arbre, type Declarant, type Dossier, type Face, type ImageProjet, type Mandataire, type Ouverture, type Ouvrage, type Photo, type Role, type Terrain, type Toit, type ToitAbri, type TypeOuvrage } from './dossier';
 import { surface } from './cerfa-valeurs';
 import { estGroupe } from './ouvrage';
 import { dedans, distance, type Pt } from './geometrie';
 import { centre, implanter, type Implante } from './implantation';
 import { reunir } from './parcelles';
 import { evaluer, type Contexte, type Projet, type Resultat } from './regles';
+import type { Estimation } from './releve';
 import type { Signature } from './signature';
+import { couleurDe } from './volume';
 
 type Cote = number | null;
-export type OuvertureSaisie = { nature: Ouverture['nature']; x: Cote; allege: Cote; largeur: Cote; hauteur: Cote };
+export type OuvertureSaisie = { nature: Ouverture['nature']; x: Cote; allege: Cote; largeur: Cote; hauteur: Cote; estime?: Estimation };
 export type OuvertureAbri = OuvertureSaisie & { face: Face };
 /** Ce que la personne a saisi, gardé sur son appareil. */
 export type Brouillon = {
@@ -23,6 +25,9 @@ export type Brouillon = {
   toitAbri: ToitAbri | null; ouverturesAbri: OuvertureAbri[]; sansOuvertureAbri: boolean;
   fixation: 'mur' | 'sol' | null; pied: Cote; ecart: Cote; habillage: string; aspectModifie: boolean | null; visible: boolean | null;
   declarant: Declarant; poseur: string; veutMandat: boolean; mandataire: Mandataire; lieuSignature: string; signature: Signature | null;
+  photos: Record<Role, Photo | null>; arbres: Arbre[]; image: ImageProjet | null;
+  /** Coins du mur touchés sur la photo de la maison, en fraction de la photo. */
+  coinsFacade: Pt[];
 };
 export function nouveauBrouillon(date: string): Brouillon {
   return {
@@ -33,6 +38,7 @@ export function nouveauBrouillon(date: string): Brouillon {
     declarant: { nom: '', prenom: '', naissance: '', communeNaissance: '', departementNaissance: '', paysNaissance: '', numero: '', voie: '', codePostal: '', commune: '', telephone: '', email: '', accordEmail: false, residence: '', empriseExistante: '', plancherExistant: '', plancherCree: '' },
     toitAbri: null, ouverturesAbri: [], sansOuvertureAbri: false, fixation: null, pied: null, ecart: null, habillage: '', aspectModifie: null, visible: null,
     poseur: '', veutMandat: false, mandataire: { nom: '', representant: '', adresse: '' }, lieuSignature: '', signature: null,
+    photos: { ...SANS_PHOTO }, arbres: [], image: null, coinsFacade: [],
   };
 }
 /** « 4,5 » → 450. Rien d'autre qu'un nombre de mètres, au centimètre. */
@@ -42,6 +48,8 @@ export function lireCote(s: string): number | null {
 }
 
 const DEPLACE: (keyof Brouillon)[] = ['type', 'pose', 'largeur', 'profondeur', 'maison', 'mur', 'decalage', 'centre', 'angle', 'parcelles', 'voisinage', 'adresse', 'longueursMurs', 'fixation', 'ecart'];
+/** Ce qui ne change rien à l'image du projet. */
+const SANS_EFFET: (keyof Brouillon)[] = ['date', 'image', 'photos', 'arbres', 'coinsFacade', 'mesures', 'contexte', 'verifieALaMain', 'materiaux', 'declarant', 'poseur', 'veutMandat', 'mandataire', 'lieuSignature', 'signature'];
 /** Une distance mesurée ne vaut que pour l'emplacement où on l'a mesurée. */
 export function modifier(b: Brouillon, m: Partial<Brouillon>): Brouillon {
   const change = (k: keyof Brouillon) => k in m && JSON.stringify(m[k]) !== JSON.stringify(b[k]);
@@ -53,6 +61,13 @@ export function modifier(b: Brouillon, m: Partial<Brouillon>): Brouillon {
   if (DEPLACE.some(change)) { if (!('mesures' in m)) r.mesures = {}; if (!('mesureMaison' in m)) r.mesureMaison = null; }
   if (['parcelles', 'voisinage', 'adresse'].some((k) => change(k as keyof Brouillon))) { if (!('contexte' in m)) r.contexte = null; r.verifieALaMain = false; }
   if (change('maison') || change('voisinage')) r.longueursMurs = {};
+  if (change('maison') || change('voisinage') || change('mur')) r.coinsFacade = [];
+  // Les positions se comptent depuis l'adresse : un autre terrain les rend fausses.
+  if (change('voisinage')) { r.arbres = []; r.photos = Object.fromEntries(Object.entries(r.photos).map(([k, p]) => [k, p && { ...p, position: null, direction: null }])) as Brouillon['photos']; }
+  if (r.image && !('image' in m)) {
+    if (['type', 'pose', 'maison', 'mur', 'voisinage'].some((k) => change(k as keyof Brouillon)) || (typeof r.image.reference === 'number' && r.ouvertures.length < b.ouvertures.length)) r.image = null;
+    else if ((Object.keys(m) as (keyof Brouillon)[]).some((k) => !SANS_EFFET.includes(k) && change(k))) r.image = { ...r.image, validee: false, couleur: (change('teinte') && couleurDe(r.teinte)) || r.image.couleur };
+  }
   return r;
 }
 
@@ -116,7 +131,7 @@ export function bilan(b: Brouillon): Bilan {
       const n = `Abri, ${o.nature === 'porte' ? 'porte' : 'fenêtre'} ${i + 1}`, l = o.face === 'avant' || o.face === 'arriere' ? b.largeur : b.profondeur, h = b.toitAbri === 'un_pan' && o.face === 'arriere' ? b.hauteurMur : hJardin;
       if (o.x === null || o.allege === null || !o.largeur || !o.hauteur) return blocages.push(`${n} : dimensions à compléter.`);
       if ((l && o.x + o.largeur > l) || (h && o.allege + o.hauteur > h)) return blocages.push(`${n} : elle dépasse du mur.`);
-      ouverturesAbri.push(o as Ouvrage['ouvertures'][number]);
+      ouverturesAbri.push({ face: o.face, nature: o.nature, x: o.x, allege: o.allege, largeur: o.largeur, hauteur: o.hauteur });
     });
     const s = surface(b.declarant.plancherCree);
     if (s !== null && b.largeur && b.profondeur && s * 100 > b.largeur * b.profondeur) blocages.push('La surface de plancher créée dépasse l’emprise au sol de l’abri.');
@@ -132,7 +147,7 @@ export function bilan(b: Brouillon): Bilan {
       const n = `${o.nature === 'porte' ? 'Porte' : 'Fenêtre'} ${i + 1}`;
       if (o.x === null || o.allege === null || !o.largeur || !o.hauteur) return blocages.push(`${n} : dimensions à compléter.`);
       if ((L !== undefined && o.x + o.largeur > L) || (b.hauteurEgout && b.toit !== 'pignon' && o.allege + o.hauteur > b.hauteurEgout)) return blocages.push(`${n} : elle dépasse du mur.`);
-      ouvertures.push(o as Ouverture);
+      ouvertures.push({ nature: o.nature, x: o.x, allege: o.allege, largeur: o.largeur, hauteur: o.hauteur });
     });
     if (b.decalage === null) blocages.push('Saisissez la distance entre le coin du mur et l’ouvrage.');
   }
@@ -145,7 +160,7 @@ export function bilan(b: Brouillon): Bilan {
         ...(abri ? { toit: b.toitAbri ?? 'plat', ouvertures: ouverturesAbri } : {}), ...(groupe ? { fixation: b.fixation ?? 'mur', pied: b.fixation === 'mur' ? b.pied ?? 0 : 0, ecart: b.fixation === 'sol' ? b.ecart ?? 0 : 0, habillage: b.habillage } : {}) },
       implantation: { mur: b.mur ?? 0, decalage: b.decalage ?? 0, centre: b.centre ?? [0, 0], angle: b.angle },
       facade: { hauteurEgout: b.hauteurEgout ?? 0, hauteurFaitage: b.hauteurFaitage ?? 0, toit: b.toit ?? 'egout', ouvertures, materiaux: b.materiaux.trim(), confirmee: facadePrete },
-      declarant: b.declarant, poseur: b.poseur.trim(), date: b.date, fictif: false, mandat: b.veutMandat ? b.mandataire : null, lieuSignature: '',
+      declarant: b.declarant, poseur: b.poseur.trim(), date: b.date, fictif: false, mandat: b.veutMandat ? b.mandataire : null, lieuSignature: '', photos: b.photos, arbres: b.arbres, image: b.image,
     };
     implante = implanter(dossier);
     blocages.push(...implante.problemes);

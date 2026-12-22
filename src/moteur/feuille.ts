@@ -5,7 +5,7 @@ import type { Pt } from './geometrie';
 export const NOIR = '#000000', ROUGE = '#d3101d', GRIS = '#8a8a8a', BLANC = '#ffffff';
 export const CADRE = 10, CARTOUCHE = 31;
 type Texte = { texte: string; coins: Pt[] };
-type StyleTrait = { couleur?: string; ep?: number; ferme?: boolean; fond?: string; tirets?: [number, number]; couche?: number };
+type StyleTrait = { couleur?: string; ep?: number; ferme?: boolean; fond?: string; tirets?: [number, number]; opacite?: number; couche?: number };
 type StyleTexte = { taille?: number; gras?: boolean; couleur?: string; ancre?: 'start' | 'middle' | 'end'; angle?: number; fond?: boolean };
 
 const LARGEURS = L as Record<'400' | '700', Record<string, number>>;
@@ -39,7 +39,7 @@ export class Feuille {
   /** Zone de dessin, au-dessus du cartouche. */
   get zone() { return { x: CADRE, y: CADRE, l: this.largeur - 2 * CADRE, h: this.hauteur - 2 * CADRE - CARTOUCHE }; }
 
-  trait(points: Pt[], { couleur = NOIR, ep = 0.25, ferme = false, fond, tirets, couche = 2 }: StyleTrait = {}) {
+  trait(points: Pt[], { couleur = NOIR, ep = 0.25, ferme = false, fond, tirets, opacite, couche = 2 }: StyleTrait = {}) {
     if (tirets) {
       const tour = ferme ? [...points, points[0]] : points;
       for (let i = 1; i < tour.length; i++) {
@@ -49,7 +49,7 @@ export class Feuille {
       return;
     }
     const d = points.map((p, i) => `${i ? 'L' : 'M'}${n(p[0])} ${n(p[1])}`).join(' ') + (ferme ? ' Z' : '');
-    this.couches[couche].push(`<path d="${d}" fill="${fond ?? 'none'}" stroke="${ep ? couleur : 'none'}" stroke-width="${n(ep)}"/>`);
+    this.couches[couche].push(`<path d="${d}" fill="${fond ?? 'none'}" stroke="${ep ? couleur : 'none'}" stroke-width="${n(ep)}"${opacite === undefined ? '' : ` fill-opacity="${opacite}"`}/>`);
   }
   cercle(c: Pt, r: number, s: StyleTrait = {}) {
     this.trait(Array.from({ length: 48 }, (_, i): Pt => [c[0] + r * Math.cos((i * Math.PI) / 24), c[1] + r * Math.sin((i * Math.PI) / 24)]), { ...s, ferme: true });

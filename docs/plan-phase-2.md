@@ -1,6 +1,6 @@
 # Plan de la phase 2 : un dossier complet et réel
 
-Validé le 22 décembre 2026 : lot A tout de suite, lots B et C après la décision du 17 janvier. Périmètre : partie 17 du cahier des charges.
+Validé le 22 décembre 2026 : lot A tout de suite, lots B et C après la décision du 17 janvier. Le même jour, vous avez demandé de lancer aussi le lot B sans attendre. Périmètre : partie 17 du cahier des charges.
 
 **À la fin** : un dossier complet pour une pergola, un carport, un abri, une clim ou une pompe à chaleur, avec photos, image du projet, notice et signature. Cinq dossiers réels sont déposés dans cinq communes.
 
@@ -47,6 +47,18 @@ Comptes, paiement, suivi après dépôt, rappels, e-mails envoyés par l'applica
 | 10 | **Image avec IA**, sur demande : lumière et matières dans une zone, trois essais au plus, photo d'origine recollée autour | Quatre modèles comparés. En dehors de la zone, l'image est identique au point près. Moins de 0,30 $ par dossier |
 
 L'étape 9 suffit pour déposer. Si aucun modèle d'IA ne convient, on s'en passe.
+
+**État au 22 décembre 2026.** Étapes 6, 7 et 8 réalisées. Étape 9 construite, **pas validée** : elle attend vos 20 photos. Étape 10 pas commencée : elle attend votre accord sur la dépense. 458 tests, 17 parcours au format téléphone et 5 essais sur les vrais services passent.
+
+À savoir :
+
+- Les essais utilisent un décor dessiné, pas de vraies photos. Le comportement sur un vrai téléphone reste à vérifier.
+- Poids mesuré : environ 2,2 Mo pour un dossier complet avec trois décors dessinés. De vraies photos pèseront plus lourd. La limite des sites de dépôt n'est toujours pas vérifiée.
+- Une photo prise à plus de 500 m du terrain est signalée, et sa position est ignorée.
+- L'ouvrage est dessiné par-dessus toute la photo, même une plante placée devant. L'écran le dit.
+- Modifier une cote, une photo ou un point annule la validation de l'image.
+
+**Correction du cahier à valider (partie 11).** Le cahier demande de toucher « la plus grande porte ou fenêtre ». La simulation montre que les quatre coins du mur sont bien plus précis (`docs/verifications.md`, partie 6). L'écran propose donc les coins du mur en premier, et garde les ouvertures en secours.
 
 ### Lot C. Le réel
 

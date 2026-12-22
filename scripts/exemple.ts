@@ -12,9 +12,12 @@ import { mandat, notice } from '@/moteur/pages';
 import { assembler } from '@/moteur/pdf';
 import { remplirCerfa } from '@/moteur/cerfa';
 import { planFacades } from '@/moteur/facades';
+import { pageImage } from '@/moteur/image';
+import { pagePhoto } from '@/moteur/pages-photos';
 import { planMasse } from '@/moteur/plan-masse';
 import { empreinte, signer } from '@/moteur/signature';
 import { planSituation } from '@/moteur/situation';
+import { photosExemple } from './photos-exemple';
 
 const lire = (f: string) => fs.readFileSync(f), pdftoppm = promisify(execFile);
 // Un gribouillis inventé, pas la signature d'une personne.
@@ -26,7 +29,8 @@ const LISTE: [keyof typeof EXEMPLES, Dossier][] = [
 ];
 it.concurrent.each(LISTE)('dossier d’exemple : %s', async (nom, d) => {
   const dossier = `public/exemple-${nom}`, fichier = `${dossier}/exemple-${nom}.pdf`;
-  let pdf = await assembler([planSituation(d, null).feuille, ...planMasse(d), ...planFacades(d), notice(d), ...(d.mandat ? [mandat(d)] : [])], {
+  await photosExemple(nom, d);
+  let pdf = await assembler([planSituation(d, null).feuille, ...planMasse(d), ...planFacades(d), pageImage(d)!, pagePhoto(d, 'maison')!, pagePhoto(d, 'rue')!, notice(d), ...(d.mandat ? [mandat(d)] : [])], {
     polices: { normal: lire('public/polices/sofia-400.ttf'), gras: lire('public/polices/sofia-700.ttf') }, brouillon: false, exemple: true, titre: `Exemple fictif de déclaration préalable, ${nom}`,
     cerfa: await remplirCerfa(lire('public/cerfa/cerfa_16702-03.pdf'), d, { aplatir: true }),
   });

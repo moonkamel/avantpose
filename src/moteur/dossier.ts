@@ -30,6 +30,14 @@ export type Declarant = {
   numero: string; voie: string; codePostal: string; commune: string; telephone: string; email: string; accordEmail: boolean;
   residence: '' | 'principale' | 'secondaire'; empriseExistante: string; plancherExistant: string; plancherCree: string;
 };
+/** L'emplacement du futur ouvrage, la maison de près, la rue de loin. */
+export type Role = 'emplacement' | 'maison' | 'rue';
+/** `image` : JPEG sans métadonnées. `focale` : en mm équivalent 24 × 36. `position` et `direction` : sur le plan, à la main ou lues dans la photo. */
+export type Photo = { image: string; l: number; h: number; focale: number | null; position: Pt | null; direction: number | null };
+export const SANS_PHOTO: Record<Role, Photo | null> = { emplacement: null, maison: null, rue: null };
+export type Arbre = { position: Pt; garde: boolean };
+/** `reference` : une ouverture du mur (son numéro), le mur entier, ou quatre repères au sol vus du côté `cote`. `points` : en fraction de la photo. */
+export type ImageProjet = { reference: number | 'mur' | 'sol'; cote: Face; points: Pt[]; couleur: string; validee: boolean };
 export type Mandataire = { nom: string; representant: string; adresse: string };
 export type Dossier = {
   terrain: Terrain; maison: number | null; ouvrage: Ouvrage; implantation: Implantation;
@@ -39,6 +47,7 @@ export type Dossier = {
   longueursMurs: Record<number, number>;
   facade: Facade; declarant: Declarant; poseur: string; date: string; fictif: boolean;
   mandat: Mandataire | null;
+  photos: Record<Role, Photo | null>; arbres: Arbre[]; image: ImageProjet | null;
   /** Rempli seulement quand le client signe à l'écran. Vide : à signer sur papier. */
   lieuSignature: string;
 };

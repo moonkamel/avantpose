@@ -55,6 +55,9 @@
     { "champ": "C2ZF2_secondaire", "cle": "residenceSecondaire" },
     { "champ": "P5PA2", "cle": "dpc1" },
     { "champ": "P5PB1", "cle": "dpc2" },
-    { "champ": "P3GD1", "cle": "dpc4" }
+    { "champ": "P3GD1", "cle": "dpc4" },
+    { "champ": "P3GF1", "cle": "dpc6" },
+    { "champ": "P3GG1", "cle": "dpc7" },
+    { "champ": "P3GH1", "cle": "dpc8" }
   ]
 }

@@ -1,0 +1,21 @@
+import type { Dossier } from '@/moteur/dossier';
+import { viser, type Appareil, type P3 } from '../tests/appareil';
+
+/** Un décor inventé, vu par l'appareil simulé : ciel, pelouse, maison et ses ouvertures. Sert d'exemple et d'essai, jamais de vraie photo. */
+export function decor(d: Dossier, a: Appareil, vu: 'jardin' | 'rue' = 'jardin'): string {
+  const v = viser(a), fa = d.facade, L = 1000, P = 800, e = fa.hauteurEgout, h = fa.hauteurFaitage, f = (a.focale * Math.hypot(a.l, a.h)) / 43.2666, s = vu === 'jardin' ? 1 : -1;
+  const w = [0, 1, 2].map((i) => a.vise[i] - a.ou[i]), n = Math.hypot(...w), devant = (p: P3) => p.reduce((t, x, i) => t + (x - a.ou[i]) * w[i], 0) / n;
+  // Coupe ce qui passe derrière l'appareil.
+  const chemin = (p: P3[]) => { const q = p.flatMap((x, i) => { const y = p[(i + 1) % p.length], u = devant(x) - 30, t = devant(y) - 30, r: P3[] = u >= 0 ? [x] : []; if (u >= 0 !== t >= 0) { const k = u / (u - t); r.push([0, 1, 2].map((j) => x[j] + (y[j] - x[j]) * k) as P3); } return r; }); return q.map((x) => v(x).map((c) => c.toFixed(1)).join(',')).join(' '); };
+  const poly = (p: P3[], c: string, t = 'none') => `<polygon points="${chemin(p)}" fill="${c}" stroke="${t}" stroke-width="3"/>`;
+  const horizon = v([a.ou[0] + w[0] * 1e4, a.ou[1] + w[1] * 1e4, a.ou[2]])[1], y0 = vu === 'jardin' ? 0 : -P, mur = (x: number, z: number, l: number, k: number, r = 0): P3[] => [[x, y0 - s * r, z], [x + l, y0 - s * r, z], [x + l, y0 - s * r, z + k], [x, y0 - s * r, z + k]];
+  const tuiles = Array.from({ length: 22 }, (_, i) => { const t = i / 22; return poly([[-30, y0 + s * (40 - (P / 2 + 40) * t), e + (h - e) * t], [L + 30, y0 + s * (40 - (P / 2 + 40) * t), e + (h - e) * t]], 'none', '#7d4430'); }).join('');
+  const cote = a.ou[0] < 0 ? 0 : a.ou[0] > L ? L : null;
+  const ouvertures = (vu === 'jardin' ? fa.ouvertures : [{ nature: 'porte', x: 420, allege: 0, largeur: 100, hauteur: 215 }, { nature: 'fenetre', x: 120, allege: 95, largeur: 120, hauteur: 120 }, { nature: 'fenetre', x: 720, allege: 95, largeur: 120, hauteur: 120 }]).map((o) => poly(mur(o.x - 7, Math.max(0, o.allege - 7), o.largeur + 14, o.hauteur + (o.allege ? 14 : 7)), '#f4f1ea') + poly(mur(o.x, o.allege, o.largeur, o.hauteur), o.nature === 'porte' && vu === 'rue' ? '#5b6b5e' : '#6f8494', '#ffffff') + (o.largeur > 110 ? poly([[o.x + o.largeur / 2, y0, o.allege], [o.x + o.largeur / 2, y0, o.allege + o.hauteur]], 'none', '#ffffff') : '')).join('');
+  const herbe = Array.from({ length: 1400 }, (_, i) => { const x = ((i * 0.6180339) % 1) * a.l, t = ((i * 0.7548776) % 1) ** 1.6, y = horizon + (a.h - horizon) * (0.12 + t * 0.88), k = 4 + t * 26; return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${(k * 0.3).toFixed(1)} ${(-k).toFixed(1)}" stroke="${i % 2 ? '#6d8f45' : '#8fae5f'}" stroke-width="${(1 + t * 4).toFixed(1)}"/>`; }).join('');
+  const haie = Array.from({ length: 90 }, (_, i) => `<circle cx="${(i / 89) * a.l}" cy="${horizon - f * 0.012 * (1 + ((i * 0.618) % 1))}" r="${f * (0.018 + 0.016 * ((i * 0.377) % 1))}" fill="${i % 3 ? '#4f6b3c' : '#5f7d48'}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${a.l}" height="${a.h}" viewBox="0 0 ${a.l} ${a.h}"><defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#7fa9cf"/><stop offset="1" stop-color="#dfe9ef"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#93ad68"/><stop offset="1" stop-color="#7a9a4e"/></linearGradient></defs>
+<rect width="${a.l}" height="${Math.max(0, horizon + 5)}" fill="url(#c)"/>${haie}<rect y="${horizon}" width="${a.l}" height="${Math.max(0, a.h - horizon)}" fill="url(#g)"/>${herbe}
+${vu === 'rue' ? poly([[-3000, 700 * -1 - P, 0], [4000, -700 - P, 0], [4000, -1300 - P, 0], [-3000, -1300 - P, 0]], '#8b8c8e') : poly([[0, 0, 0], [L, 0, 0], [L, 260, 0], [0, 260, 0]], '#cbbfa8', '#b3a78f')}
+${cote === null ? '' : poly([[cote, 0, 0], [cote, -P, 0], [cote, -P, e], [cote, -P / 2, h], [cote, 0, e]], '#cdbf9f')}${poly(mur(0, 0, L, e), '#e2d6ba')}${ouvertures}${poly([[-30, y0 + s * 40, e], [L + 30, y0 + s * 40, e], [L + 30, y0 - (s * P) / 2, h], [-30, y0 - (s * P) / 2, h]], '#a35c40')}${tuiles}${poly([[-30, y0 + s * 40, e], [L + 30, y0 + s * 40, e]], 'none', '#5e5e5e')}</svg>`;
+}

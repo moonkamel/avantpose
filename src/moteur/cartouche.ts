@@ -2,7 +2,7 @@ import type { Dossier } from './dossier';
 import { BLANC, CADRE, CARTOUCHE, Feuille, NOIR } from './feuille';
 
 /** Codes imprimés sur le Cerfa 16702*03. Réglables ici si le formulaire change. */
-export const CODES = { situation: 'DPC1', masse: 'DPC2', facades: 'DPC4' };
+export const CODES = { situation: 'DPC1', masse: 'DPC2', facades: 'DPC4', image: 'DPC6', proche: 'DPC7', loin: 'DPC8' };
 export const adresseTerrain = (d: Dossier) => { const a = d.terrain.adresse; return `${[a.numero, a.voie].filter(Boolean).join(' ')}, ${a.codePostal} ${a.commune}`; };
 export const references = (d: Dossier) => d.terrain.parcelles.map((p) => `${p.section} ${p.numero}`).join(', ');
 export const dateFr = (iso: string) => iso.split('-').reverse().join('/');

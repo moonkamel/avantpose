@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bilan, lireCote, modifier, nouveauBrouillon, type Brouillon } from '@/moteur/brouillon';
-import { rect } from './fixtures';
+import { photosFictives, rect } from './fixtures';
 import type { Contexte } from '@/moteur/regles';
 
 const ok = { etat: 'ok' as const, noms: [] };
@@ -88,5 +88,27 @@ describe('changer de projet, signer', () => {
   it('mandat demandé mais incomplet : final bloqué', () => {
     expect(bilan({ ...plein(), veutMandat: true }).final).toBe(false);
     expect(bilan({ ...plein(), veutMandat: true, mandataire: { nom: 'Pergolas Fictives', representant: 'Sam Exemple', adresse: '1 rue Inventée, 28000 Exempleville' }, declarant: { ...plein().declarant, nom: 'EXEMPLE', prenom: 'Zoé' } }).final).toBe(true);
+  });
+});
+
+const avecImage = (): Brouillon => ({ ...plein(), photos: photosFictives(), arbres: [{ position: [300, 300], garde: true }], image: { reference: 'mur', cote: 'avant', points: [[0.1, 0.2], [0.9, 0.2], [0.9, 0.7], [0.1, 0.7]], couleur: '#383e42', validee: true } });
+describe('photos et image', () => {
+  it('passent dans le dossier', () => { const d = bilan(avecImage()).dossier!; expect(d.photos.rue!.direction).toBe(180); expect(d.arbres).toHaveLength(1); expect(d.image!.validee).toBe(true); });
+  it.each<[string, Partial<Brouillon>]>([['largeur', { largeur: 450 }], ['hauteur', { hauteurMur: 290 }], ['place', { decalage: 120 }], ['teinte', { teinte: 'blanc' }], ['longueur du mur', { longueursMurs: { 0: 1040 } }], ['hauteur de façade', { hauteurEgout: 310 }]])('changer la %s oblige à revalider l’image, sans refaire les points', (_, m) => {
+    const i = modifier(avecImage(), m).image!; expect(i.validee).toBe(false); expect(i.points).toHaveLength(4);
+  });
+  it('la teinte change la couleur du dessin quand elle est connue', () => { expect(modifier(avecImage(), { teinte: 'blanc' }).image!.couleur).toBe('#f1f0ea'); expect(modifier(avecImage(), { teinte: 'écaille de licorne' }).image!.couleur).toBe('#383e42'); });
+  it('remplir le déclarant ne touche pas à l’image', () => expect(modifier(avecImage(), { poseur: 'X', lieuSignature: 'Y' }).image!.validee).toBe(true));
+  it.each<[string, Partial<Brouillon>]>([['le type', { type: 'abri' }], ['le mur', { mur: 1 }], ['le bâtiment', { maison: null }]])('changer %s efface les points', (_, m) => expect(modifier(avecImage(), m).image).toBeNull());
+  it('retirer l’ouverture qui servait de repère efface les points', () => {
+    const o = { nature: 'porte' as const, x: 100, allege: 0, largeur: 240, hauteur: 215 }, b: Brouillon = { ...avecImage(), ouvertures: [o, o], image: { ...avecImage().image!, reference: 1 } };
+    expect(modifier(b, { ouvertures: [o] }).image).toBeNull(); expect(modifier(b, { ouvertures: [o, { ...o, x: 500 }] }).image!.validee).toBe(false);
+  });
+  it('un autre terrain : les photos restent, mais tout est à replacer', () => { const b = modifier(avecImage(), { voisinage: { ...plein().voisinage!, origine: [1, 1] } }); expect(b.photos.rue!.position).toBeNull(); expect(b.photos.rue!.image).toContain('data:image/jpeg'); expect(b.arbres).toEqual([]); });
+  it('sans photo, le dossier final reste possible', () => expect(bilan(plein()).final).toBe(true));
+  it('une cote estimée sur la photo ne devient jamais une cote', () => {
+    const b: Brouillon = { ...plein(), sansOuverture: false, ouvertures: [{ nature: 'porte', x: null, allege: 0, largeur: null, hauteur: null, estime: { x: 190, allege: 0, largeur: 240, hauteur: 215 } }] };
+    expect(bilan(b).final).toBe(false); expect(bilan(b).dossier!.facade.ouvertures).toEqual([]);
+    const c = bilan({ ...b, ouvertures: [{ ...b.ouvertures[0], x: 200, largeur: 230, hauteur: 210 }] }); expect(c.final).toBe(true); expect(c.dossier!.facade.ouvertures).toEqual([{ nature: 'porte', x: 200, allege: 0, largeur: 230, hauteur: 210 }]);
   });
 });

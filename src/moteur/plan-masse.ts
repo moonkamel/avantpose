@@ -1,9 +1,10 @@
 import { m2, metres, type Dossier } from './dossier';
 import { estGroupe, projete, texteHauteur } from './ouvrage';
 import { dedans, enveloppe, type Pt } from './geometrie';
+import { dessinerVues, legendeVues, vuesDe } from './vues';
 import { centre, coteRue, implanter, type DistanceLimite, type Implante } from './implantation';
 import { cartouche, CODES, references } from './cartouche';
-import { couper, dessinerCote, ecrireCote, etiquette, Feuille, GRIS, hachures, ROUGE, ruban, seTouchent, traitsCote } from './feuille';
+import { couper, dessinerCote, ecrireCote, etiquette, Feuille, GRIS, hachures, NOIR, ROUGE, ruban, seTouchent, traitsCote } from './feuille';
 
 export type FeuilleMasse = Feuille & { distances?: DistanceLimite[] };
 const ECHELLES = [100, 200, 250, 500], MARGE = 9;
@@ -44,7 +45,14 @@ function dessiner(d: Dossier, im: Implante, echelle: number, [L, H]: [number, nu
   const e = im.emprise.map(P), c = centre(e);
   f.trait(e, { ferme: true, couleur: ROUGE, ep: 0.55, fond: '#fbe3e5' });
 
-  const souples = [...segments(e).map((s) => ruban(...s)), ...coupes(im.contour).map((s) => ruban(...s)), ...existants.flatMap(coupes).map((s) => ruban(...s))];
+  const arbres = d.arbres.filter((a) => dansZone([P(a.position)]));
+  for (const a of arbres) {
+    const p = P(a.position), r = Math.max(1.8, 150 * k), s = { couleur: a.garde ? NOIR : ROUGE, ep: 0.25 }, x = a.garde ? 0.8 : r * 0.71;
+    f.cercle(p, r, s); f.trait([[p[0] - x, p[1] - x], [p[0] + x, p[1] + x]], s); f.trait([[p[0] - x, p[1] + x], [p[0] + x, p[1] - x]], s);
+  }
+  const nommer = dessinerVues(f, genre === 'detail' ? [] : vuesDe(d), P, 11);
+
+  const souples = [...arbres.map((a) => { const p = P(a.position), r = Math.max(1.8, 150 * k); return ruban([p[0] - r, p[1]], [p[0] + r, p[1]], r); }), ...segments(e).map((s) => ruban(...s)), ...coupes(im.contour).map((s) => ruban(...s)), ...existants.flatMap(coupes).map((s) => ruban(...s))];
   // Une valeur se lit mal sur des hachures : on écrit ailleurs si possible.
   const evite = [...souples, ...existants.map((b) => enveloppe(b.map(P)))];
   const valeur = (x: { d: number; confirmee: boolean }) => `${x.confirmee ? '' : '≈ '}${metres(x.d)}`;
@@ -80,6 +88,7 @@ function dessiner(d: Dossier, im: Implante, echelle: number, [L, H]: [number, nu
   const st = { taille: 3, gras: true, couleur: ROUGE, ancre: 'middle' as const }, dedansOuvrage = lignes.map((s, i) => f.coins([c[0], c[1] - 0.6 + i * 3.9], s, st));
   if (dedansOuvrage.every((q) => f.libre(q, souples)) && dedansOuvrage.flat().every((x) => dedans(e, x))) lignes.forEach((s, i) => f.texte([c[0], c[1] - 0.6 + i * 3.9], s, st));
   else etiquette(f, c, lignes, ROUGE, evite, 8, existants.map((b) => enveloppe(b.map(P))), [...im.voisins, ...im.autres.filter((b) => !surTerrain(b))].flatMap(coupes).map((s) => ruban(...s)));
+  nommer(evite);
   const poser = (s: string, points: Pt[], style: { taille?: number; couleur?: string; angle?: number; gras?: boolean }, dansQuoi?: Pt[]) => {
     for (const taille of [style.taille ?? 3, 2.4]) for (const p of points) {
       const x = { ...style, taille, ancre: 'middle' as const, fond: true }, q = f.coins(p, s, x);
@@ -102,6 +111,8 @@ function dessiner(d: Dossier, im: Implante, echelle: number, [L, H]: [number, nu
     { s: `${nom} : ${metres(d.ouvrage.largeur)} × ${metres(d.ouvrage.profondeur)}, ${texteHauteur(d.ouvrage).join(', ')}`, couleur: ROUGE },
     ...(estGroupe(d.ouvrage) ? [] : [{ s: `Emprise au sol créée : ${m2(im.empriseCm2)} m²`, couleur: ROUGE }]),
     ...(genre === 'ensemble' ? [{ s: 'Cotes de l’ouvrage : voir la feuille de détail.' }] : []),
+    ...(genre === 'detail' ? [] : legendeVues(d)),
+    ...(arbres.length ? [{ s: `Rond ${[arbres.some((a) => a.garde) && 'noir : arbre gardé', arbres.some((a) => !a.garde) && 'rouge barré : arbre supprimé'].filter(Boolean).join('. Rond ')}.` }] : []),
     ...(approx ? [{ s: '≈ : relevé sur la carte, à mesurer sur place' }] : []),
   ], true, [d.fictif ? 'Terrain inventé.' : 'Fond : cadastre (DGFiP, IGN).']);
   return f;

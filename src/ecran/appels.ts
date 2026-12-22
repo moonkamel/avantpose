@@ -8,6 +8,8 @@ export async function appeler<T>(service: string, corps: unknown): Promise<T> {
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erreur ?? 'Service indisponible');
   return (r.headers.get('content-type')?.startsWith('image/') ? r.blob() : r.json()) as Promise<T>;
 }
+/** Une position GPS, en centimètres sur le plan. */
+export const versPlan = (t: Terrain, lon: number, lat: number): [number, number] => { const [x, y] = proj4('WGS84', L93, [lon, lat]); return [Math.round((x - t.origine[0]) * 100), Math.round((y - t.origine[1]) * 100)]; };
 /** Contour du terrain en longitude et latitude, pour interroger l'API Carto. */
 export function lieuDuTerrain(t: Terrain) {
   const versGps = ([x, y]: [number, number]) => proj4(L93, 'WGS84', [t.origine[0] + x / 100, t.origine[1] + y / 100]).map((v) => +v.toFixed(7)) as [number, number];

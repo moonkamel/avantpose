@@ -9,24 +9,30 @@ import { notice } from '@/moteur/pages';
 import { planFacades } from '@/moteur/facades';
 import { dedans, murs, vent, type Pt } from '@/moteur/geometrie';
 import { planMasse } from '@/moteur/plan-masse';
+import { appliquer, homographie } from '@/moteur/pose';
+import { estimerOuverture } from '@/moteur/releve';
 import { NOMS_SECTEURS, reculADouter, type CodeSecteur, type Contexte } from '@/moteur/regles';
+import type { Maj } from './Etape';
 import { appeler, lieuDuTerrain } from './appels';
 import Carte from './Carte';
 import { Case, Choix, Cote, Texte } from './champs';
 import { fabriquer } from './fabriquer';
 import { effacer, garder, garderDocument, relire, relireDocument } from './memoire';
+import { Etape } from './Etape';
+import { EtapeImage } from './EtapeImage';
+import { EtapePhotos } from './EtapePhotos';
+import { chemin, PhotoPoints } from './PhotoPoints';
 import { Cadre, Pages } from './Signer';
 
 const aujourdhui = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-'); };
 const ISSUES = { aucune: 'Rien à déposer', declaration: 'Déclaration préalable', hors_offre: 'Nous ne faisons pas ce cas', controle_manuel: 'Un contrôle est à faire à la main' };
 const cap = (a: Pt, b: Pt) => vent([b[0] - a[0], b[1] - a[1]]);
-const Etape = ({ n, titre, children }: { n: number; titre: string; children: React.ReactNode }) => <section className="etape" aria-labelledby={`e${n}`}><h2 id={`e${n}`}><span className="bg-metre px-2 mr-2">{n}</span>{titre}</h2>{children}</section>;
 
 export default function Application() {
   const [b, setB] = useState<Brouillon | null>(null), [garde, setGarde] = useState(true);
   useEffect(() => { relire().catch(() => { setGarde(false); return null; }).then((x) => setB(x ? { ...x, date: aujourdhui() } : nouveauBrouillon(aujourdhui()))); }, []);
   useEffect(() => { if (!b) return; const t = setTimeout(() => garder(b).then(() => setGarde(true), () => setGarde(false)), 400); return () => clearTimeout(t); }, [b]);
-  const maj = useCallback((m: Partial<Brouillon>) => setB((x) => x && modifier(x, m)), []);
+  const maj = useCallback<Maj>((m) => setB((x) => x && modifier(x, typeof m === 'function' ? m(x) : m)), []);
   if (!b) return <main className="p-4">Chargement…</main>;
   return <main className="mx-auto max-w-[760px] px-4 pb-24">
     <header className="flex items-center justify-between py-4"><p className="font-titre text-[32px] leading-none text-noir">Avant-Pose</p>
@@ -37,9 +43,9 @@ export default function Application() {
   </main>;
 }
 
-function Parcours({ b, maj }: { b: Brouillon; maj: (m: Partial<Brouillon>) => void }) {
+function Parcours({ b, maj }: P) {
   const terrain = useMemo(() => terrainDe(b), [b]), r = useMemo(() => bilan(b), [b]), groupe = !!b.type && estGroupe({ type: b.type }), abri = b.type === 'abri';
-  const pret = b.type && b.pose && b.maisonIndividuelle && !!b.largeur && !!b.profondeur && projetDe(b), continuer = r.resultat?.issue === 'declaration';
+  const pret = b.type && b.pose && b.maisonIndividuelle && !!b.largeur && !!b.profondeur && projetDe(b), continuer = r.resultat?.issue === 'declaration', facade = b.pose === 'accole' && !!r.implante?.mur;
   return <>
     <Etape n={1} titre="Le projet">
       <Choix libelle="Que voulez-vous poser ?" valeur={b.type} options={[['pergola', 'Pergola'], ['carport', 'Carport'], ['abri', 'Abri de jardin'], ['clim', 'Climatisation'], ['pac', 'Pompe à chaleur']]} change={(type) => maj({ type })} />
@@ -59,9 +65,11 @@ function Parcours({ b, maj }: { b: Brouillon; maj: (m: Partial<Brouillon>) => vo
     {continuer && terrain && <>
       <EtapeOuvrage b={b} maj={maj} groupe={groupe} />
       <EtapeImplantation b={b} maj={maj} terrain={terrain} r={r} />
-      {b.pose === 'accole' && r.implante?.mur && <EtapeFacade b={b} maj={maj} longueur={b.longueursMurs[b.mur!]} />}
-      <EtapeClient b={b} maj={maj} />
-      <EtapeDossier b={b} maj={maj} r={r} />
+      <EtapePhotos b={b} maj={maj} terrain={terrain} n={6} />
+      {facade && <EtapeFacade b={b} maj={maj} longueur={b.longueursMurs[b.mur!]} n={7} />}
+      <EtapeImage b={b} maj={maj} dossier={r.dossier} pret={r.facadePrete} n={facade ? 8 : 7} />
+      <EtapeClient b={b} maj={maj} n={facade ? 9 : 8} />
+      <EtapeDossier b={b} maj={maj} r={r} n={facade ? 10 : 9} />
     </>}
   </>;
 }
@@ -71,7 +79,8 @@ function Ouvertures<T extends OuvertureSaisie>({ liste, change, nouvelle, faces 
   return <>
     {liste.map((o, i) => <div key={i} className="note"><div className="flex justify-between items-center mb-3"><b>{o.nature === 'porte' ? 'Porte' : 'Fenêtre'} {i + 1}</b><button type="button" className="bouton clair" onClick={() => change(liste.filter((_, j) => j !== i))}>Retirer</button></div>
       {faces && <Choix libelle="Sur quelle façade ?" valeur={(o as unknown as OuvertureAbri).face} options={faces} change={(face) => un(i, { face })} />}
-      <div className="grid grid-cols-2 gap-3"><Cote libelle="Depuis la gauche" valeur={o.x} change={(x) => un(i, { x })} /><Cote libelle="Bas, depuis le sol" valeur={o.allege} change={(allege) => un(i, { allege })} /><Cote libelle="Largeur" valeur={o.largeur} change={(largeur) => un(i, { largeur })} /><Cote libelle="Hauteur" valeur={o.hauteur} change={(hauteur) => un(i, { hauteur })} /></div></div>)}
+      {o.estime && <p className="mb-2">Les valeurs « ≈ » viennent de la photo. Mesurez, puis saisissez.</p>}
+      <div className="grid grid-cols-2 gap-3">{([['x', 'Depuis la gauche'], ['allege', 'Bas, depuis le sol'], ['largeur', 'Largeur'], ['hauteur', 'Hauteur']] as const).map(([k, t]) => <Cote key={k} libelle={t} valeur={o[k]} change={(v) => un(i, { [k]: v })} aide={o.estime ? `≈ ${metres(o.estime[k])}` : undefined} />)}</div></div>)}
     <div className="flex flex-wrap gap-2 my-3"><button type="button" className="bouton clair" onClick={() => change([...liste, nouvelle('porte')])}>Ajouter une porte</button><button type="button" className="bouton clair" onClick={() => change([...liste, nouvelle('fenetre')])}>Ajouter une fenêtre</button></div>
   </>;
 }
@@ -111,7 +120,7 @@ function EtapeOuvrage({ b, maj, groupe }: P & { groupe: boolean }) {
     <Choix libelle="Couverture" valeur={b.couverture} options={[['lames orientables', 'Lames orientables'], ['toile', 'Toile'], ['panneaux pleins', 'Panneaux pleins'], ['polycarbonate', 'Polycarbonate'], ['tuiles', 'Tuiles'], ['sans couverture', 'Aucune']]} change={(couverture) => maj({ couverture })} />
   </Etape>;
 }
-type P = { b: Brouillon; maj: (m: Partial<Brouillon>) => void };
+type P = { b: Brouillon; maj: Maj };
 
 function EtapeAdresse({ b, maj }: P) {
   const [q, setQ] = useState(b.adresse?.libelle ?? ''), [liste, setListe] = useState<Adresse[] | null>(null), [etat, setEtat] = useState(''), tour = useRef(0);
@@ -177,12 +186,17 @@ function EtapeImplantation({ b, maj, terrain, r }: P & { terrain: NonNullable<Re
     else if (!accole) maj({ centre: [cinq(p.centre[0] + d[0]), cinq(p.centre[1] + d[1])] });
   };
   const bouger = (x: number, y: number) => maj({ centre: [b.centre![0] + x, b.centre![1] + y] });
+  const [arbre, setArbre] = useState(false), poseArbre = arbre ? (q: Pt) => { maj({ arbres: [...b.arbres, { position: q, garde: true }] }); setArbre(false); } : undefined;
   return <Etape n={5} titre="L’emplacement">
     {!candidats.length && accole && <p className="note attention">Le cadastre ne montre aucun bâtiment sur ce terrain. Vérifiez la parcelle choisie.</p>}
     {candidats.length > 1 && <Choix libelle="Quel bâtiment est la maison ?" valeur={b.maison === null ? null : String(b.maison)} options={candidats.map((i, n) => [String(i), `Bâtiment ${n + 1}`])} change={(i) => maj({ maison: +i, mur: null })} />}
     {accole && maison && <Choix libelle="Contre quel mur ?" valeur={b.mur === null ? null : String(b.mur)} options={M.map((m) => [String(m.index), `${m.orientation}, ${b.longueursMurs[m.index] !== undefined ? '' : '≈ '}${metres(m.longueur)}`])} change={(i) => maj({ mur: +i, decalage: null })} />}
     <Carte libelle="Emplacement de l’ouvrage sur le terrain" cadre={terrain.contour} terrain={im?.contour ?? terrain.contour} parcelles={[]} batiments={terrain.batiments.map((c, index) => ({ index, contour: index === b.maison && maison ? maison : c, maison: index === b.maison }))}
-      choisirBatiment={(i) => { if (candidats.includes(i)) maj({ maison: i, mur: null }); }} murs={accole ? M : undefined} mur={b.mur} choisirMur={(i) => maj({ mur: i, decalage: null })} emprise={im && (!accole || mur) ? im.emprise : undefined} glisser={glisser} reperes={im?.distances.map((d, i) => ({ n: i + 1, a: d.a, b: d.b }))} />
+      arbres={b.arbres} toucher={poseArbre}
+      choisirBatiment={arbre ? undefined : (i) => { if (candidats.includes(i)) maj({ maison: i, mur: null }); }} murs={accole && !arbre ? M : undefined} mur={b.mur} choisirMur={(i) => maj({ mur: i, decalage: null })} emprise={im && (!accole || mur) ? im.emprise : undefined} glisser={arbre ? undefined : glisser} reperes={im?.distances.map((d, i) => ({ n: i + 1, a: d.a, b: d.b }))} />
+    <div className="mb-5"><button type="button" className="bouton clair" aria-pressed={arbre} onClick={() => setArbre(!arbre)}>{arbre ? 'Ne pas ajouter d’arbre' : 'Ajouter un arbre'}</button>
+      <p className="mt-2" role="status">{arbre ? 'Touchez la place de l’arbre sur le plan.' : 'Indiquez les arbres proches des travaux, gardés ou supprimés.'}</p>
+      {b.arbres.map((a, i) => <div key={i} className="note"><Choix libelle={`Arbre ${i + 1}`} valeur={a.garde} options={[[true, 'Gardé'], [false, 'Supprimé']]} change={(garde) => maj({ arbres: b.arbres.map((x, j) => (j === i ? { ...x, garde } : x)) })} /><button type="button" className="bouton clair" onClick={() => maj({ arbres: b.arbres.filter((_, j) => j !== i) })}>Retirer l’arbre {i + 1}</button></div>)}</div>
     {accole && mur && <div className="grid sm:grid-cols-2 gap-4">
       <Cote libelle="Vraie longueur du mur" valeur={b.longueursMurs[mur.index] ?? null} change={(v) => { const l = { ...b.longueursMurs }; if (v) l[mur.index] = v; else delete l[mur.index]; maj({ longueursMurs: l }); }} aide={`≈ ${metres(murs(terrain.batiments[b.maison!])[mur.index].longueur)} sur la carte`} />
       <Cote libelle="Du coin gauche du mur à l’ouvrage" valeur={b.decalage} change={(decalage) => maj({ decalage })} aide="Vu depuis le jardin. Vous pouvez aussi glisser l’ouvrage." />
@@ -201,9 +215,9 @@ function EtapeImplantation({ b, maj, terrain, r }: P & { terrain: NonNullable<Re
   </Etape>;
 }
 
-function EtapeFacade({ b, maj, longueur }: P & { longueur?: number }) {
+function EtapeFacade({ b, maj, longueur, n }: P & { longueur?: number; n: number }) {
   const ign = hauteurIgn(b);
-  return <Etape n={6} titre="La façade de la maison">
+  return <Etape n={n} titre="La façade de la maison">
     <p className="mb-4">Le mur choisi, vu depuis le jardin{longueur ? `, sur ${metres(longueur)}` : ''}.</p>
     <Choix libelle="Forme du toit, vue de ce côté" valeur={b.toit} options={[['egout', 'Pan de toit'], ['pignon', 'Pignon pointu'], ['quatre_pans', 'Quatre pans'], ['plat', 'Toit plat']]} change={(toit) => maj({ toit })} />
     <div className="grid sm:grid-cols-2 gap-4">
@@ -212,14 +226,33 @@ function EtapeFacade({ b, maj, longueur }: P & { longueur?: number }) {
     </div>
     <div className="h-4" /><Texte libelle="Matériaux de la maison" valeur={b.materiaux} change={(materiaux) => maj({ materiaux })} maxLength={80} placeholder="enduit ton pierre, tuiles brunes" />
     <h3 className="font-bold text-[20px] text-noir mt-6 mb-2">Portes et fenêtres de ce mur</h3>
+    {b.photos.maison ? <PhotoFacade b={b} maj={maj} longueur={longueur} /> : <p className="mb-3">Avec la photo de la maison, vous pourriez les repérer du doigt.</p>}
     <Ouvertures liste={b.ouvertures} change={(ouvertures) => maj({ ouvertures, sansOuverture: false })} nouvelle={vide} />
     {!b.ouvertures.length && <Case libelle="Ce mur n’a ni porte ni fenêtre." valeur={b.sansOuverture} change={(sansOuverture) => maj({ sansOuverture })} />}
   </Etape>;
 }
 
-function EtapeClient({ b, maj }: P) {
+/** La photo aide à repérer les ouvertures. Les cotes, elles, se mesurent et se saisissent. */
+function PhotoFacade({ b, maj, longueur: L }: P & { longueur?: number }) {
+  const photo = b.photos.maison!, H = b.hauteurEgout, [nature, setNature] = useState<'porte' | 'fenetre' | null>(null), [deux, setDeux] = useState<Pt[]>([]), pret = b.coinsFacade.length === 4;
+  if (!L || !H) return <p className="note">Saisissez la vraie longueur du mur et la hauteur du bas du toit : vous pourrez ensuite repérer les ouvertures sur la photo.</p>;
+  const h = pret ? homographie([[0, H], [L, H], [L, 0], [0, 0]], b.coinsFacade.map(([x, y]) => [x * photo.l, y * photo.h])) : null, cadre = (x: number, z: number, l: number, k: number) => chemin(([[x, z], [x + l, z], [x + l, z + k], [x, z + k]] as Pt[]).map((q) => appliquer(h!, q)));
+  const estime = nature && deux.length === 2 ? estimerOuverture(b.coinsFacade, L, H, deux[0], deux[1]) : null, trait = { fill: 'none', stroke: '#ffd208', strokeWidth: photo.l / 250 };
+  const calque = h && <>{<path d={cadre(0, 0, L, H)} {...trait} />}{b.ouvertures.map((o, i) => (o.x !== null && o.allege !== null && o.largeur && o.hauteur ? <path key={i} d={cadre(o.x, o.allege, o.largeur, o.hauteur)} {...trait} /> : null))}{estime && <path d={cadre(estime.x, estime.allege, estime.largeur, estime.hauteur)} {...trait} strokeDasharray={photo.l / 90} />}</>;
+  return <div className="note" data-facade>
+    <p className="font-bold">Repérer sur la photo (facultatif)</p>
+    {!nature && <><p>{pret ? 'Le tracé jaune montre vos cotes. S’il ne tombe pas sur les ouvertures, revoyez la mesure ou les coins.' : 'Placez les quatre coins du mur : le sol en bas, le bas du toit en haut.'}</p>
+      <PhotoPoints key="mur" photo={photo} points={b.coinsFacade} noms={['le coin du mur en haut à gauche', 'le coin du mur en haut à droite', 'le coin du mur en bas à droite', 'le coin du mur en bas à gauche']} libelle="Photo de la maison, coins du mur" change={(coinsFacade) => maj({ coinsFacade })}>{calque}</PhotoPoints></>}
+    {pret && !nature && <div className="flex flex-wrap gap-2"><button type="button" className="bouton clair" onClick={() => setNature('porte')}>Repérer une porte</button><button type="button" className="bouton clair" onClick={() => setNature('fenetre')}>Repérer une fenêtre</button></div>}
+    {nature && <><PhotoPoints key={nature} photo={photo} points={deux} noms={[`un coin de la ${nature === 'porte' ? 'porte' : 'fenêtre'}`, 'le coin opposé']} libelle="Photo de la maison, ouverture à repérer" change={setDeux}>{calque}</PhotoPoints>
+      {deux.length === 2 && !estime && <p>Ces deux points ne forment pas une ouverture sur ce mur.</p>}
+      <div className="flex flex-wrap gap-2"><button type="button" className="bouton" disabled={!estime} onClick={() => { maj({ ouvertures: [...b.ouvertures, { ...vide(nature), estime: estime! }], sansOuverture: false }); setNature(null); setDeux([]); }}>Ajouter cette {nature === 'porte' ? 'porte' : 'fenêtre'}</button><button type="button" className="bouton clair" onClick={() => { setNature(null); setDeux([]); }}>Annuler</button></div></>}
+  </div>;
+}
+
+function EtapeClient({ b, maj, n }: P & { n: number }) {
   const d = b.declarant, m = (x: Partial<Brouillon['declarant']>) => maj({ declarant: { ...d, ...x } }), a = b.adresse!;
-  return <Etape n={7} titre="Le déclarant">
+  return <Etape n={n} titre="Le déclarant">
     <p className="mb-4">La personne qui signera. Ce que vous laissez vide restera vide sur le Cerfa.</p>
     <div className="grid sm:grid-cols-2 gap-4">
       <Texte libelle="Nom" valeur={d.nom} change={(nom) => m({ nom })} maxLength={40} autoComplete="off" /><Texte libelle="Prénom" valeur={d.prenom} change={(prenom) => m({ prenom })} maxLength={40} autoComplete="off" />
@@ -298,7 +331,7 @@ function SignerEcran({ b, maj, r }: P & { r: ReturnType<typeof bilan> }) {
     <p role="status" className="my-3">{etat}</p>
   </div>;
 }
-function EtapeDossier({ b, maj, r }: P & { r: ReturnType<typeof bilan> }) {
+function EtapeDossier({ b, maj, r, n }: P & { r: ReturnType<typeof bilan>; n: number }) {
   const [etat, setEtat] = useState(''), [lien, setLien] = useState<{ octets: Uint8Array; nom: string } | null>(null), [mairies, setMairies] = useState<Mairie[] | null>(null), insee = b.adresse!.insee;
   useEffect(() => { setLien(null); }, [b]);
   useEffect(() => { let actif = true; setMairies(null); appeler<Mairie[]>('mairies', { insee }).then((m) => { if (actif) setMairies(m); }, () => { if (actif) setMairies([]); }); return () => { actif = false; }; }, [insee]);
@@ -306,7 +339,7 @@ function EtapeDossier({ b, maj, r }: P & { r: ReturnType<typeof bilan> }) {
     setEtat('Fabrication du PDF…');
     try { const x = await fabriquer({ ...r.dossier!, date: aujourdhui() }, final, r.facadePrete), nom = final ? 'dossier-declaration-prealable.pdf' : 'brouillon-declaration-prealable.pdf'; setLien({ octets: x.octets, nom }); setEtat(x.carte ? 'Le PDF est prêt.' : 'Le PDF est prêt, sans la carte de l’IGN qui ne répond pas.'); } catch (e) { setEtat((e as Error).message || 'Le PDF n’a pas pu être fabriqué.'); }
   };
-  return <Etape n={8} titre="Le dossier">
+  return <Etape n={n} titre="Le dossier">
     {r.dossier && <Planches dossier={r.dossier} facade={r.facadePrete} />}
     {!!r.blocages.length && <div className="note attention" data-blocages><p className="font-bold">Avant le PDF final :</p><ul className="list-disc pl-5">{[...new Set(r.blocages)].map((x) => <li key={x}>{x}</li>)}</ul></div>}
     <h3 className="font-bold text-[20px] text-noir mb-2">Signer sur papier</h3><p className="mb-3">Le PDF sort sans signature : imprimez, signez, datez.</p>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { aCompleter, remplirCerfa, valeursCerfa } from '@/moteur/cerfa';
-import { dossierFictif } from './fixtures';
+import { dossierFictif, photosFictives } from './fixtures';
 
 const modele = fs.readFileSync('public/cerfa/cerfa_16702-03.pdf');
 const relire = async (d = dossierFictif()) => (await PDFDocument.load(await remplirCerfa(modele, d, { aplatir: false }))).getForm();
@@ -33,6 +33,13 @@ describe('Cerfa', () => {
     const l = aCompleter(d).join(' | ');
     expect(l).toContain('Date de naissance'); expect(l).toContain('Emprise au sol'); expect(l).toContain('Résidence');
   });
+  it('DPC6, DPC7 et DPC8 sont cochées seulement quand elles sont dans le dossier', async () => {
+    const lire = async (d = dossierFictif()) => { const f = await relire(d); return ['P3GF1', 'P3GG1', 'P3GH1'].map((k) => f.getCheckBox(k).isChecked()); };
+    expect(await lire()).toEqual([false, false, false]);
+    const d = dossierFictif((d) => { d.photos = photosFictives(); d.photos.rue = null; }); expect(await lire(d)).toEqual([false, true, false]);
+    const l = aCompleter(d).join(' | '); expect(l).toContain('DPC6'); expect(l).not.toContain('DPC7'); expect(l).toContain('DPC8');
+  });
+  it('une photo sans point de vue est signalée', () => { const l = aCompleter(dossierFictif((d) => { d.photos = photosFictives(); d.photos.maison!.position = null; })).join(' | '); expect(l).toContain('DPC7 : point de vue'); expect(l).not.toContain('DPC8'); });
   it('la signature et les pièces de la phase 2 sont toujours annoncées à compléter', () => {
     const l = aCompleter(dossierFictif()).join(' | ');
     expect(l).toContain('Signature'); expect(l).toContain('DPC6'); expect(l).toContain('DPC7');

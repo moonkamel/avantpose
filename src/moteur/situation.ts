@@ -1,7 +1,8 @@
 import type { Dossier } from './dossier';
 import type { Pt } from './geometrie';
 import { cartouche, CODES } from './cartouche';
-import { couper, Feuille, ROUGE } from './feuille';
+import { couper, Feuille, ROUGE, ruban } from './feuille';
+import { dessinerVues, legendeVues, vuesDe } from './vues';
 
 export const ECHELLE_SITUATION = 5000;
 /** Rectangle à demander à l'IGN, en Lambert-93, et taille de l'image à 200 points par pouce. */
@@ -18,14 +19,16 @@ export function planSituation(d: Dossier, carte: string | null) {
   const P = (p: Pt): Pt => [z.x + z.l / 2 + ((d.terrain.origine[0] + p[0] / 100 - cx) * 1000) / f.echelle, z.y + z.h / 2 - ((d.terrain.origine[1] + p[1] / 100 - cy) * 1000) / f.echelle];
   if (carte) f.image(carte, z.x, z.y, z.l, z.h);
   else if (d.fictif) carteInventee(f);
-  const c: Pt = [z.x + z.l / 2, z.y + z.h / 2], q = d.terrain.contour.map(P), r = Math.max(7, ...q.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) + 3));
+  const c: Pt = [z.x + z.l / 2, z.y + z.h / 2], q = d.terrain.contour.map(P), vues = vuesDe(d), r = Math.max(vues.length ? 11 : 7, ...q.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) + 3));
   f.trait(q, { ferme: true, couleur: ROUGE, ep: 0.5, couche: 3 }); f.cercle(c, r, { couleur: ROUGE, ep: 0.8, couche: 3 });
-  f.trait([[c[0] + r * 0.71, c[1] - r * 0.71], [c[0] + r * 0.71 + 7, c[1] - r * 0.71 - 7]], { couleur: ROUGE, ep: 0.5, couche: 3 });
+  const renvoi: [Pt, Pt] = [[c[0] + r * 0.71, c[1] - r * 0.71], [c[0] + r * 0.71 + 7, c[1] - r * 0.71 - 7]]; f.trait(renvoi, { couleur: ROUGE, ep: 0.5, couche: 3 }); f.cotes.push(ruban(...renvoi, 0.3));
+  const nommer = dessinerVues(f, vues, P, 9);
   const p: Pt = [c[0] + r * 0.71 + 8.5, c[1] - r * 0.71 - 7], s = { taille: 4, gras: true, couleur: ROUGE };
   // Fond blanc sous le nom, au-dessus de la carte.
-  const [a, , b] = f.coins(p, 'Terrain du projet', s); f.trait([[a[0] - 1.5, a[1] - 1], [b[0] + 1.5, a[1] - 1], [b[0] + 1.5, b[1] + 1], [a[0] - 1.5, b[1] + 1]], { ferme: true, couleur: ROUGE, ep: 0.3, fond: '#ffffff', couche: 3 });
+  const [a, , b] = f.coins(p, 'Terrain du projet', s), cadre: Pt[] = [[a[0] - 1.5, a[1] - 1], [b[0] + 1.5, a[1] - 1], [b[0] + 1.5, b[1] + 1], [a[0] - 1.5, b[1] + 1]]; cadre.forEach((x, i) => f.cotes.push(ruban(x, cadre[(i + 1) % 4], 0.2))); f.trait(cadre, { ferme: true, couleur: ROUGE, ep: 0.3, fond: '#ffffff', couche: 3 });
   f.texte(p, 'Terrain du projet', s);
-  cartouche(f, d, [{ s: 'Cercle rouge : terrain du projet.' }, { s: carte ? 'Fond de carte : Plan IGN, © IGN, Géoplateforme.' : d.fictif ? 'Carte inventée, à la place de la carte IGN.' : 'Carte IGN non disponible.' }], true);
+  nommer([ruban([c[0] - r, c[1]], [c[0] + r, c[1]], r)]);
+  cartouche(f, d, [{ s: 'Cercle rouge : terrain du projet.' }, ...legendeVues(d), { s: carte ? 'Fond de carte : Plan IGN, © IGN, Géoplateforme.' : d.fictif ? 'Carte inventée, à la place de la carte IGN.' : 'Carte IGN non disponible.' }], true);
   return { feuille: f, bbox, pixels };
 }
 function carteInventee(f: Feuille) {

@@ -107,6 +107,23 @@ Bordeaux, Vannes, Vézelay et Ajain ne renvoient aucune zone, aucun document et 
 
 15 mairies trouvées sur 15, avec adresse, e-mail et téléphone, par le code de la commune (`api-lannuaire.service-public.gouv.fr`). Attention aux communes fusionnées : Les Sables-d'Olonne renvoient aussi une mairie déléguée.
 
+## 6. Les quatre points sur la photo, en simulation
+
+Mesuré le 22 décembre 2026 avec un appareil simulé. On décale chaque point au hasard, puis on compare la taille de l'ouvrage dessiné à la vraie. Photo de 26 mm.
+
+| Points touchés | Décalage de 3 points d'image : médiane / 9 fois sur 10 | Décalage de 12 : médiane / 9 fois sur 10 |
+|---|---|---|
+| **Les quatre coins du mur** | 0,3 % / 0,9 % | 1,2 % / 3,5 % |
+| Une baie | 0,7 % / 1,9 % | 3,0 % / 7,7 % |
+| Une fenêtre | 2,4 % / 7,6 % | 11,6 % / 37,2 % |
+| Une fenêtre, pour une clim | 1,4 % / 3,8 % | 5,6 % / 17,1 % |
+| Quatre repères au sol, pour un abri | 0,4 % / 0,8 % | 1,5 % / 3,4 % |
+
+- Le mur entier est le meilleur repère. Une petite fenêtre ne convient pas : l'écran prévient.
+- Le calcul suppose un téléphone tenu vers 1,60 m de haut, à peu près droit. C'est une aide souple, pas une contrainte. Sans elle, les écarts sont nettement plus grands.
+
+**Pas vérifié** : la méthode sur de vraies photos, avec la déformation de l'objectif et un sol en pente.
+
 ---
 
 ## Ce qui a changé dans le cahier des charges

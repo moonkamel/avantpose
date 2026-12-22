@@ -1,4 +1,4 @@
-import { SANS_OBJET, type Dossier } from '@/moteur/dossier';
+import { SANS_OBJET, SANS_PHOTO, type Dossier } from '@/moteur/dossier';
 import type { Pt } from '@/moteur/geometrie';
 
 const rect = (x: number, y: number, l: number, h: number): Pt[] => [[x, y], [x + l, y], [x + l, y + h], [x, y + h]];
@@ -20,7 +20,7 @@ export function dossierFictif(modif: (d: Dossier) => void = () => {}): Dossier {
     facade: { hauteurEgout: 300, hauteurFaitage: 620, toit: 'egout', materiaux: 'enduit ton pierre, tuiles brunes', confirmee: true,
       ouvertures: [{ nature: 'porte', x: 190, allege: 0, largeur: 240, hauteur: 215 }, { nature: 'fenetre', x: 700, allege: 95, largeur: 120, hauteur: 120 }] },
     declarant: { nom: 'EXEMPLE-LEFÈVRE', prenom: 'Zoé Anaïs', naissance: '1980-02-01', communeNaissance: "Saint-Étienne-d'Exemple", departementNaissance: '28', paysNaissance: 'France', numero: '12 bis', voie: 'rue des Tilleuls', codePostal: '28000', commune: 'Exempleville', telephone: '0100000000', email: 'zoe@example.com', accordEmail: true, residence: 'principale', empriseExistante: '86,40', plancherExistant: '74,20', plancherCree: '' },
-    poseur: '', date: '2026-12-22', fictif: true, mandat: null, lieuSignature: '',
+    poseur: '', date: '2026-12-22', fictif: true, mandat: null, photos: { ...SANS_PHOTO }, arbres: [], image: null, lieuSignature: '',
   };
   modif(d);
   return d;
