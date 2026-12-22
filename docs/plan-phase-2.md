@@ -58,7 +58,7 @@ L'étape 9 suffit pour déposer. Si aucun modèle d'IA ne convient, on s'en pass
 - L'ouvrage est dessiné par-dessus toute la photo, même une plante placée devant. L'écran le dit.
 - Modifier une cote, une photo ou un point annule la validation de l'image.
 
-**Correction du cahier à valider (partie 11).** Le cahier demande de toucher « la plus grande porte ou fenêtre ». La simulation montre que les quatre coins du mur sont bien plus précis (`docs/verifications.md`, partie 6). L'écran propose donc les coins du mur en premier, et garde les ouvertures en secours.
+**Correction du cahier validée le 22 décembre 2026 (partie 11).** Le cahier demandait de toucher « la plus grande porte ou fenêtre ». La simulation montre que les quatre coins du mur sont bien plus précis (`docs/verifications.md`, partie 6). L'écran propose donc les coins du mur en premier, et garde les ouvertures en secours.
 
 ### Lot C. Le réel
 

@@ -139,6 +139,7 @@ Changements validés et appliqués le 22 décembre 2026 (version 1.1).
 | 9 | Résolution de la carte non précisée | 200 points par pouce, 1/5 000 par défaut | Noms de rues lisibles |
 | 10 | Se remplit ou texte par-dessus | Se remplit. Noter les trois pièges et la limite de trois parcelles | Mesuré |
 | 11 | Quatre points touchés | Ajouter une loupe et le conseil « la plus grande ouverture » | Erreur divisée par cinq environ |
+| 11 | La plus grande ouverture | Les quatre coins du mur d'abord, l'ouverture en secours | Partie 6 : 3,5 % d'écart au lieu de 7,7 % (baie) ou 37,2 % (fenêtre), 9 fois sur 10 |
 | 12 | Bâtiments : BD TOPO | Contours du **cadastre**, hauteur de la BD TOPO | Écart de plus d'un mètre une fois sur huit |
 | 12 | Zone vide non traitée | Vide et pas `is_rnu` : « zone non publiée, à vérifier en mairie » | Bordeaux, Vannes, Vézelay, Ajain |
 | 12 | Liste des monuments à prévoir | Copie mensuelle chez nous. Monument sans position dans la commune : contrôle manuel | 3 oublis sur 90, API instable |

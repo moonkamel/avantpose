@@ -1,6 +1,6 @@
 # Avant-Pose, cahier des charges
 
-Version 1.3, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`, puis après la phase 1 (carte, partie 15) et avec le plan de la phase 2 (parties 4 et 11).
+Version 1.4, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`, puis après la phase 1 (carte, partie 15) et avec le plan de la phase 2 (parties 4 et 11), et pendant le lot B (partie 11, coins du mur).
 
 Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les parties 7 à 18 servent à le construire. La partie 21 liste ce que je n'ai pas pu vérifier.
 
@@ -279,7 +279,7 @@ On joint DP6, DP7, DP8 et la notice même quand elles ne sont pas exigées : ell
 La taille et la position viennent de la géométrie, jamais de l'IA.
 
 1. L'utilisateur touche quatre points dont on connaît les distances réelles, avec une loupe sous le doigt : un point mal placé fausse la taille de plus de 25 % dans les pires cas.
-   - Pergola accolée, clim : les quatre coins de la plus grande porte ou fenêtre du mur, déjà mesurée à l'étape façade.
+   - Pergola accolée, clim : les quatre coins du mur, dont la longueur et la hauteur sont saisies à l'étape façade. C'est le repère le plus précis en simulation (`docs/verifications.md`, partie 6). S'ils ne sont pas tous visibles : les quatre coins de la plus grande porte ou fenêtre, avec un avertissement si elle est petite.
    - Abri, ouvrage isolé : quatre repères posés au sol à ses coins avant la photo (un pot, une chaise, un trait de craie).
 2. Avec ces points et la focale lue dans la photo (26 mm par défaut si l'information manque), on calcule la position de l'appareil et on affiche l'ouvrage en 3D, à la bonne taille et au bon endroit. Un réglage fin reste possible au doigt.
 3. Cette première version est déjà utilisable. Elle ne coûte rien et reste disponible quoi qu'il arrive.
