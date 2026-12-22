@@ -1,4 +1,4 @@
--- Base d'Avant-Pose. Une organisation ne voit que ses lignes : la protection est portée par chaque table.
+-- Base de Préalable. Une organisation ne voit que ses lignes : la protection est portée par chaque table.
 -- Vérifié par tests/isolation.test.ts. Rien n'est encore installé sur un vrai serveur.
 create schema if not exists prive;
 revoke all on schema prive from public;

@@ -47,13 +47,13 @@ export default function Application() {
     sur(); addEventListener('popstate', sur); return () => removeEventListener('popstate', sur);
   }, []);
   const liste = async () => { await enregistrer.current(); const f = await fiches().catch(() => []); history.pushState(null, '', location.pathname); setVue(f); scrollTo(0, 0); };
-  const logo = <p className="font-titre text-[32px] leading-none text-noir">Avant-Pose</p>;
+  const logo = <p className="font-titre text-[32px] leading-none text-noir">Préalable</p>;
   if (!vue) return <main className="p-4">Chargement…</main>;
   if (Array.isArray(vue)) return <main className="mx-auto max-w-[760px] px-4 pb-24"><header className="py-4">{logo}</header><Liste fiches={vue} jour={aujourdhui()} nouveau={() => ouvrir(neuf())} /></main>;
   return <main className="mx-auto max-w-[760px] px-4 pb-24">
     <header className="flex flex-wrap items-center justify-between gap-2 py-4">{logo}<button type="button" className="bouton clair" onClick={liste}>Mes dossiers</button></header>
     <h1 className="text-[clamp(40px,11vw,64px)] mb-3">Votre dossier de mairie</h1>
-    <p className="mb-8">Avant-Pose est un service privé. La mairie décide. {garde ? 'Votre saisie reste sur cet appareil. Un brouillon s’efface après 30 jours sans modification.' : 'Cet appareil ne garde pas votre saisie : ne fermez pas la page.'}</p>
+    <p className="mb-8">Préalable est un service privé. La mairie décide. {garde ? 'Votre saisie reste sur cet appareil. Un brouillon s’efface après 30 jours sans modification.' : 'Cet appareil ne garde pas votre saisie : ne fermez pas la page.'}</p>
     <UnDossier key={vue.fiche.id} depart={vue} enregistrer={enregistrer} setGarde={setGarde} liste={liste} />
   </main>;
 }

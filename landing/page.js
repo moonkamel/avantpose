@@ -21,10 +21,10 @@ function formalite() {
   if (S.type === 'clim') return [dp, '1 mois', "Fixé en façade, le boîtier change l’aspect de la maison : il faut une déclaration. Posé au sol sans toucher au bâtiment, il en est dispensé."];
   if (S.type === 'pergola') return s <= 20
     ? [dp, '1 mois', "Adossée, la pergola change l’aspect de la maison : une déclaration suffit jusqu’à 20 m²."]
-    : ['Permis ou déclaration', 'selon la zone', "Entre 20 et 40 m² : déclaration en zone urbaine d’un PLU, permis de construire ailleurs. Avant-Pose démarre avec les projets jusqu’à 20 m²."];
+    : ['Permis ou déclaration', 'selon la zone', "Entre 20 et 40 m² : déclaration en zone urbaine d’un PLU, permis de construire ailleurs. Préalable démarre avec les projets jusqu’à 20 m²."];
   if (s <= 5) return ['Rien à déposer', 'aucune', "Jusqu’à 5 m², un abri isolé est dispensé de formalité. Les règles du PLU s’appliquent quand même."];
   return s <= 20 ? [dp, '1 mois', 'Entre 5 et 20 m², un abri isolé passe en déclaration préalable.']
-    : ['Permis de construire', '2 mois', "Au-delà de 20 m², c’est un permis de construire. Avant-Pose ne le fait pas encore."];
+    : ['Permis de construire', '2 mois', "Au-delà de 20 m², c’est un permis de construire. Préalable ne le fait pas encore."];
 }
 
 /* ---------- dessin : outils ---------- */
@@ -208,8 +208,8 @@ function boutonsCotes() {
 
 /* ---------- textes selon le public ---------- */
 const TEXTES = {
-  poseur: { titre: 'Le dossier de\u00a0mairie, prêt avant de\u00a0quitter le\u00a0client', chapo: "Une adresse, les cotes, trois photos. Avant-Pose remplit le Cerfa, dessine les plans et place votre ouvrage sur la photo du terrain. Le client signe, il ne reste qu’à déposer.", visite: 'Tout se fait pendant le rendez-vous', signature: 'Le client signe sur votre téléphone. Vous repartez avec un PDF complet et la marche à suivre pour sa mairie.' },
-  particulier: { titre: 'Votre dossier de\u00a0mairie, plans\u00a0compris', chapo: "Pour déclarer vos travaux, donnez l’adresse, les cotes et trois photos. Avant-Pose remplit le Cerfa, dessine les plans et place votre projet sur la photo du terrain. Vous relisez, vous signez, vous déposez.", visite: 'Quatre étapes, sans logiciel de dessin', signature: 'Vous signez à l’écran. Vous récupérez un PDF complet et la marche à suivre pour votre mairie.' }
+  poseur: { titre: 'Le dossier de\u00a0mairie, prêt avant de\u00a0quitter le\u00a0client', chapo: "Une adresse, les cotes, trois photos. Préalable remplit le Cerfa, dessine les plans et place votre ouvrage sur la photo du terrain. Le client signe, il ne reste qu’à déposer.", visite: 'Tout se fait pendant le rendez-vous', signature: 'Le client signe sur votre téléphone. Vous repartez avec un PDF complet et la marche à suivre pour sa mairie.' },
+  particulier: { titre: 'Votre dossier de\u00a0mairie, plans\u00a0compris', chapo: "Pour déclarer vos travaux, donnez l’adresse, les cotes et trois photos. Préalable remplit le Cerfa, dessine les plans et place votre projet sur la photo du terrain. Vous relisez, vous signez, vous déposez.", visite: 'Quatre étapes, sans logiciel de dessin', signature: 'Vous signez à l’écran. Vous récupérez un PDF complet et la marche à suivre pour votre mairie.' }
 };
 function profil(p) {
   const pro = p === 'poseur';

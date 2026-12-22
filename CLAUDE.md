@@ -1,4 +1,4 @@
-# Avant-Pose
+# Préalable
 
 Application web mobile qui fabrique un dossier de déclaration préalable de travaux (Cerfa, plans, image, notice) à partir d'une adresse, de cotes et de trois photos. Pour les poseurs, puis les particuliers.
 

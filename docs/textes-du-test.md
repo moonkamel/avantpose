@@ -1,6 +1,6 @@
 # Textes du test : poseurs et particuliers
 
-Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser une fois la page en ligne sur avantpose.fr. Remplacer ce qui est entre crochets.
+Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser une fois la page en ligne sur prealable.fr. Remplacer ce qui est entre crochets.
 
 ## 1. Poseurs : l'e-mail
 
@@ -18,16 +18,16 @@ Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser 
 >
 > Vous posez des pergolas à [ville]. Qui prépare le dossier de mairie : vous, votre client, ou quelqu'un d'autre ?
 >
-> Je construis Avant-Pose, un outil sur téléphone pour le faire pendant le rendez-vous. Vous donnez l'adresse, les cotes et trois photos. Il remplit le Cerfa, dessine les plans et place l'ouvrage sur la photo. Le client signe, il reste à déposer.
+> Je construis Préalable, un outil sur téléphone pour le faire pendant le rendez-vous. Vous donnez l'adresse, les cotes et trois photos. Il remplit le Cerfa, dessine les plans et place l'ouvrage sur la photo. Le client signe, il reste à déposer.
 >
 > L'ouverture est prévue en mars 2027. Avant de finir, je veux savoir si cela vous servirait vraiment. La page montre le principe et le prix :
 >
-> https://avantpose.fr/?utm_source=email&utm_campaign=poseurs#poseur
+> https://prealable.fr/?utm_source=email&utm_campaign=poseurs#poseur
 >
 > Si cela ne vous sert à rien, dites-moi pourquoi en une ligne : cela m'aide autant.
 >
 > [Prénom Nom]
-> Avant-Pose, service privé, [téléphone]
+> Préalable, service privé, [téléphone]
 >
 > J'ai trouvé votre adresse dans l'annuaire public des entreprises RGE. Répondez « non » et je ne vous écrirai plus.
 
@@ -44,15 +44,15 @@ Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser 
 >
 > Je reviens vers vous une seule fois au sujet des dossiers de mairie. Une question suffit : combien en faites-vous par mois, et combien de temps vous prend chacun ?
 >
-> La page est ici si vous voulez voir : https://avantpose.fr/?utm_source=email&utm_campaign=relance#poseur
+> La page est ici si vous voulez voir : https://prealable.fr/?utm_source=email&utm_campaign=relance#poseur
 >
-> [Prénom Nom], Avant-Pose
+> [Prénom Nom], Préalable
 >
 > Répondez « non » et je ne vous écrirai plus.
 
 ## 2. Poseurs : message direct
 
-> Bonjour, vous posez des pergolas à [ville] ? Je construis un outil sur téléphone qui prépare le dossier de mairie pendant le rendez-vous : Cerfa, plans, image. Qui s'en occupe chez vous aujourd'hui ? Si le sujet vous parle : https://avantpose.fr/?utm_source=message&utm_campaign=poseurs#poseur
+> Bonjour, vous posez des pergolas à [ville] ? Je construis un outil sur téléphone qui prépare le dossier de mairie pendant le rendez-vous : Cerfa, plans, image. Qui s'en occupe chez vous aujourd'hui ? Si le sujet vous parle : https://prealable.fr/?utm_source=message&utm_campaign=poseurs#poseur
 
 ## 3. Poseurs : groupes du métier
 
@@ -62,7 +62,7 @@ Demander d'abord à l'administrateur si ce type de message est accepté.
 >
 > Je construis un outil qui le prépare sur téléphone, chez le client. Il ouvre en mars 2027. Je cherche des avis francs, y compris « ça ne sert à rien ».
 >
-> La page, avec le prix : https://avantpose.fr/?utm_source=groupe&utm_campaign=poseurs#poseur
+> La page, avec le prix : https://prealable.fr/?utm_source=groupe&utm_campaign=poseurs#poseur
 
 ## 4. Réponses prêtes
 
@@ -80,7 +80,7 @@ La liste des poseurs contient des données personnelles : la garder hors de ce d
 
 **À vérifier avant de payer.** Google encadre les annonces sur les documents et services publics. Je n'ai pas pu établir si l'aide à une déclaration de travaux est concernée. Lire la [liste de Google](https://support.google.com/adspolicy/answer/13156083?hl=fr). Si l'annonce est refusée, demander l'exclusion par leur formulaire, sans chercher à contourner. Tant qu'elle n'est pas acceptée, rien n'est dépensé.
 
-**Page visée** : `https://avantpose.fr/?utm_source=google&utm_campaign=particuliers#particulier`
+**Page visée** : `https://prealable.fr/?utm_source=google&utm_campaign=particuliers#particulier`
 
 **Titres** (30 caractères au plus)
 - Dossier de mairie pour pergola

@@ -2,7 +2,7 @@
 type Exemple = { titre: string; description: string; intro: string; plans: [number, string, string][]; cerfa: [number, string][] };
 const SITUATION: [number, string, string] = [21, 'DPC1, plan de situation', 'Il montre où se trouve le terrain dans la commune. Dans un vrai dossier, le fond est la carte de l’IGN.'];
 const NOTICE = 'Elle résume le projet, avec les seules informations saisies. Elle est facultative.';
-const FIN = 'Voici les pièces produites par Avant-Pose. Dans cet exemple, les photos sont remplacées par un décor dessiné. La mairie décide.';
+const FIN = 'Voici les pièces produites par Préalable. Dans cet exemple, les photos sont remplacées par un décor dessiné. La mairie décide.';
 const photos = (n: number): [number, string, string][] => [[n, 'DPC6, image du projet', 'L’ouvrage est dessiné sur la photo, à la taille donnée par les cotes. Ici, le décor est inventé.'], [n + 1, 'DPC7, photo de près', 'Le plan de situation et le plan de masse montrent d’où elle est prise. Ici, un décor inventé.'], [n + 2, 'DPC8, photo de loin', 'Le terrain vu de la rue. Ici, un décor inventé.']];
 export const EXEMPLES: Record<'pergola' | 'abri' | 'clim', Exemple> = {
   pergola: {
