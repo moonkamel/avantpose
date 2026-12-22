@@ -16,11 +16,12 @@ export function texteHauteur(o: Ouvrage): string[] {
   if (!estGroupe(o)) return [`hauteur ${metres(sommet(o))}`];
   return [`hauteur ${metres(o.hauteurMur)}`, o.fixation === 'sol' ? 'au sol' : o.pied ? `à ${metres(o.pied)} du sol` : 'hauteur de pose à préciser'];
 }
+// Le nombre saisi est celui de la façade : un ouvrage isolé a aussi une rangée arrière.
 const mots = (...m: string[]) => m.map((x) => x.trim()).filter(Boolean).join(' ') || 'à préciser';
 export function materiaux(o: Ouvrage): string[] {
   if (estGroupe(o)) return [`Habillage : ${o.habillage || 'à préciser'}`, `Teinte : ${o.teinte || 'à préciser'}`];
   const s = mots(o.structure.toLowerCase(), o.teinte), c = `Couverture : ${o.couverture || 'à préciser'}`;
-  return o.type === 'abri' ? [`Murs : ${s}`, `${c}, ${TOITS[o.toit]}`] : [`Structure : ${s}, ${o.poteaux} poteaux`, c];
+  return o.type === 'abri' ? [`Murs : ${s}`, `${c}, ${TOITS[o.toit]}`] : [`Structure : ${s}, ${o.poteaux * (o.pose === 'isole' ? 2 : 1)} poteaux`, c];
 }
 export const typeTravaux = (o: Ouvrage) => (o.type === 'clim' || o.type === 'pac'
   ? `${o.type === 'clim' ? 'Climatisation' : 'Pompe à chaleur'}, groupe extérieur ${o.fixation === 'mur' ? 'en façade' : 'au sol'}`

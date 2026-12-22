@@ -241,6 +241,7 @@ $('form').addEventListener('submit', async e => {
 });
 
 /* ---------- démarrage ---------- */
+for (const d of document.querySelectorAll('footer details')) if (location.hash === '#' + d.id) d.open = true;
 $('mentions').textContent = CFG.editeur ? `Éditeur : ${CFG.editeur}. Hébergeur : ${CFG.hebergeur}. Contact : ${CFG.contact}.` : "Éditeur, adresse, SIRET et hébergeur : à compléter avant la mise en ligne.";
 $('responsable').textContent = CFG.editeur || 'à compléter avant la mise en ligne';
 $('mesure').hidden = !CFG.posthogKey;
@@ -255,7 +256,7 @@ function reprendre(d) {
   for (const [k, v] of Object.entries(d.f || {})) for (const e of document.getElementsByName(k)) if (e.type === 'radio') e.checked = e.value === v; else e.value = v;
   profil(d.f?.profil || 'poseur'); boutonsCotes(); dessiner();
 }
-choisirPublic(location.hash === '#particulier' ? 'particulier' : 'poseur');
+choisirPublic(location.hash === '#particulier' || new URLSearchParams(location.search).get('pour') === 'particulier' ? 'particulier' : 'poseur');
 boutonsCotes(); dessiner();
 hot?.ready?.(reprendre);
 document.fonts?.ready.then(dessiner);

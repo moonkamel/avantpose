@@ -404,18 +404,26 @@ Versions stables relevées sur npm le 22 décembre 2026. Prendre la version corr
 
 Volumes mensuels et difficulté sur 100, France, Semrush, décembre 2026.
 
-| Page | Requêtes visées |
+| Page (dans `landing/`) | Requêtes visées |
 |---|---|
-| Exemple de dossier abri de jardin | exemple DP abri de jardin pdf (590, 19) |
-| Exemple de dossier pergola | exemple DP pergola (480, 15) |
-| Exemple de dossier carport | DP carport (170, 9) |
-| Exemple de dossier climatisation | exemple climatisation (140, 10) |
-| Plan de masse, avec un outil gratuit | plan de masse (14 800, 19), plan de masse gratuit (1 300, 25), plan de masse pdf gratuit (880, 12) |
-| Plan de situation, avec un outil gratuit | plan de situation (6 600, 31) |
+| Accueil, pour les poseurs | nom du service, logiciel de déclaration préalable |
+| Guide de la déclaration préalable | déclaration préalable de travaux (12 100, 25), déclaration préalable (5 400, 27) |
+| Le Cerfa 16702 | cerfa déclaration préalable (3 600, 13), cerfa 16702 (2 900, 10), dpc1 (880, 12) |
+| Exemple pergola | exemple déclaration préalable pergola (480, 15) |
+| Exemple abri de jardin | déclaration abri de jardin (880, 19), exemple abri de jardin pdf (590, 19) |
+| Exemple carport | carport permis de construire (720, 18), déclaration préalable carport (170, 9) |
+| Exemple climatisation | déclaration préalable climatisation (140, 19) |
+| Plan de masse | plan de masse (14 800, 19), plan de masse gratuit (1 300, 25), exemple plan de masse (1 300, 19) |
+| Plan de situation | plan de situation (6 600, 31) |
+| Plan des façades | plan des façades et des toitures (590, 19), plan de façade (390, 20) |
 | Plan de coupe | plan de coupe (2 900, 14) |
 
-- L'outil gratuit donne le plan du terrain existant, à l'échelle, depuis l'adresse. Le moteur de la phase 1 suffit à le faire.
-- Les premières pages sortent en janvier avec un dossier d'exemple sur un terrain fictif, signalé comme tel. Les vrais dossiers les remplacent dès qu'on a l'accord écrit des propriétaires, noms et adresses masqués.
+- Les pages sont prêtes depuis le 22 décembre 2026. Leurs textes sont dans `scripts/pages-publiques.ts`, leurs seuils viennent de `regles.json`. Après un changement : `npm run pages`. Si un exemple change : `npm run exemple`, puis `python3 scripts/images-accueil.py`, puis `npm run pages`.
+- L'outil gratuit donnerait le plan du terrain existant, à l'échelle, depuis l'adresse. Il attend la décision du 17 janvier. Concurrent déjà en place : plan-de-masse.fr, deuxième sur « plan de masse ».
+- Les exemples sont sur un terrain fictif, signalé comme tel. Les vrais dossiers les remplacent dès qu'on a l'accord écrit des propriétaires, noms et adresses masqués.
+- « Préalable » est un mot courant : toujours écrire prealable.fr dans les messages.
+- Pas de page par ville ni d'articles en série.
+- À l'ouverture : déclarer le site dans la Search Console de Google (gratuite) et y envoyer `sitemap.xml`.
 - Chaque page montre toutes les pièces en image : « exemple » et « pdf » sont les mots que les gens tapent.
 
 ---

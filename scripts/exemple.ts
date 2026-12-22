@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { abriFictif } from '@/exemple/abri';
+import { carportFictif } from '@/exemple/carport';
 import { climFictive } from '@/exemple/clim';
 import { dossierFictif } from '@/exemple/pergola';
 import { EXEMPLES } from '@/exemple/pages';
@@ -25,6 +26,7 @@ const trace = [Array.from({ length: 60 }, (_, i): [number, number] => [0.1 + i *
 const LISTE: [keyof typeof EXEMPLES, Dossier][] = [
   ['pergola', dossierFictif((d) => { d.poseur = 'Pergolas Fictives'; d.lieuSignature = 'Exempleville'; d.mandat = { nom: 'Pergolas Fictives', representant: 'Sam Exemple', adresse: '1 rue Inventée, 28000 Exempleville' }; })],
   ['abri', abriFictif((d) => { d.poseur = 'Abris Fictifs'; })],
+  ['carport', carportFictif((d) => { d.poseur = 'Carports Fictifs'; })],
   ['clim', climFictive((d) => { d.poseur = 'Climatisations Fictives'; })],
 ];
 it.concurrent.each(LISTE)('dossier d’exemple : %s', async (nom, d) => {

@@ -4,7 +4,7 @@ const SITUATION: [number, string, string] = [21, 'DPC1, plan de situation', 'Il 
 const NOTICE = 'Elle résume le projet, avec les seules informations saisies. Elle est facultative.';
 const FIN = 'Voici les pièces produites par Préalable. Dans cet exemple, les photos sont remplacées par un décor dessiné. La mairie décide.';
 const photos = (n: number): [number, string, string][] => [[n, 'DPC6, image du projet', 'L’ouvrage est dessiné sur la photo, à la taille donnée par les cotes. Ici, le décor est inventé.'], [n + 1, 'DPC7, photo de près', 'Le plan de situation et le plan de masse montrent d’où elle est prise. Ici, un décor inventé.'], [n + 2, 'DPC8, photo de loin', 'Le terrain vu de la rue. Ici, un décor inventé.']];
-export const EXEMPLES: Record<'pergola' | 'abri' | 'clim', Exemple> = {
+export const EXEMPLES: Record<'pergola' | 'abri' | 'carport' | 'clim', Exemple> = {
   pergola: {
     titre: 'Exemple de déclaration préalable pour une pergola', description: 'Les pièces d’une déclaration préalable pour une pergola de 12 m² accolée à une maison, en images et en PDF. Exemple fictif.',
     intro: `Une pergola en aluminium de 4 m sur 3 m, contre une maison. Elle fait 12 m² : il faut une déclaration préalable, car l’aspect de la maison change. ${FIN}`,
@@ -16,6 +16,12 @@ export const EXEMPLES: Record<'pergola' | 'abri' | 'clim', Exemple> = {
     intro: `Un abri en bois de 3 m sur 2,50 m, au fond du jardin. Il fait 7,50 m² : au-delà de 5 m², il faut une déclaration préalable. ${FIN}`,
     plans: [SITUATION, [22, 'DPC2, plan de masse', 'L’abri, ses dimensions, et ses distances aux limites et à la maison.'], [23, 'DPC4, façades', 'Les quatre façades de l’abri, avec les hauteurs, les matériaux et la teinte.'], ...photos(24), [27, 'Notice', NOTICE]],
     cerfa: [[6, 'Les travaux'], [7, 'Les surfaces']],
+  },
+  carport: {
+    titre: 'Exemple de déclaration préalable pour un carport', description: 'Les pièces d’une déclaration préalable pour un carport de 15 m², en images et en PDF. Exemple fictif.',
+    intro: `Un carport de 3 m sur 5 m, séparé de la maison. Il fait 15 m² : au-delà de 5 m², il faut une déclaration préalable. ${FIN}`,
+    plans: [SITUATION, [22, 'DPC2, plan de masse', 'Le carport, ses dimensions, et ses distances aux limites et à la maison.'], [23, 'DPC4, façades', 'Les façades du carport, avec les hauteurs, les matériaux et la teinte.'], ...photos(24), [27, 'Notice', NOTICE]],
+    cerfa: [[6, 'Les travaux'], [7, 'L’emprise au sol']],
   },
   clim: {
     titre: 'Exemple de déclaration préalable pour une climatisation', description: 'Les pièces d’une déclaration préalable pour un groupe de climatisation en façade, en images et en PDF. Exemple fictif.',

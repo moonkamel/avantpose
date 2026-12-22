@@ -36,7 +36,7 @@ test('page de test : les pièces portent les codes imprimés sur le Cerfa', asyn
 });
 test('page de test : textes légaux remplis depuis les réglages, et sécurité sans blocage', async ({ page }) => {
   const bloques: string[] = []; page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) bloques.push(m.text()); });
-  const csp = readFileSync('landing/.htaccess', 'utf8').match(/Content-Security-Policy "([^"]+)"/)![1], type = (f: string) => ({ html: 'text/html', js: 'text/javascript', woff2: 'font/woff2' })[f.split('.').pop()!] ?? 'text/plain';
+  const csp = readFileSync('landing/.htaccess', 'utf8').match(/Content-Security-Policy "([^"]+)"/)![1], type = (f: string) => ({ html: 'text/html', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2' })[f.split('.').pop()!] ?? 'text/plain';
   let envoye = false; await page.route('https://abcd.supabase.co/**', (r) => { envoye = true; return r.fulfill({ status: 201, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } }); });
   await page.route('https://page.example/**', (r) => { const f = new URL(r.request().url()).pathname.slice(1) || 'index.html'; const body = f === 'config.js' ? "window.AVANT_POSE = { supabaseUrl: 'https://abcd.supabase.co', supabaseKey: 'x', editeur: 'Société Fictive', contact: 'contact@example.com', hebergeur: 'Hébergeur Fictif' };" : readFileSync(`landing/${f}`); return r.fulfill({ contentType: type(f), headers: { 'Content-Security-Policy': csp }, body }); });
   await page.goto('https://page.example/'); await page.getByText('Mentions légales').click(); await expect(page.locator('#mentions')).toContainText('Société Fictive'); await expect(page.locator('#mentions')).toContainText('Hébergeur Fictif');

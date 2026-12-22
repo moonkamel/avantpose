@@ -11,6 +11,7 @@
     "types": "tsc --noEmit",
     "e2e": "npm run build && playwright test",
     "monuments": "node scripts/monuments.mjs",
+    "pages": "node scripts/pages-publiques.ts",
     "page": "node scripts/verifier-page.ts",
     "exemple": "vitest run --config vitest.exemple.config.ts"
   },

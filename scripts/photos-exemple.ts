@@ -12,6 +12,7 @@ const T = { focale: 26, l: 2000, h: 1500 };
 const PRISES: Record<string, { projet: Appareil; maison: Appareil }> = {
   pergola: { projet: { ou: [300, 1300, 160], vise: [470, 0, 180], ...T }, maison: { ou: [650, 1350, 160], vise: [500, 0, 190], ...T } },
   abri: { projet: { ou: [380, 1420, 160], vise: [900, 950, 110], ...T }, maison: { ou: [150, 1400, 160], vise: [650, 0, 170], ...T } },
+  carport: { projet: { ou: [420, 1500, 160], vise: [980, 450, 130], ...T }, maison: { ou: [150, 1400, 160], vise: [650, 0, 170], ...T } },
   clim: { projet: { ou: [450, 1000, 160], vise: [560, 0, 185], ...T }, maison: { ou: [450, 1350, 160], vise: [500, 0, 190], ...T } },
 };
 const RUE: Appareil = { ou: [560, -2000, 160], vise: [500, 0, 200], ...T };
