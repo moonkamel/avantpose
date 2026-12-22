@@ -1,0 +1,7 @@
+.env.local
+.env*.local
+node_modules/
+.next/
+.vercel/
+# photos et PDF de test : peuvent contenir des données personnelles
+essais/fichiers/

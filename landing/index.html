@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avant-Pose, dossier de mairie</title>
+<meta name="claude:search" content="Page de lancement d'Avant-Pose, un outil qui prépare le dossier de déclaration préalable de travaux d'une pergola, d'un abri de jardin ou d'une clim. On tire un mètre ruban jaune et le plan de masse se redessine. Tarifs, questions et formulaire pour être prévenu de l'ouverture. Aussi : landing page, page d'attente, waitlist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd208'/%3E%3Cpath d='M4 0v14M10 0v8M16 0v20M22 0v8M28 0v14' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="Une adresse, les cotes, trois photos : Avant-Pose remplit le Cerfa, dessine les plans et place l'ouvrage sur la photo du terrain. Pergolas, abris de jardin, clims. Ouverture en mars 2027.">
+<style>
+/* Principe : le papier est blanc, le trait est noir, le mètre est jaune.
+   Le rouge ne sert qu'à une chose : montrer le projet, comme sur un vrai plan. */
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-xc-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Sofia";src:url(fonts/sofia-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sofia";src:url(fonts/sofia-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--papier:#fff;--noir:#000;--texte:#2a2a2a;--metre:#ffd208;--projet:#d3101d;--trait:#c9c9c9;--titre:"Sofia XC","Arial Narrow",Impact,sans-serif;--corps:"Sofia",system-ui,"Segoe UI",sans-serif;--marge:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--papier);color:var(--texte);font:17px/1.55 var(--corps);overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:800;color:var(--noir);line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,60px)}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.bande{padding:clamp(48px,7vw,96px) var(--marge)}
+.large{max-width:1240px;margin-inline:auto}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:2px solid var(--noir);background:var(--noir);color:#fff;font:700 18px/1.2 var(--corps);text-decoration:none;cursor:pointer}
+.bouton:hover{background:#fff;color:var(--noir)}
+:focus-visible{outline:3px solid var(--noir);outline-offset:3px}
+.choix{display:flex;flex-wrap:wrap;gap:0;border:0;margin:0;padding:0}
+.choix legend{float:left;padding:0;margin-right:14px;line-height:46px}
+.choix label{position:relative;display:block;margin-left:-2px;cursor:pointer}
+.choix input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choix span{display:flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid var(--noir);background:#fff;color:var(--noir);font-weight:700}
+.choix input:checked+span{background:var(--noir);color:#fff}
+.choix input:focus-visible+span{outline:3px solid var(--noir);outline-offset:3px;position:relative;z-index:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tete{display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:16px var(--marge);max-width:calc(1240px + 2*var(--marge));margin-inline:auto}
+.tete b{font:800 32px/1 var(--titre);color:var(--noir);margin-right:auto}
+.tete a{min-height:44px;display:flex;align-items:center}
+.tete a:not(.bouton){text-decoration:none}.tete a:not(.bouton):hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:720px){.tete a:not(.bouton){display:none}.tete .bouton{min-height:44px;padding:6px 16px;font-size:16px}}
+</style>
+<header class="tete">
+  <b>Avant-Pose</b>
+  <a href="#pieces">Les pièces</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions</a>
+  <a class="bouton" href="#inscription" data-suivi="cta_entete">Être prévenu</a>
+</header>
+
+<main>
+<style>
+.accueil{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(24px,3.6vw,52px);align-items:center;padding:clamp(8px,1.5vw,20px) var(--marge) 0;max-width:calc(1240px + 2*var(--marge));margin-inline:auto}
+.accueil h1{font-size:clamp(46px,5.9vw,80px);line-height:.94;margin:26px 0 20px}
+.accueil .intro p{font-size:19px;max-width:44ch}
+.accueil .bouton{margin:26px 0 12px}
+.accueil small{display:block;font-size:15px}
+.planche{margin:0;border:2px solid var(--noir);background:#fff}
+.planche svg{display:block;width:100%;height:auto}
+.cartouche{display:grid;grid-template-columns:1.5fr 1.5fr 1fr;margin:0;border-top:2px solid var(--noir);font-size:15px;line-height:1.3}
+.cartouche div{padding:9px 12px}.cartouche div+div{border-left:2px solid var(--noir)}
+.cartouche dt{font-size:13px}.cartouche dd{margin:0;font-weight:700;color:var(--noir)}
+@media(max-width:900px){.accueil{grid-template-columns:minmax(0,1fr)}.accueil h1{margin-top:20px}}
+@media(min-width:901px) and (max-height:820px){.accueil{grid-template-columns:minmax(0,1fr) min(53%,calc((100vh - 300px)*1.4))}.tete{padding-block:10px}.accueil h1{font-size:clamp(46px,5.1vw,68px);margin:16px 0 14px}.accueil .bouton{margin:18px 0 8px}.accueil+style+.atelier{padding-top:20px}}
+@media(max-width:460px){.cartouche{font-size:14px}.cartouche div{padding:8px 9px}}
+</style>
+<section class="accueil">
+  <div class="intro">
+    <fieldset class="choix"><legend>Vous êtes</legend>
+      <label><input type="radio" name="public" id="pub-poseur" value="poseur" checked><span>Poseur</span></label>
+      <label><input type="radio" name="public" id="pub-particulier" value="particulier"><span>Particulier</span></label>
+    </fieldset>
+    <h1 data-v="titre">Le dossier de&nbsp;mairie, prêt avant de&nbsp;quitter le&nbsp;client</h1>
+    <p data-v="chapo">Une adresse, les cotes, trois photos. Avant-Pose remplit le Cerfa, dessine les plans et place votre ouvrage sur la photo du terrain. Le client signe, il ne reste qu’à déposer.</p>
+    <a class="bouton" href="#inscription" data-suivi="cta_accueil">Me prévenir à l’ouverture</a>
+    <small>Ouverture en mars 2027, pour les pergolas, les abris de jardin et les clims.</small>
+  </div>
+  <figure class="planche">
+    <svg id="plan" role="img" aria-label="Plan de masse"></svg>
+    <dl class="cartouche">
+      <div><dt>Pièce</dt><dd id="c-piece">DP2 Plan de masse</dd></div>
+      <div><dt>Projet</dt><dd id="c-projet">Pergola</dd></div>
+      <div><dt>Terrain</dt><dd>Exemple fictif</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<style>
+.atelier{padding-top:clamp(28px,4vw,52px)}
+.atelier .reglages{display:flex;flex-wrap:wrap;align-items:end;gap:18px 40px;padding-inline:var(--marge);max-width:calc(1240px + 2*var(--marge));margin-inline:auto}
+.atelier h2{font-size:clamp(32px,3.4vw,44px);flex:1 1 300px}
+.metre{position:relative;height:132px;margin-top:10px;user-select:none;-webkit-user-select:none}
+.metre>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.metre input{position:absolute;top:0;height:132px;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y}
+.metre input:active{cursor:grabbing}
+.metre input::-webkit-slider-runnable-track{height:132px;background:none}
+.metre input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--boitier);height:132px;background:#000;border:0}
+.metre input::-moz-range-thumb{width:var(--boitier);height:132px;background:#000;border:0;border-radius:0}
+.resultat{display:grid;grid-template-columns:1.7fr 1fr 1fr;margin:18px auto 0;padding-inline:var(--marge);max-width:calc(1240px + 2*var(--marge));gap:0 28px}
+.resultat div{border-top:2px solid var(--noir);padding:12px 0 0}
+.resultat dt{font-size:15px}.resultat dd{margin:2px 0 0;font:800 clamp(30px,3.6vw,46px)/1 var(--titre);color:var(--noir)}
+.resultat dd.p{color:var(--projet)}
+.source{padding:16px var(--marge) 0;max-width:calc(1240px + 2*var(--marge));margin-inline:auto;font-size:15px}
+@media(max-width:720px){.resultat{grid-template-columns:1fr 1fr;gap:16px 20px}.resultat .f{grid-column:1/-1;grid-row:1}.metre,.metre input{height:104px}.metre input::-webkit-slider-runnable-track,.metre input::-webkit-slider-thumb{height:104px}.metre input::-moz-range-thumb{height:104px}}
+@media(max-width:460px){.choix.cotes span,.choix.types span{padding:0 13px;font-size:16px}}
+</style>
+<section class="atelier" aria-label="Essai">
+  <div class="reglages">
+    <h2>Tirez le mètre, le plan suit</h2>
+    <fieldset class="choix types" aria-label="Type de projet">
+      <label><input type="radio" name="type" id="t-pergola" value="pergola" checked><span>Pergola</span></label>
+      <label><input type="radio" name="type" id="t-abri" value="abri"><span>Abri</span></label>
+      <label><input type="radio" name="type" id="t-clim" value="clim"><span>Clim</span></label>
+    </fieldset>
+    <fieldset class="choix cotes" id="cotes" aria-label="Cote à mesurer"></fieldset>
+  </div>
+  <div class="metre" id="metre">
+    <svg id="ruban" aria-hidden="true"></svg>
+    <input type="range" id="cote" min="2" max="7" step="0.05" value="4" aria-label="Largeur, en mètres">
+  </div>
+  <dl class="resultat" aria-live="polite">
+    <div class="f"><dt>Formalité</dt><dd id="r-formalite">Déclaration préalable</dd></div>
+    <div><dt id="r-lib">Emprise au sol</dt><dd class="p" id="r-valeur">12 m²</dd></div>
+    <div><dt>Réponse de la mairie</dt><dd id="r-delai">1 mois</dd></div>
+  </dl>
+  <p class="source" id="r-note"></p>
+</section>
+
+<style>
+.visite{background:var(--metre);margin-top:clamp(48px,6vw,84px);position:relative;padding-top:clamp(72px,8vw,112px)}
+.visite::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 120px) 0 0/100% 34px no-repeat,repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 12px) 0 0/100% 16px no-repeat;border-top:2px solid #000}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;color:#000}
+.etapes h3{font-size:32px;margin-bottom:10px}
+@media(max-width:900px){.etapes{grid-template-columns:1fr 1fr}}@media(max-width:520px){.etapes{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<section class="bande visite">
+  <div class="large">
+    <h2 data-v="visite">Tout se fait pendant le rendez-vous</h2>
+    <ol class="etapes">
+      <li><h3>L’adresse</h3><p>La parcelle, la zone du PLU et les secteurs protégés s’affichent. S’il n’y a rien à déposer, on vous le dit tout de suite.</p></li>
+      <li><h3>Les cotes</h3><p>Largeur, avancée, hauteur, distance aux voisins. Les plans se dessinent au fur et à mesure.</p></li>
+      <li><h3>Trois photos</h3><p>L’emplacement, la maison, la rue. L’application vous guide, puis place l’ouvrage sur l’image.</p></li>
+      <li><h3>La signature</h3><p data-v="signature">Le client signe sur votre téléphone. Vous repartez avec un PDF complet et la marche à suivre pour sa mairie.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.feuilles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 26px;list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0}
+.feuilles svg{display:block;width:100%;height:auto;border:2px solid var(--noir);background:#fff}
+.feuilles b{display:block;margin-top:10px;color:var(--noir);line-height:1.25}
+.feuilles span{font-size:15px}
+@media(max-width:900px){.feuilles{grid-template-columns:1fr 1fr;gap:26px 18px}}
+</style>
+<section class="bande" id="pieces">
+  <div class="large">
+    <h2>Voici ce que la mairie reçoit</h2>
+    <p style="margin-top:16px">Les pièces suivent vos cotes : bougez le mètre plus haut, elles changent aussi. L’outil ne joint que celles que votre projet exige.</p>
+    <ul class="feuilles" id="feuilles"></ul>
+  </div>
+</section>
+
+<style>
+.tarifs{border-top:2px solid var(--noir)}
+.offres{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(28px,4vw,48px)}
+.offre{padding:0 clamp(20px,4vw,56px) 0 0}.offre+.offre{padding:0 0 0 clamp(20px,4vw,56px);border-left:2px solid var(--noir)}
+.offre h3{font-size:32px}
+.prix{display:flex;align-items:baseline;gap:12px;margin:10px 0 18px;color:var(--noir)}
+.prix strong{font:800 clamp(76px,10vw,132px)/.82 var(--titre)}
+.offre ul{margin:0 0 26px;padding:0;list-style:none}.offre li{padding:10px 0;border-top:1px solid var(--trait)}
+@media(max-width:720px){.offres{grid-template-columns:minmax(0,1fr);gap:40px}.offre,.offre+.offre{padding:0;border:0}.offre+.offre{border-top:2px solid var(--noir);padding-top:32px}.offre .bouton{width:100%}}
+</style>
+<section class="bande tarifs" id="tarifs">
+  <div class="large">
+    <h2>Deux tarifs, pas de devis</h2>
+    <div class="offres">
+      <div class="offre">
+        <h3>Poseurs</h3>
+        <div class="prix"><strong>79 €</strong><span>HT par mois</span></div>
+        <ul><li>10 dossiers par mois compris</li><li>Votre logo sur les pièces</li><li>Le suivi des délais de chaque mairie</li><li>Sans engagement</li></ul>
+        <a class="bouton" href="#inscription" data-offre="poseur" data-suivi="prix_poseur">Je prends cette offre à l’ouverture</a>
+      </div>
+      <div class="offre">
+        <h3>Particuliers</h3>
+        <div class="prix"><strong>59 €</strong><span>TTC le dossier</span></div>
+        <ul><li>Vous voyez le dossier complet avant de payer</li><li>Cerfa, plans, photomontage et notice compris</li><li>Corrections comprises si la mairie demande une pièce</li><li>Pas d’abonnement</li></ul>
+        <a class="bouton" href="#inscription" data-offre="particulier" data-suivi="prix_particulier">Je prends un dossier à l’ouverture</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.savoir{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,88px)}
+.limites{list-style:none;margin:24px 0 0;padding:0}.limites li{padding:16px 0;border-top:2px solid var(--noir)}
+.limites b{display:block;color:var(--noir)}
+.savoir details{border-top:2px solid var(--noir)}.savoir details:last-of-type{border-bottom:2px solid var(--noir)}
+.savoir summary{padding:16px 40px 16px 0;font-weight:700;font-size:18px;color:var(--noir);cursor:pointer;list-style:none;position:relative}
+.savoir summary::-webkit-details-marker{display:none}
+.savoir summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;background:linear-gradient(#000,#000) center/18px 3px no-repeat,linear-gradient(#000,#000) center/3px 18px no-repeat}
+.savoir details[open] summary::after{background:linear-gradient(#000,#000) center/18px 3px no-repeat}
+.savoir details p{padding:0 0 20px}
+@media(max-width:900px){.savoir{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="bande" id="questions" style="border-top:2px solid #000">
+  <div class="large savoir">
+    <div>
+      <h2>Ce qu’on ne fait pas encore</h2>
+      <ul class="limites">
+        <li><b>Les permis de construire</b>Au-delà de 20 m², il en faut un dans le cas général.</li>
+        <li><b>Les secteurs protégés</b>Abords de monuments, sites patrimoniaux : l’application les repère et vous prévient avant que vous perdiez du temps.</li>
+        <li><b>La décision</b>C’est la mairie qui accepte ou refuse. Personne ne peut la garantir.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin-bottom:24px">Questions</h2>
+      <details open><summary>C’est un service de la mairie ?</summary><p>Non. Avant-Pose est un service privé, sans lien avec l’administration. La démarche est gratuite et vous pouvez la faire seul sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F17578">service-public.gouv.fr</a>. Vous payez pour ne pas avoir à dessiner les plans ni à monter le dossier.</p></details>
+      <details><summary>Le photomontage est fait par une IA ?</summary><p>En partie. L’ouvrage est placé à l’échelle d’après vos cotes, puis une IA règle la lumière et les ombres. Vous validez l’image avant qu’elle entre dans le dossier, et elle porte la mention « simulation ».</p></details>
+      <details><summary>Et si la mairie demande une pièce de plus ?</summary><p>Elle a un mois pour le signaler, vous avez trois mois pour répondre. On corrige le dossier sans supplément.</p></details>
+      <details><summary>Qui dépose le dossier ?</summary><p>Vous ou votre client : en ligne quand la commune le propose, sinon en recommandé ou au guichet. Une société doit déposer en ligne dans les communes de plus de 3 500 habitants. L’application donne les coordonnées de la mairie et la marche à suivre.</p></details>
+      <details><summary>Que deviennent les photos et l’adresse ?</summary><p>Elles servent à fabriquer le dossier, rien d’autre. Vous pouvez tout supprimer depuis votre compte.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.inscription{background:var(--metre);position:relative;padding-top:clamp(76px,9vw,120px);color:#000}
+.inscription::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 120px) 0 0/100% 34px no-repeat,repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 12px) 0 0/100% 16px no-repeat;border-top:2px solid #000}
+.inscription .large{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form .plein{grid-column:1/-1}
+form label.champ{display:block;font-weight:700}
+form label.champ input,form label.champ select{display:block;width:100%;margin-top:6px;min-height:52px;padding:10px 14px;border:2px solid #000;border-radius:0;background:#fff;color:#000;font:400 17px/1.3 var(--corps)}
+form label.champ select{appearance:none;-webkit-appearance:none;padding-right:42px;background:#fff linear-gradient(45deg,transparent 50%,#000 50%) right 22px center/8px 8px no-repeat;background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%);background-position:right 22px center,right 14px center;background-size:8px 8px,8px 8px}
+form .choix legend{float:none;line-height:1.4;margin-bottom:6px;font-weight:700}
+form .piege{position:absolute;left:-9999px}
+#retour{font-weight:700}#retour.ko{color:#8d0009}
+@media(max-width:900px){.inscription .large{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}form .bouton{width:100%}}
+</style>
+<section class="bande inscription" id="inscription">
+  <div class="large">
+    <div><h2>Soyez prévenu en mars 2027</h2><p style="margin-top:16px">Un seul e-mail, le jour de l’ouverture. Vos réponses nous disent quoi construire en premier.</p></div>
+    <form id="form" novalidate>
+      <fieldset class="choix plein"><legend>Je suis</legend>
+        <label><input type="radio" name="profil" id="f-poseur" value="poseur" checked><span>Poseur</span></label>
+        <label><input type="radio" name="profil" id="f-particulier" value="particulier"><span>Particulier</span></label>
+      </fieldset>
+      <label class="champ plein">Votre e-mail<input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label class="champ"><span id="l-chantier">Vous posez surtout</span><select id="f-chantier" name="chantier"><option value="pergola">Pergolas, carports</option><option value="abri">Abris de jardin</option><option value="clim">Clims, pompes à chaleur</option><option value="solaire">Panneaux solaires</option><option value="menuiserie">Fenêtres, vérandas</option><option value="piscine">Piscines</option><option value="autre">Autre chose</option></select></label>
+      <label class="champ" id="b-volume">Dossiers de mairie par mois<select id="f-volume" name="volume"><option value="1-3">1 à 3</option><option value="4-10">4 à 10</option><option value="11+">Plus de 10</option><option value="0">Aucun pour l’instant</option></select></label>
+      <fieldset class="choix plein"><legend id="l-prix">À 79 € HT par mois, vous prenez ?</legend>
+        <label><input type="radio" name="prix" id="p-oui" value="oui"><span>Oui</span></label>
+        <label><input type="radio" name="prix" id="p-voir" value="a-voir"><span>À voir</span></label>
+        <label><input type="radio" name="prix" id="p-non" value="trop-cher"><span>Trop cher</span></label>
+      </fieldset>
+      <label class="piege" aria-hidden="true">Ne pas remplir<input type="text" id="f-site" name="site" tabindex="-1" autocomplete="off"></label>
+      <div class="plein"><button class="bouton" id="envoyer" type="submit">Me prévenir</button></div>
+      <p class="plein" id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#000;color:#fff;padding:36px var(--marge);font-size:15px}
+footer p{padding:11px 0}footer details p{padding:0}footer .large{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer summary{cursor:pointer;font-weight:700;padding:11px 0}
+footer :focus-visible{outline-color:#fff}
+@media(max-width:720px){footer .large{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="large">
+  <p>Avant-Pose est un service privé, sans lien avec l’administration.</p>
+  <details><summary>Mentions légales</summary><p id="mentions"></p></details>
+  <details><summary>Confidentialité</summary><p>Votre e-mail et vos réponses servent à vous prévenir de l’ouverture et à choisir ce qu’on construit en premier. Ils ne sont ni vendus ni transmis. Pour les faire supprimer : <span id="contact"></span></p></details>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
