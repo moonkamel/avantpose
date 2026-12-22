@@ -36,6 +36,12 @@ Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser 
 - Clim : « Vous posez des clims à [ville]. Qui prépare le dossier de mairie pour l'unité extérieure ? »
 - Abri : « Vous posez des abris de jardin à [ville]. Qui prépare le dossier de mairie ? »
 
+**La plaquette PDF** (une feuille recto verso) : pas dans le premier message, où une pièce jointe augmente le risque de finir en indésirables. Pour ceux qui répondent. Se fabrique avec `node scripts/plaquette.mjs sortie.pdf adresse-de-contact`. Message qui l'accompagne :
+
+> Bonjour,
+>
+> Merci pour votre réponse. Voici Préalable en deux pages : le principe, un exemple fictif et le prix. Quelle est la dernière déclaration qui vous a fait perdre du temps ?
+
 **Répartition des 100 envois** : 55 stores, pergolas et vérandas, 35 clims, 10 abris. La liste est gardée hors du dépôt.
 
 **Relance, une seule, une semaine après, sauf réponse**
