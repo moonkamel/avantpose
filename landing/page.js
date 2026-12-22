@@ -254,12 +254,12 @@ $('form').addEventListener('submit', async e => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email || '')) { dire("Vérifiez l’adresse e-mail : il manque quelque chose autour du @.", true); $('f-email').focus(); return; }
   if (!CFG.supabaseUrl) { dire("Aperçu : le formulaire marche, mais l’inscription n’est pas enregistrée tant que la page n’est pas branchée.", true); return; }
   const c = C(), src = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^(utm_\w+|gclid)$/.test(k)).map(([k, v]) => [k, v.slice(0, 80)]));
-  const ligneBase = { profil: f.profil, email: f.email.trim(), chantier: f.chantier, volume: f.profil === 'poseur' ? f.volume : null, prix: f.prix || null, essai: { type: S.type, cotes: Object.fromEntries(Object.entries(c).map(([k, d]) => [k, d.v])) }, source: src };
+  const ligneBase = { profil: f.profil, email: f.email.trim(), chantier: f.chantier || null, volume: (f.profil === 'poseur' && f.volume) || null, prix: f.prix || null, essai: { type: S.type, cotes: Object.fromEntries(Object.entries(c).map(([k, d]) => [k, d.v])) }, source: src };
   b.disabled = true; dire('Envoi…');
   try {
     const rep = await fetch(CFG.supabaseUrl + '/rest/v1/inscriptions', { method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(ligneBase) });
     if (!rep.ok) throw new Error(rep.status);
-    suivre('inscription', { profil: f.profil, chantier: f.chantier, prix: f.prix || 'sans-reponse' });
+    suivre('inscription', { profil: f.profil, chantier: f.chantier || 'sans-reponse', prix: f.prix || 'sans-reponse' });
     e.target.reset(); profil(f.profil); dire("C’est noté. Vous recevrez un e-mail à l’ouverture, en mars 2027.");
   } catch { dire("L’inscription n’est pas passée. Vérifiez votre connexion et réessayez.", true); }
   b.disabled = false;

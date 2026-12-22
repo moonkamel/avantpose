@@ -17,3 +17,14 @@ test('page de test : aucune réponse sur le prix n’est cochée d’avance', as
   }
   await expect(page.locator('#pieces')).toContainText('facultative'); expect(erreurs).toEqual([]);
 });
+test('page de test : sans choix, le chantier et le volume partent vides, et l’inscription passe', async ({ page }) => {
+  let envoi: Record<string, unknown> = {};
+  await page.route('**/rest/v1/inscriptions', (r) => { envoi = r.request().postDataJSON(); return r.fulfill({ status: 201, headers: { 'Access-Control-Allow-Origin': '*' } }); });
+  await page.goto(PAGE); await page.evaluate("window.AVANT_POSE.supabaseUrl = 'https://exemple.invalid'");
+  for (const id of ['#f-chantier', '#f-volume']) await expect(page.locator(`${id} option:checked`)).toHaveText('Choisissez');
+  await page.locator('#f-email').fill('zoe@example.com'); await page.locator('#envoyer').click(); await expect(page.locator('#retour')).toContainText('C’est noté');
+  expect(envoi).toMatchObject({ chantier: null, volume: null, prix: null });
+  await expect(page.locator('#f-chantier')).toHaveValue('');
+  await page.locator('#f-chantier').selectOption('abri'); await page.locator('#f-volume').selectOption('0'); await page.locator('#f-email').fill('zoe@example.com'); await page.locator('#envoyer').click();
+  await expect.poll(() => envoi).toMatchObject({ chantier: 'abri', volume: '0' });
+});

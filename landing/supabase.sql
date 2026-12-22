@@ -7,12 +7,15 @@ create table if not exists public.inscriptions (
   cree_le   timestamptz not null default now(),
   profil    text not null check (profil in ('poseur', 'particulier')),
   email     text not null check (char_length(email) between 6 and 254 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]{2,}$'),
-  chantier  text not null check (chantier in ('pergola', 'abri', 'clim', 'solaire', 'menuiserie', 'piscine', 'autre')),
+  chantier  text check (chantier in ('pergola', 'abri', 'clim', 'solaire', 'menuiserie', 'piscine', 'autre')),
   volume    text check (volume in ('0', '1-3', '4-10', '11+')),
   prix      text check (prix in ('oui', 'a-voir', 'trop-cher')),
   essai     jsonb not null default '{}'::jsonb check (pg_column_size(essai) < 1000),
   source    jsonb not null default '{}'::jsonb check (pg_column_size(source) < 2000)
 );
+
+-- Une réponse laissée vide est acceptée, même si la table existait déjà.
+alter table public.inscriptions alter column chantier drop not null;
 
 alter table public.inscriptions enable row level security;
 
