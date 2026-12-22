@@ -27,7 +27,7 @@ Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les partie
 
 | Sujet | Mon choix | Pourquoi | Si tu changes |
 |---|---|---|---|
-| Nom | Préalable | Choisi le 22 décembre 2026 à la place d'Avant-Pose, trop proche d'« Avant / Après® » (avantapres.fr), service en ligne concurrent. prealable.fr est libre ce jour-là, prealable.com est pris. **Reste à faire avant l'achat : recherche à l'INPI, à la main.** Mot courant : marque difficile à protéger seule. Les noms techniques internes (`avant-pose`) ne changent pas. | Rechercher-remplacer dans la page et les textes |
+| Nom | Préalable | Choisi le 22 décembre 2026 à la place d'Avant-Pose, trop proche d'« Avant / Après® » (avantapres.fr), service en ligne concurrent. prealable.fr est libre ce jour-là, prealable.com est pris. Recherche à l'INPI faite à la main par toi le 22 décembre 2026 : rien de gênant. **Reste à faire : acheter prealable.fr.** Mot courant : marque difficile à protéger seule. Les noms techniques internes (`avant-pose`) ne changent pas. | Rechercher-remplacer dans la page et les textes |
 | Prix poseur | 79 € HT par mois, 10 dossiers compris, 9 € HT le dossier en plus | Moins cher qu'un seul dossier Urbassist | Page de test et Stripe |
 | Prix particulier | 59 € TTC le dossier, payé après l'avoir vu | Entre les petits acteurs (39 €) et Urbassist (139 €) | Page de test et Stripe |
 | Cas couverts à l'ouverture | Pergola et carport, abri de jardin, clim et pompe à chaleur | Peu de pièces, des plans faciles à dessiner, la même formalité | Règles, dessins, textes |
@@ -511,7 +511,7 @@ L'offre gratuite de Supabase se met en pause après 7 jours de faible activité.
 ## 20. À régler en dehors du code
 
 - Statut de l'entreprise et régime de TVA.
-- Recherche d'antériorité du nom à l'INPI, puis achat du domaine.
+- Achat du domaine prealable.fr (recherche à l'INPI faite le 22 décembre 2026).
 - Assurance responsabilité civile professionnelle avant la première vente.
 - Mentions légales, conditions de vente, politique de confidentialité, clause de sous-traitance pour les poseurs.
 - Vente aux particuliers : médiateur de la consommation, accord exprès pour commencer avant la fin du délai de rétractation, fonction de rétractation en ligne (à vérifier).

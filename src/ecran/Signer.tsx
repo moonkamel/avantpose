@@ -43,7 +43,7 @@ export function Cadre({ change }: { change: (t: Signature['trace']) => void }) {
   const finir = () => { if (!actif.current) return; actif.current = false; change(trace.current.filter((t) => t.length > 1)); };
   return <div>
     <p className="font-bold mb-1">Signature du client</p>
-    <canvas ref={toile} data-signature aria-label="Cadre où signer au doigt" className="block w-full border-2 border-noir bg-white" style={{ height: 180, touchAction: 'none' }}
+    <canvas ref={toile} data-signature aria-label="Cadre où signer au doigt" className="block w-full rounded-[14px] border border-bord bg-white" style={{ height: 180, touchAction: 'none' }}
       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); actif.current = true; trace.current = [...trace.current, [point(e)]]; }}
       onPointerMove={(e) => { if (!actif.current) return; trace.current.at(-1)!.push(point(e)); dessiner(); }} onPointerUp={finir} onPointerCancel={finir} />
     <button type="button" className="bouton clair mt-3" onClick={() => { trace.current = []; dessiner(); change([]); }}>Recommencer la signature</button>

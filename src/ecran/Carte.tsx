@@ -19,7 +19,7 @@ export default function Carte(p: Props) {
   const t = (Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) + 500) / zoom;
   const ici = (e: { clientX: number; clientY: number }): Pt => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.current!.getScreenCTM()!.inverse()); return [q.x, -q.y]; };
   const fin = { vectorEffect: 'non-scaling-stroke' as const };
-  return <div className="relative border-2 border-noir my-4">
+  return <div className="relative overflow-hidden rounded-[14px] border border-bord my-4">
     <svg ref={svg} role="group" aria-label={p.libelle} viewBox={`${cx - t / 2} ${cy - t / 2} ${t} ${t}`} className="block w-full aspect-square max-h-[70vh] bg-white" data-carte onClick={(e) => { if (glisse.current) { glisse.current = false; return; } const q = ici(e); p.toucher?.([Math.round(q[0]), Math.round(q[1])]); }}>
       {p.parcelles.map((x) => <path key={x.id} data-parcelle={x.id} d={chemin(x.contour)} fill={x.choisie ? '#fff6cc' : '#fff'} stroke="#8a8a8a" strokeWidth={1} {...fin} className={p.choisirParcelle ? 'cursor-pointer' : ''} onClick={() => p.choisirParcelle?.(x.id)} />)}
       {p.terrain && <path d={chemin(p.terrain)} fill="none" stroke="#000" strokeWidth={3} {...fin} pointerEvents="none" />}

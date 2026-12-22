@@ -121,42 +121,10 @@ function facade(mini, fs = 15) {
   return s;
 }
 
-/* ---------- autres pièces, en vignettes de 240 x 162 ---------- */
-const cadre = t => `<svg viewBox="0 0 240 162" aria-hidden="true">${t}</svg>`;
-const lignes = (x, y, l, n, p = 11) => Array.from({ length: n }, (_, i) => `<path d="M${x} ${y + i * p}h${l * (1 - (i % 3) * .13)}" stroke="#b9b9b9" stroke-width="3"/>`).join('');
-function axono() {
-  const c = C(), o = [128, 28], k = 6.1, iso = (x, y, z = 0) => [o[0] + (x - y) * .866 * k, o[1] + (x + y) * .5 * k - z * k];
-  const face = (pts, f, s = '#000', w = 1.4) => poly(pts.map(p => iso(...p)), f, s, w);
-  const bloc = (x, y, L, P, H, haut, dr, ga, s) => face([[x, y, H], [x + L, y, H], [x + L, y + P, H], [x, y + P, H]], haut, s) + face([[x + L, y, 0], [x + L, y + P, 0], [x + L, y + P, H], [x + L, y, H]], dr, s) + face([[x, y + P, 0], [x + L, y + P, 0], [x + L, y + P, H], [x, y + P, H]], ga, s);
-  const m = { x: 1, y: 3, L: 6.4, P: 9 }; let s = `<rect width="240" height="162" fill="#e4e4e4"/>` + face([[-2, -1], [15, -1], [15, 15], [-2, 15]], '#c4c4c4', '#c4c4c4');
-  const X = m.x + m.L, Y = m.y + m.P;
-  s += face([[X, m.y, 0], [X, Y, 0], [X, Y, 2.8], [X, m.y, 2.8]], '#fff') + face([[m.x, Y, 0], [X, Y, 0], [X, Y, 2.8], [m.x + m.L / 2, Y, 5], [m.x, Y, 2.8]], '#dedede');
-  s += face([[X + .3, m.y - .3, 2.6], [X + .3, Y + .3, 2.6], [m.x + m.L / 2, Y + .3, 5.1], [m.x + m.L / 2, m.y - .3, 5.1]], '#8a8a8a');
-  s += face([[X, 6.3, 0], [X, 8.7, 0], [X, 8.7, 2.1], [X, 6.3, 2.1]], '#a9a9a9');
-  if (S.type === 'pergola') {
-    const L = Math.min(c.l.v, 7), A = c.a.v * .85, H = c.h.v, y1 = 7.5 - L / 2, y2 = 7.5 + L / 2, x2 = X + A;
-    for (const [x, y] of [[x2, y1], [x2, y2]]) s += `<path d="M${iso(x, y, 0).join(' ')}L${iso(x, y, H).join(' ')}" stroke="${ROUGE}" stroke-width="3"/>`;
-    s += face([[X, y1, H], [x2, y1, H], [x2, y2, H], [X, y2, H]], '#e6545d', ROUGE, 2) + face([[x2, y1, H], [x2, y2, H], [x2, y2, H - .35], [x2, y1, H - .35]], ROUGE, ROUGE) + face([[X, y2, H], [x2, y2, H], [x2, y2, H - .35], [X, y2, H - .35]], '#a50c17', ROUGE);
-  } else if (S.type === 'abri') s += bloc(14 - c.a.v * .8, 13.6 - c.l.v * .8, c.a.v * .8, c.l.v * .8, c.h.v, '#e6545d', ROUGE, '#a50c17', '#7d0710');
-  else s += `<g>${face([[X + .1, 9.6, 1.5], [X + .1, 11, 1.5], [X + .1, 11, 2.5], [X + .1, 9.6, 2.5]], ROUGE, ROUGE)}</g>`;
-  return s;
-}
-const viseur = `<path d="M14 34V14h20M206 14h20v20M226 128v20h-20M34 148H14v-20" fill="none" stroke="#000" stroke-width="3"/>`;
-const PIECES = [
-  ['Cerfa 16702*03', 'Rempli pour vous', () => cadre(`<path d="M16 20h92" stroke="#000" stroke-width="6"/><path d="M178 20h46" stroke="#000" stroke-width="6"/><g fill="none" stroke="#8f8f8f" stroke-width="1.6"><path d="M16 42h208v22H16zM16 74h98v22H16zM126 74h98v22h-98zM16 106h208v40H16z"/></g><g fill="none" stroke="${ROUGE}" stroke-width="3.4"><path d="M24 53h86M24 85h54M134 85h38M44 120h92M44 135h64"/></g><g fill="none" stroke="#000" stroke-width="1.8"><path d="M24 114h11v11H24zM24 130h11v11H24z"/></g><path d="M25 119l4 5 8-11M25 135l4 5 8-11" fill="none" stroke="${ROUGE}" stroke-width="2.6"/>`)],
-  ['DPC1 Plan de situation', "Généré depuis l’adresse", () => cadre(`<g fill="none" stroke="#8f8f8f" stroke-width="1.6"><path d="M0 46L240 24M0 118L240 104M46 0L58 162M104 0L112 40M170 0L174 32M96 112L100 162M160 108L166 162M208 28L214 106"/><path d="M60 78l52-4M112 40v72M170 33l4 74"/></g><path d="M113 38l57-6 3 74-60 5z" fill="${ROUGE}" fill-opacity=".16" stroke="${ROUGE}" stroke-width="3.2"/><circle cx="142" cy="72" r="6" fill="${ROUGE}"/><path d="M22 34V14m-5 8l5-8 5 8" fill="none" stroke="#000" stroke-width="2.4"/>`)],
-  ['DPC2 Plan de masse', 'Dessiné avec vos cotes', () => `<svg viewBox="0 0 668 451" aria-hidden="true">${plan(true)}</svg>`],
-  ['DPC4 Façades', 'Dessinées avec vos cotes', () => `<svg viewBox="0 0 668 451" aria-hidden="true">${facade(true)}</svg>`],
-  ['DPC6 Insertion', 'Montée sur votre photo', () => cadre(axono())],
-  ['DPC7 Photo de près', 'Vous la prenez', () => cadre(`<rect width="240" height="162" fill="#e4e4e4"/><path d="M0 116h240v46H0z" fill="#c4c4c4"/><path d="M58 64h132v56H58z" fill="#fff" stroke="#000" stroke-width="1.8"/><path d="M46 66l24-30h108l24 30z" fill="#8a8a8a" stroke="#000" stroke-width="1.8"/><path d="M104 78h40v42h-40zM124 78v42M70 80h20v18H70zM158 80h20v18h-20z" fill="#d4d4d4" stroke="#000" stroke-width="1.6"/>${viseur}`)],
-  ['DPC8 Photo de loin', 'Vous la prenez', () => cadre(`<rect width="240" height="162" fill="#e4e4e4"/><path d="M0 162V120L120 74l120 46v42z" fill="#c4c4c4"/><path d="M96 162l22-86h6l30 86z" fill="#a9a9a9"/><g stroke="#000" stroke-width="1.6"><path d="M18 122V76l46 8v24z" fill="#fff"/><path d="M12 78l20-26 40 26-8 8z" fill="#8a8a8a"/><path d="M72 104V80l26 2v14z" fill="#fff"/><path d="M68 82l12-14 22 13-4 4z" fill="#8a8a8a"/><path d="M222 122V74l-50 10v24z" fill="#fff"/><path d="M228 76l-20-26-42 28 8 8z" fill="#8a8a8a"/><path d="M164 102V82l-24 2v12z" fill="#fff"/><path d="M168 83l-12-13-20 13 4 3z" fill="#8a8a8a"/></g>${viseur}`)],
-  ['Notice', 'Rédigée pour vous', () => cadre(`<path d="M18 24h98" stroke="#000" stroke-width="6"/>${lignes(18, 46, 204, 4)}<path d="M18 98h64" stroke="${ROUGE}" stroke-width="4"/>${lignes(18, 114, 204, 4)}`)]
-];
-
 /* ---------- mètre ruban ---------- */
 function ruban() {
   const boite = $('metre'), W = boite.clientWidth, H = boite.clientHeight, petit = W < 720, bw = petit ? 94 : 142, bh = petit ? 76 : 106;
-  const x0 = Math.max(16, document.querySelector('.atelier h2').getBoundingClientRect().left - boite.getBoundingClientRect().left);
+  const x0 = petit ? 16 : 32;
   const k = (W - x0 - bw - (petit ? 12 : Math.min(x0, 40))) / MAX, q = C()[S.cote], x = x0 + q.v * k;
   const th = petit ? 36 : 50, ty = H - th - 14, by = H - bh - 6, inp = $('cote');
   let s = `<defs>${hachures('mur', 9, '#000', 1.5)}<linearGradient id="acier" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2e2e2"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient></defs>`;
@@ -199,9 +167,6 @@ function dessiner() {
   const i = $('cote'); i.min = q.min; i.max = q.max; i.value = q.v; i.setAttribute('aria-label', `${q.nom}, en mètres`); i.setAttribute('aria-valuetext', `${nb(q.v)} mètres`);
   ruban();
 }
-let attente;
-function feuilles() { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => { $('feuilles').innerHTML = PIECES.map(([n, d, f]) => `<li>${f()}<b>${n}</b><span>${d}</span></li>`).join(''); }); }
-function tout() { dessiner(); feuilles(); }
 function boutonsCotes() {
   $('cotes').innerHTML = Object.entries(C()).map(([k, d]) => `<label><input type="radio" name="cote" id="q-${k}" value="${k}" ${k === S.cote ? 'checked' : ''}><span>${d.nom}</span></label>`).join('');
 }
@@ -220,6 +185,7 @@ function profil(p) {
 function choisirPublic(p) {
   $('pub-' + p).checked = true;
   for (const e of document.querySelectorAll('[data-v]')) e.textContent = TEXTES[p][e.dataset.v];
+  for (const q of ['poseur', 'particulier']) $('o-' + q).classList.toggle('choisie', q === p);
   profil(p);
 }
 
@@ -233,11 +199,11 @@ function suivre(event, properties = {}) {
 const vus = new Set(), suivreUnefois = (e, p) => vus.has(e) || (vus.add(e), suivre(e, p));
 
 /* ---------- événements ---------- */
-$('cote').addEventListener('input', e => { S.touche = true; C()[S.cote].v = +e.target.value; tout(); suivreUnefois('demo_utilisee', { type: S.type }); });
+$('cote').addEventListener('input', e => { S.touche = true; C()[S.cote].v = +e.target.value; dessiner(); suivreUnefois('demo_utilisee', { type: S.type }); });
 for (const ev of ['focus', 'blur']) $('cote').addEventListener(ev, ruban);
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.name === 'type') { S.type = t.value; S.cote = Object.keys(C())[0]; S.touche = true; boutonsCotes(); tout(); suivre('demo_type', { type: S.type }); }
+  if (t.name === 'type') { S.type = t.value; S.cote = Object.keys(C())[0]; S.touche = true; boutonsCotes(); dessiner(); suivre('demo_type', { type: S.type }); }
   if (t.name === 'cote') { S.cote = t.value; S.touche = true; dessiner(); }
   if (t.name === 'public') { choisirPublic(t.value); suivre('public_choisi', { public: t.value }); }
   if (t.name === 'profil') profil(t.value);
@@ -247,6 +213,15 @@ document.addEventListener('click', e => {
   suivre(a.dataset.suivi);
   if (a.dataset.offre) profil(a.dataset.offre);
 });
+for (const b of document.querySelectorAll('[data-piece]')) b.addEventListener('click', () => {
+  const i = b.querySelector('img'), g = $('loupe-image'), t = b.parentElement.querySelector('b').textContent;
+  g.src = i.src; g.alt = `${t}, exemple fictif`; g.className = +i.getAttribute('height') > +i.getAttribute('width') ? 'haut' : ''; $('loupe-titre').textContent = `${t}, exemple fictif`; $('loupe').showModal(); suivreUnefois('piece_agrandie', { piece: b.dataset.piece });
+});
+$('loupe-fermer').addEventListener('click', () => $('loupe').close());
+$('loupe').addEventListener('click', e => { if (e.target === $('loupe')) $('loupe').close(); });
+/* au téléphone, le résultat se lit sous le mètre */
+const etroit = matchMedia('(max-width:820px)'), ranger = () => { etroit.matches ? $('metre').after($('resultat')) : document.querySelector('.reglages').append($('resultat')); };
+ranger(); etroit.addEventListener('change', ranger);
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target)), r = $('retour'), b = $('envoyer'), dire = (t, ko) => { r.textContent = t; r.className = 'plein' + (ko ? ' ko' : ''); };
@@ -278,10 +253,10 @@ function reprendre(d) {
   Object.assign(S, d.S); for (const k in d.v) for (const q in d.v[k]) if (PROJETS[k]?.cotes[q]) PROJETS[k].cotes[q].v = d.v[k][q];
   $('t-' + S.type).checked = true; choisirPublic(d.p || 'poseur');
   for (const [k, v] of Object.entries(d.f || {})) for (const e of document.getElementsByName(k)) if (e.type === 'radio') e.checked = e.value === v; else e.value = v;
-  profil(d.f?.profil || 'poseur'); boutonsCotes(); tout();
+  profil(d.f?.profil || 'poseur'); boutonsCotes(); dessiner();
 }
 choisirPublic(location.hash === '#particulier' ? 'particulier' : 'poseur');
-boutonsCotes(); tout();
+boutonsCotes(); dessiner();
 hot?.ready?.(reprendre);
 document.fonts?.ready.then(dessiner);
 const taille = new ResizeObserver(dessiner); taille.observe($('metre'));
@@ -297,7 +272,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
       if (S.touche) return;
       const a = Math.min(1, (t - t0) / duree), e = 1 - (1 - a) ** 3;
       PROJETS.pergola.cotes.l.v = a < 1 ? Math.round((2 + (but - 2) * e) * 20) / 20 : but;
-      dessiner(); if (a < 1) requestAnimationFrame(pas); else feuilles();
+      dessiner(); if (a < 1) requestAnimationFrame(pas);
     };
     requestAnimationFrame(pas);
   }, { threshold: .6 });

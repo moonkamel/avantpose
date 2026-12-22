@@ -13,7 +13,7 @@ export function EtapeSuivi({ f, majFiche, jour, n }: { f: Fiche; majFiche: (m: P
   useEffect(() => { setQuoi(null); setErreur(''); }, [f.evenements.length]);
   const enregistrer = () => { try { majFiche({ evenements: avancer(f.evenements, f.avancement, { quoi: quoi!, le }, jour), ...(quoi === 'complement' ? { correction: false } : {}) }); } catch (e) { setErreur((e as Error).message); } };
   return <Etape n={n} titre="Le suivi">
-    <p className="mb-3">Statut : <b className="border-2 border-noir px-2 text-noir" data-statut>{NOMS_STATUTS[s]}</b></p>
+    <p className="mb-3">Statut : <b className="rounded-full bg-metre px-3 text-noir" data-statut>{NOMS_STATUTS[s]}</b></p>
     {!!f.evenements.length && <><Texte libelle="Numéro du dossier en mairie" valeur={f.numero} change={(numero) => majFiche({ numero })} maxLength={40} aide="Il figure sur le récépissé" />
       <ol className="my-4 border-l-4 border-noir pl-4 grid gap-2" data-etapes>{f.evenements.map((e, i) => <li key={i}><b>{dateFr(e.le)}</b> {NOMS_ETAPES[e.quoi]}</li>)}</ol></>}
     {x && <div className={`note ${jour > x.date ? 'attention' : ''}`} data-echeance><p className="font-bold text-[20px] text-noir">{x.titre} : {dateFr(x.date)}</p><p>{x.texte}</p>

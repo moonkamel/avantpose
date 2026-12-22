@@ -11,8 +11,8 @@ export function Liste({ fiches, jour, nouveau }: { fiches: Fiche[]; jour: string
     {n > 0 && <p className="mt-3">Dossiers terminés ce mois-ci : <b>{n}</b></p>}
     <ul className="my-6 grid gap-4">{fiches.map((f) => {
       const s = statut(f.evenements, f.avancement), x = echeance(f.evenements, jour), retard = !!x && jour > x.date, fin = finDeVie(f);
-      return <li key={f.id}><a href={`#dossier=${f.id}`} className={`note !my-0 block no-underline text-texte ${retard ? 'attention' : ''}`} data-fiche>
-        <span className="flex flex-wrap items-start justify-between gap-2"><b className="text-[20px] text-noir break-words min-w-0">{f.client || 'Client à renseigner'}</b><span className="border-2 border-noir px-2 font-bold text-noir bg-white">{NOMS_STATUTS[s]}</span></span>
+      return <li key={f.id}><a href={`#dossier=${f.id}`} className={`note !my-0 block no-underline text-texte hover:border-noir ${retard ? 'attention' : ''}`} data-fiche>
+        <span className="flex flex-wrap items-start justify-between gap-2"><b className="text-[20px] text-noir break-words min-w-0">{f.client || 'Client à renseigner'}</b><span className="rounded-full bg-metre px-3 font-bold text-[15px] text-noir">{NOMS_STATUTS[s]}</span></span>
         <span className="block">{[f.projet && PROJETS[f.projet], f.commune].filter(Boolean).join(', ') || 'Projet à renseigner'}{f.numero && `, n° ${f.numero}`}</span>
         {x && <span className="block mt-2"><b>{x.titre} : {dateFr(x.date)}</b>{retard && <span className="block">{x.texte}</span>}</span>}
         {fin && <span className="block text-[15px] mt-2">S’efface le {new Date(fin).toLocaleDateString('fr-FR')} sans modification.</span>}

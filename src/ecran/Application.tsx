@@ -21,6 +21,7 @@ import { fabriquer } from './fabriquer';
 import { dossierSigne, effacer, fiches, garder, garderDocument, nouvelleFiche, oublierDocument, relire, relireDocument, type Fiche } from './memoire';
 import { EtapeSuivi } from './EtapeSuivi';
 import { Liste } from './Liste';
+import { Avancement } from './Avancement';
 import { Etape } from './Etape';
 import { EtapeImage } from './EtapeImage';
 import { EtapePhotos } from './EtapePhotos';
@@ -52,7 +53,7 @@ export default function Application() {
   if (Array.isArray(vue)) return <main className="mx-auto max-w-[760px] px-4 pb-24"><header className="py-4">{logo}</header><Liste fiches={vue} jour={aujourdhui()} nouveau={() => ouvrir(neuf())} /></main>;
   return <main className="mx-auto max-w-[760px] px-4 pb-24">
     <header className="flex flex-wrap items-center justify-between gap-2 py-4">{logo}<button type="button" className="bouton clair" onClick={liste}>Mes dossiers</button></header>
-    <h1 className="text-[clamp(40px,11vw,64px)] mb-3">Votre dossier de mairie</h1>
+    <h1 className="text-[clamp(38px,10vw,60px)] mt-4 mb-3">Votre dossier de mairie</h1>
     <p className="mb-8">Préalable est un service privé. La mairie décide. {garde ? 'Votre saisie reste sur cet appareil. Un brouillon s’efface après 30 jours sans modification.' : 'Cet appareil ne garde pas votre saisie : ne fermez pas la page.'}</p>
     <UnDossier key={vue.fiche.id} depart={vue} enregistrer={enregistrer} setGarde={setGarde} liste={liste} />
   </main>;
@@ -84,7 +85,7 @@ function UnDossier({ depart, enregistrer, setGarde, liste }: { depart: Ouvert; e
     {/* Une fois déposé, le suivi passe avant la saisie. */}
     {!!f.evenements.length && <EtapeSuivi f={f} majFiche={majFiche} jour={aujourdhui()} />}
     <Parcours b={b} maj={maj} r={r} f={f} majFiche={majFiche} verrou={verrou} />
-    <button type="button" className="bouton clair" onClick={supprimer}>Effacer ce dossier</button>
+    <button type="button" className="bouton clair mt-6" onClick={supprimer}>Effacer ce dossier</button>
   </>;
 }
 
@@ -93,9 +94,9 @@ type Suivi = { f: Fiche; majFiche: (m: Partial<Fiche>) => void; verrou: boolean 
 function Parcours({ b, maj, r, f, majFiche, verrou }: P & Suivi & { r: Bilan }) {
   const terrain = useMemo(() => terrainDe(b), [b]), groupe = !!b.type && estGroupe({ type: b.type }), abri = b.type === 'abri';
   const pret = b.type && b.pose && b.maisonIndividuelle && !!b.largeur && !!b.profondeur && projetDe(b), continuer = r.resultat?.issue === 'declaration', facade = b.pose === 'accole' && !!r.implante?.mur;
-  return <><div inert={verrou} className={verrou ? 'opacity-60' : undefined}>
+  return <><Avancement total={facade || !b.pose || b.pose === 'accole' ? 10 : 9} /><div inert={verrou} className={verrou ? 'opacity-60' : undefined}>
     <Etape n={1} titre="Le projet">
-      <Choix libelle="Que voulez-vous poser ?" valeur={b.type} options={[['pergola', 'Pergola'], ['carport', 'Carport'], ['abri', 'Abri de jardin'], ['clim', 'Climatisation'], ['pac', 'Pompe à chaleur']]} change={(type) => maj({ type })} />
+      <Choix dessins libelle="Que voulez-vous poser ?" valeur={b.type} options={[['pergola', 'Pergola'], ['carport', 'Carport'], ['abri', 'Abri de jardin'], ['clim', 'Climatisation'], ['pac', 'Pompe à chaleur']]} change={(type) => maj({ type })} />
       {b.type && !groupe && <Choix libelle="Où ?" valeur={b.pose} options={[['accole', 'Contre la maison'], ['isole', 'Isolé dans le jardin']]} change={(pose) => maj({ pose })} />}
       {groupe && <Choix libelle="Où est le groupe extérieur ?" valeur={b.fixation} options={[['mur', 'Fixé au mur'], ['sol', 'Posé au sol']]} change={(fixation) => maj({ fixation })} />}
       {b.type === 'clim' && b.fixation === 'sol' && <Choix libelle="Change-t-il l’aspect de la maison ? Par exemple une goulotte ou un cache sur la façade." valeur={b.aspectModifie} options={[[true, 'Oui'], [false, 'Non']]} change={(aspectModifie) => maj({ aspectModifie })} />}
@@ -187,7 +188,7 @@ function EtapeAdresse({ b, maj }: P) {
     <Texte libelle="Adresse du terrain" valeur={q} change={cherche} autoComplete="off" type="search" />
     <button type="button" className="bouton clair mt-3" onClick={surPlace}>Je suis sur place</button>
     <p role="status" className="mt-2">{etat}</p>
-    {!!liste?.length && <ul className="border-2 border-noir my-3">{liste.map((a) => <li key={a.libelle + a.x}><button type="button" className="w-full text-left min-h-12 px-3 py-2 border-b border-filet cursor-pointer hover:bg-metre" onClick={() => choisir(a)}>{a.libelle}</button></li>)}</ul>}
+    {!!liste?.length && <ul className="overflow-hidden rounded-[14px] border border-bord my-3">{liste.map((a) => <li key={a.libelle + a.x}><button type="button" className="w-full text-left min-h-12 px-3 py-2 border-b border-filet cursor-pointer hover:bg-metre" onClick={() => choisir(a)}>{a.libelle}</button></li>)}</ul>}
     {v && <>
       {b.adresse && !b.adresse.precise && <p className="note attention">Cette adresse n’a pas de numéro : le point peut être loin de votre terrain. Vérifiez bien la parcelle.</p>}
       <p className="mt-4">Touchez votre parcelle. Ajoutez les parcelles voisines qui font partie du même terrain.</p>

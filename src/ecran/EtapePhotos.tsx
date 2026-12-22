@@ -30,7 +30,7 @@ function Flou({ photo, fini }: { photo: Photo; fini: (image: string | null) => v
   };
   return <div className="note"><p className="mb-3">Passez le doigt sur les visages et les plaques d’immatriculation.</p>
     <Choix libelle="Taille du doigt" valeur={taille} options={[['0.02', 'Petite'], ['0.04', 'Moyenne'], ['0.08', 'Grande']]} change={setTaille} />
-    <canvas ref={toile} width={photo.l} height={photo.h} data-flou aria-label="Photo à flouter au doigt" className="block w-full border-2 border-noir" style={{ touchAction: 'none' }} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); actif.current = null; passer(e); }} onPointerMove={(e) => { if (actif.current) passer(e); }} onPointerUp={() => { actif.current = null; }} onPointerCancel={() => { actif.current = null; }} />
+    <canvas ref={toile} width={photo.l} height={photo.h} data-flou aria-label="Photo à flouter au doigt" className="block w-full rounded-[14px] border border-bord" style={{ touchAction: 'none' }} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); actif.current = null; passer(e); }} onPointerMove={(e) => { if (actif.current) passer(e); }} onPointerUp={() => { actif.current = null; }} onPointerCancel={() => { actif.current = null; }} />
     <div className="flex flex-wrap gap-2 mt-3"><button type="button" className="bouton" disabled={!fait} onClick={() => fini(exporter(toile.current!))}>Enregistrer le flou</button><button type="button" className="bouton clair" onClick={() => fini(null)}>Annuler</button></div></div>;
 }
 export function EtapePhotos({ b, maj, terrain, n }: P & { terrain: Terrain; n: number }) {
@@ -47,7 +47,7 @@ export function EtapePhotos({ b, maj, terrain, n }: P & { terrain: Terrain; n: n
       <h3 className="font-bold text-[20px] text-noir">{titre}</h3><p className="mb-3">{consigne(accole)}</p>
       {p && (floute === role ? <Flou photo={p} fini={(image) => { if (image) mettre(role, { ...p, image }, true); setFloute(null); }} />
         /* eslint-disable-next-line @next/next/no-img-element */
-        : <img src={p.image} alt={`Photo : ${titre.toLowerCase()}`} className="block max-h-[60vh] max-w-full border-2 border-noir mb-3" />)}
+        : <img src={p.image} alt={`Photo : ${titre.toLowerCase()}`} className="block max-h-[60vh] max-w-full rounded-[14px] mb-3" />)}
       <p role="status">{etat[role]}</p>
       {floute !== role && <div className="flex flex-wrap gap-2">
         <label className={`bouton ${p ? 'clair' : ''} relative`}>{p ? 'Changer la photo' : 'Prendre ou choisir la photo'}<input type="file" accept="image/jpeg,image/png" aria-label={`Photo, ${titre.toLowerCase()}`} className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e) => { prendre(role, e.target.files?.[0]); e.target.value = ''; }} /></label>

@@ -44,3 +44,24 @@ test('page de test : textes légaux remplis depuis les réglages, et sécurité 
   await expect(page.locator('#confidentialite a[href="mailto:contact@example.com"]')).toBeVisible();
   await page.locator('#f-email').fill('zoe@example.com'); await page.locator('#envoyer').click(); await expect(page.locator('#retour')).toContainText('C’est noté'); expect(envoye).toBe(true); expect(bloques).toEqual([]);
 });
+test('page de test : une pièce s’agrandit et se referme, l’exemple en PDF existe', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 }); await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Agrandir : Cerfa 16702*03' }).click(); const d = page.getByRole('dialog');
+  await expect(d).toContainText('exemple fictif'); await expect.poll(() => d.locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(800);
+  await d.getByRole('button', { name: 'Fermer' }).click(); await expect(d).toBeHidden();
+  // Un plan s'agrandit au-delà de l'écran, pour que ses cotes se lisent au téléphone.
+  await page.getByRole('button', { name: 'Agrandir : DPC2 Plan de masse' }).click(); expect((await d.locator('img').boundingBox())!.width).toBeGreaterThan(800); await d.getByRole('button', { name: 'Fermer' }).click();
+  expect(readFileSync(`landing/${await page.locator('[data-suivi=exemple_pdf]').getAttribute('href')}`).subarray(0, 4).toString()).toBe('%PDF');
+  expect(await page.locator('main img:not(dialog img)').evaluateAll((l) => l.filter((i) => !i.hasAttribute('width') || !i.hasAttribute('height') || !i.hasAttribute('alt')).length)).toBe(0);
+});
+test('page de test : sur tablette, l’image ne couvre pas les boutons', async ({ page }) => {
+  for (const width of [560, 820, 900, 1000]) { await page.setViewportSize({ width, height: 1000 }); await page.goto(PAGE); await page.evaluate(() => document.fonts.ready);
+    const t = (await page.locator('.scene .tel').boundingBox())!, i = (await page.locator('.accueil small').boundingBox())!; expect(t.y >= i.y + i.height || t.x >= i.x + i.width, `${width} px`).toBe(true); }
+});
+test('copie privée à /accueil : elle s’affiche, et son formulaire est débranché', async ({ page }) => {
+  const dehors: string[] = []; page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) dehors.push(r.url()); });
+  await page.goto('/accueil'); await expect(page.getByRole('heading', { level: 1 })).toContainText('mairie');
+  await page.locator('#f-email').fill('zoe@example.com'); await page.locator('#envoyer').click(); await expect(page.locator('#retour')).toContainText('n’est pas enregistrée');
+  expect(dehors.filter((u) => u.startsWith('http'))).toEqual([]);
+  expect((await page.request.get('/accueil/supabase.sql')).status()).toBe(404);
+});

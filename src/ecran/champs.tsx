@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import { lireCote } from '@/moteur/brouillon';
+import { Icone } from './icones';
 
 const enTexte = (v: number | null) => (v === null ? '' : (v / 100).toFixed(2).replace('.', ','));
 /** Une longueur en mètres. La valeur n'est transmise que si elle est lisible. */
@@ -18,10 +19,10 @@ export function Texte({ libelle, valeur, change, aide, ...reste }: { libelle: st
   const id = useId();
   return <div><label htmlFor={id} className="block font-bold">{libelle}</label><input {...reste} id={id} value={valeur} onChange={(e) => change(e.target.value)} />{aide && <p className="text-[15px]">{aide}</p>}</div>;
 }
-export function Choix<T extends string | boolean>({ libelle, valeur, options, change }: { libelle: string; valeur: T | null; options: [T, string][]; change: (v: T) => void }) {
+export function Choix<T extends string | boolean>({ libelle, valeur, options, change, dessins }: { libelle: string; valeur: T | null; options: [T, string][]; change: (v: T) => void; dessins?: boolean }) {
   const nom = useId();
-  return <fieldset className="mb-5"><legend className="font-bold mb-2">{libelle}</legend><div className="choix">{options.map(([v, t]) => <label key={String(v)}><input type="radio" name={nom} checked={valeur === v} onChange={() => change(v)} /><span>{t}</span></label>)}</div></fieldset>;
+  return <fieldset className="mb-5"><legend className="font-bold mb-2">{libelle}</legend><div className={dessins ? 'choix dessins' : 'choix'}>{options.map(([v, t]) => <label key={String(v)}><input type="radio" name={nom} checked={valeur === v} onChange={() => change(v)} /><span>{dessins && <Icone nom={String(v)} />}{t}</span></label>)}</div></fieldset>;
 }
 export function Case({ libelle, valeur, change }: { libelle: string; valeur: boolean; change: (v: boolean) => void }) {
-  return <label className="flex gap-3 items-center min-h-12 cursor-pointer"><input type="checkbox" className="shrink-0 accent-black" style={{ width: 28, minHeight: 28 }} checked={valeur} onChange={(e) => change(e.target.checked)} /><span>{libelle}</span></label>;
+  return <label className="flex gap-3 items-center min-h-12 cursor-pointer"><input type="checkbox" className="shrink-0 accent-black" style={{ width: 28, minHeight: 28, margin: 0 }} checked={valeur} onChange={(e) => change(e.target.checked)} /><span>{libelle}</span></label>;
 }
