@@ -31,9 +31,12 @@ Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser 
 >
 > J'ai trouvé votre adresse dans l'annuaire public des entreprises RGE. Répondez « non » et je ne vous écrirai plus.
 
-**Selon le métier**, changer l'objet et la première phrase :
+**Selon le métier**, l'objet et la première phrase changent :
+- Stores et vérandas : « Si vous posez aussi des pergolas à [ville], qui prépare le dossier de mairie ? »
 - Clim : « Vous posez des clims à [ville]. Qui prépare le dossier de mairie pour l'unité extérieure ? »
 - Abri : « Vous posez des abris de jardin à [ville]. Qui prépare le dossier de mairie ? »
+
+**Répartition des 100 envois** : 55 stores, pergolas et vérandas, 35 clims, 10 abris. La liste est gardée hors du dépôt.
 
 **Relance, une seule, une semaine après, sauf réponse**
 
