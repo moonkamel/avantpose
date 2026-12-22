@@ -75,9 +75,9 @@ function plan(mini, fs = 15, serre = false) {
     p += K(u(F + .3), u(y2), u(F + .3), u(bas(F)), nb(d), ROUGE, fs) + K(u(F + .6), u(9), u(droite(9)), u(9), nb(droite(9) - F - .6), NOIR, fs);
   }
   /* points de vue des photos : le code de l'urbanisme demande de les reporter sur le plan */
-  for (const [x, y, n] of [[21.4, 4.3, 'DP7'], [2.1, 17.4, 'DP8']]) {
+  for (const [x, y, n] of [[21.4, 4.3, 'DPC7'], [2.1, 17.4, 'DPC8']]) {
     const g = Math.atan2(centre[1] - y, centre[0] - x), r = 1.9, q = o => `${u(x + r * Math.cos(g + o))} ${u(y + r * Math.sin(g + o))}`;
-    s += `<path d="M${u(x)} ${u(y)}L${q(-.45)}M${u(x)} ${u(y)}L${q(.45)}" stroke="#000" stroke-width="${1.3 * e}" fill="none"/><circle cx="${u(x)}" cy="${u(y)}" r="${4 * e ** .5}" fill="#000"/>` + T(u(x), u(y) + (n === 'DP8' ? 9 + fs : -11), n, fs * .92);
+    s += `<path d="M${u(x)} ${u(y)}L${q(-.45)}M${u(x)} ${u(y)}L${q(.45)}" stroke="#000" stroke-width="${1.3 * e}" fill="none"/><circle cx="${u(x)}" cy="${u(y)}" r="${4 * e ** .5}" fill="#000"/>` + T(u(x), u(y) + (n === 'DPC8' ? 9 + fs : -11), n, fs * .92);
   }
   if (!mini) {
     s += `<path d="M${u(29.6)} ${u(4.5)}V${u(2.4)}m-5 9l5-9 5 9" fill="none" stroke="#000" stroke-width="1.8"/>` + T(u(29.6) + 15, u(3.8), 'N', fs);
@@ -144,12 +144,12 @@ function axono() {
 const viseur = `<path d="M14 34V14h20M206 14h20v20M226 128v20h-20M34 148H14v-20" fill="none" stroke="#000" stroke-width="3"/>`;
 const PIECES = [
   ['Cerfa 16702*03', 'Rempli pour vous', () => cadre(`<path d="M16 20h92" stroke="#000" stroke-width="6"/><path d="M178 20h46" stroke="#000" stroke-width="6"/><g fill="none" stroke="#8f8f8f" stroke-width="1.6"><path d="M16 42h208v22H16zM16 74h98v22H16zM126 74h98v22h-98zM16 106h208v40H16z"/></g><g fill="none" stroke="${ROUGE}" stroke-width="3.4"><path d="M24 53h86M24 85h54M134 85h38M44 120h92M44 135h64"/></g><g fill="none" stroke="#000" stroke-width="1.8"><path d="M24 114h11v11H24zM24 130h11v11H24z"/></g><path d="M25 119l4 5 8-11M25 135l4 5 8-11" fill="none" stroke="${ROUGE}" stroke-width="2.6"/>`)],
-  ['DP1 Plan de situation', "Généré depuis l’adresse", () => cadre(`<g fill="none" stroke="#8f8f8f" stroke-width="1.6"><path d="M0 46L240 24M0 118L240 104M46 0L58 162M104 0L112 40M170 0L174 32M96 112L100 162M160 108L166 162M208 28L214 106"/><path d="M60 78l52-4M112 40v72M170 33l4 74"/></g><path d="M113 38l57-6 3 74-60 5z" fill="${ROUGE}" fill-opacity=".16" stroke="${ROUGE}" stroke-width="3.2"/><circle cx="142" cy="72" r="6" fill="${ROUGE}"/><path d="M22 34V14m-5 8l5-8 5 8" fill="none" stroke="#000" stroke-width="2.4"/>`)],
-  ['DP2 Plan de masse', 'Dessiné avec vos cotes', () => `<svg viewBox="0 0 668 451" aria-hidden="true">${plan(true)}</svg>`],
-  ['DP4 Façades', 'Dessinées avec vos cotes', () => `<svg viewBox="0 0 668 451" aria-hidden="true">${facade(true)}</svg>`],
-  ['DP6 Insertion', 'Montée sur votre photo', () => cadre(axono())],
-  ['DP7 Photo de près', 'Vous la prenez', () => cadre(`<rect width="240" height="162" fill="#e4e4e4"/><path d="M0 116h240v46H0z" fill="#c4c4c4"/><path d="M58 64h132v56H58z" fill="#fff" stroke="#000" stroke-width="1.8"/><path d="M46 66l24-30h108l24 30z" fill="#8a8a8a" stroke="#000" stroke-width="1.8"/><path d="M104 78h40v42h-40zM124 78v42M70 80h20v18H70zM158 80h20v18h-20z" fill="#d4d4d4" stroke="#000" stroke-width="1.6"/>${viseur}`)],
-  ['DP8 Photo de loin', 'Vous la prenez', () => cadre(`<rect width="240" height="162" fill="#e4e4e4"/><path d="M0 162V120L120 74l120 46v42z" fill="#c4c4c4"/><path d="M96 162l22-86h6l30 86z" fill="#a9a9a9"/><g stroke="#000" stroke-width="1.6"><path d="M18 122V76l46 8v24z" fill="#fff"/><path d="M12 78l20-26 40 26-8 8z" fill="#8a8a8a"/><path d="M72 104V80l26 2v14z" fill="#fff"/><path d="M68 82l12-14 22 13-4 4z" fill="#8a8a8a"/><path d="M222 122V74l-50 10v24z" fill="#fff"/><path d="M228 76l-20-26-42 28 8 8z" fill="#8a8a8a"/><path d="M164 102V82l-24 2v12z" fill="#fff"/><path d="M168 83l-12-13-20 13 4 3z" fill="#8a8a8a"/></g>${viseur}`)],
+  ['DPC1 Plan de situation', "Généré depuis l’adresse", () => cadre(`<g fill="none" stroke="#8f8f8f" stroke-width="1.6"><path d="M0 46L240 24M0 118L240 104M46 0L58 162M104 0L112 40M170 0L174 32M96 112L100 162M160 108L166 162M208 28L214 106"/><path d="M60 78l52-4M112 40v72M170 33l4 74"/></g><path d="M113 38l57-6 3 74-60 5z" fill="${ROUGE}" fill-opacity=".16" stroke="${ROUGE}" stroke-width="3.2"/><circle cx="142" cy="72" r="6" fill="${ROUGE}"/><path d="M22 34V14m-5 8l5-8 5 8" fill="none" stroke="#000" stroke-width="2.4"/>`)],
+  ['DPC2 Plan de masse', 'Dessiné avec vos cotes', () => `<svg viewBox="0 0 668 451" aria-hidden="true">${plan(true)}</svg>`],
+  ['DPC4 Façades', 'Dessinées avec vos cotes', () => `<svg viewBox="0 0 668 451" aria-hidden="true">${facade(true)}</svg>`],
+  ['DPC6 Insertion', 'Montée sur votre photo', () => cadre(axono())],
+  ['DPC7 Photo de près', 'Vous la prenez', () => cadre(`<rect width="240" height="162" fill="#e4e4e4"/><path d="M0 116h240v46H0z" fill="#c4c4c4"/><path d="M58 64h132v56H58z" fill="#fff" stroke="#000" stroke-width="1.8"/><path d="M46 66l24-30h108l24 30z" fill="#8a8a8a" stroke="#000" stroke-width="1.8"/><path d="M104 78h40v42h-40zM124 78v42M70 80h20v18H70zM158 80h20v18h-20z" fill="#d4d4d4" stroke="#000" stroke-width="1.6"/>${viseur}`)],
+  ['DPC8 Photo de loin', 'Vous la prenez', () => cadre(`<rect width="240" height="162" fill="#e4e4e4"/><path d="M0 162V120L120 74l120 46v42z" fill="#c4c4c4"/><path d="M96 162l22-86h6l30 86z" fill="#a9a9a9"/><g stroke="#000" stroke-width="1.6"><path d="M18 122V76l46 8v24z" fill="#fff"/><path d="M12 78l20-26 40 26-8 8z" fill="#8a8a8a"/><path d="M72 104V80l26 2v14z" fill="#fff"/><path d="M68 82l12-14 22 13-4 4z" fill="#8a8a8a"/><path d="M222 122V74l-50 10v24z" fill="#fff"/><path d="M228 76l-20-26-42 28 8 8z" fill="#8a8a8a"/><path d="M164 102V82l-24 2v12z" fill="#fff"/><path d="M168 83l-12-13-20 13 4 3z" fill="#8a8a8a"/></g>${viseur}`)],
   ['Notice', 'Rédigée pour vous', () => cadre(`<path d="M18 24h98" stroke="#000" stroke-width="6"/>${lignes(18, 46, 204, 4)}<path d="M18 98h64" stroke="${ROUGE}" stroke-width="4"/>${lignes(18, 114, 204, 4)}`)]
 ];
 
@@ -188,7 +188,7 @@ function dessiner() {
   const fs = Math.min(21, Math.max(15, 14.5 * vb[2] / W));
   svg.setAttribute('viewBox', vb.join(' '));
   svg.innerHTML = haut ? facade(false, fs) : plan(false, fs, serre);
-  $('c-piece').textContent = haut ? 'DP4 Façades' : 'DP2 Plan de masse';
+  $('c-piece').textContent = haut ? 'DPC4 Façades' : 'DPC2 Plan de masse';
   $('c-projet').textContent = S.type === 'clim' ? 'Clim en façade' : `${PROJETS[S.type].nom} ${nb(c.l.v)} × ${nb(c.a.v)} m`;
   svg.setAttribute('aria-label', `${haut ? 'Façade' : 'Plan de masse'} d'un terrain fictif. ${PROJETS[S.type].nom}, ${Object.values(c).map(d => `${d.nom.toLowerCase()} ${nb(d.v)} mètres`).join(', ')}.`);
   const [f, delai, note] = formalite();

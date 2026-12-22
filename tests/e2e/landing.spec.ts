@@ -28,3 +28,8 @@ test('page de test : sans choix, le chantier et le volume partent vides, et l’
   await page.locator('#f-chantier').selectOption('abri'); await page.locator('#f-volume').selectOption('0'); await page.locator('#f-email').fill('zoe@example.com'); await page.locator('#envoyer').click();
   await expect.poll(() => envoi).toMatchObject({ chantier: 'abri', volume: '0' });
 });
+test('page de test : les pièces portent les codes imprimés sur le Cerfa', async ({ page }) => {
+  await page.goto(PAGE); await page.waitForTimeout(1500);
+  const codes = async () => (await page.locator('body').evaluate((e) => [...e.querySelectorAll('svg text, b, dd, p, span')].map((x) => x.textContent).join(' '))).match(/\bDPC?\d+/g) ?? [];
+  for (const cote of ['Largeur', 'Hauteur']) { await page.locator('#cotes label', { hasText: cote }).click(); const c = await codes(); expect(c.filter((x) => !x.startsWith('DPC'))).toEqual([]); expect(c).toEqual(expect.arrayContaining(['DPC1', 'DPC2', 'DPC4', 'DPC6', 'DPC7', 'DPC8'])); }
+});
