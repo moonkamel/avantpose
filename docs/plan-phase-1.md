@@ -42,3 +42,20 @@ Les tests sont écrits avant le code pour les étapes 1 à 3.
 - Imprimer le PDF à 100 % et mesurer les cotes à la règle.
 - L'ouvrir dans Adobe Acrobat.
 - Relire le dossier d'exemple.
+
+## Résultat
+
+Les huit étapes sont faites. Pour refaire les contrôles :
+
+- `npm test` : règles, géométrie, plans, Cerfa, services simulés ;
+- `npm run e2e` : le parcours au format téléphone, de l'adresse au PDF ;
+- `NODE_USE_ENV_PROXY=1 npm run reel` : les vrais services publics, sur des lieux publics ;
+- `npm run exemple` : le dossier d'exemple et ses images, dans `public/exemple-pergola/`.
+
+Reste à faire par une personne : imprimer à 100 % et mesurer la barre d'échelle à la règle, ouvrir le PDF dans Adobe Acrobat.
+
+Écarts avec le cahier, à trancher :
+
+- la carte est un dessin simple du cadastre, pas MapLibre (partie 15) ;
+- le plan de masse ne montre ni les arbres ni les points de vue des photos, qui viennent avec la phase 2 ;
+- un terrain qui s'étend à plus de 250 m de l'adresse bloque le PDF final : des bâtiments pourraient manquer.

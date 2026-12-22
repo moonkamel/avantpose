@@ -6,3 +6,6 @@ node_modules/
 # photos et PDF de test : peuvent contenir des données personnelles
 essais/fichiers/
 __pycache__/
+next-env.d.ts
+tsconfig.tsbuildinfo
+test-results/

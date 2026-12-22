@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@font-face{font-family:"Sofia XC";src:url(/polices/sofia-xc-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/polices/sofia-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/polices/sofia-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@theme{--color-noir:#000;--color-texte:#2a2a2a;--color-metre:#ffd208;--color-projet:#d3101d;--color-filet:#c9c9c9;--font-titre:"Sofia XC","Arial Narrow",Impact,sans-serif;--font-corps:"Sofia Sans",system-ui,sans-serif}
+@layer base{
+  html{color-scheme:light;scroll-padding-top:16px}
+  body{@apply bg-white text-texte font-corps;font-size:17px;line-height:1.5}
+  h1,h2{@apply font-titre text-noir;font-weight:800;line-height:.98;text-wrap:balance}
+  :focus-visible{outline:3px solid #000;outline-offset:3px}
+  input,select,textarea{@apply w-full border-2 border-noir bg-white text-noir px-3;min-height:48px;font-size:18px;border-radius:0}
+  svg text{font-variant-ligatures:none}
+}
+@layer components{
+  .bouton{@apply inline-flex items-center justify-center border-2 border-noir bg-noir text-white font-bold px-5 cursor-pointer text-center no-underline;min-height:52px;font-size:18px;line-height:1.2}
+  .bouton:hover:not(:disabled){@apply bg-white text-noir}
+  .bouton:disabled{@apply bg-white text-texte border-filet cursor-not-allowed}
+  .bouton.clair{@apply bg-white text-noir}.bouton.clair:hover:not(:disabled){@apply bg-noir text-white}
+  .choix{@apply flex flex-wrap gap-2 border-0 p-0 m-0}
+  .choix label{@apply relative cursor-pointer}
+  .choix input{@apply absolute inset-0 opacity-0 cursor-pointer;min-height:0}
+  .choix span{@apply flex items-center border-2 border-noir bg-white text-noir font-bold px-4;min-height:48px}
+  .choix input:checked+span{@apply bg-noir text-white}
+  .choix input:focus-visible+span{outline:3px solid #000;outline-offset:3px}
+  .etape{@apply border-t-2 border-noir pt-6 pb-10}
+  .etape>h2{font-size:clamp(32px,8vw,44px);margin-bottom:16px}
+  .note{@apply border-2 border-noir p-4 my-4}
+  .note.attention{background:#fff6cc}
+  .cote-unite{@apply relative}.cote-unite input{padding-right:40px}.cote-unite i{@apply absolute not-italic right-3 top-0 flex items-center h-full pointer-events-none}
+  .planche{@apply border-2 border-noir bg-white overflow-auto}
+  .planche svg{display:block;width:100%;height:auto}
+  .planche.grande svg{width:1100px;max-width:none}
+}

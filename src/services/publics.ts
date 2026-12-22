@@ -1,11 +1,11 @@
 import type { CodeSecteur, Contexte } from '@/moteur/regles';
-import type { Pt } from '@/moteur/geometrie';
+import { dedans, distance, simplifier, type Pt } from '@/moteur/geometrie';
 
 /** Va chercher une réponse JSON, ou lève une erreur. Injectable pour les tests. */
 export type Requete = (url: string) => Promise<unknown>;
 export type Adresse = { libelle: string; numero: string; voie: string; codePostal: string; commune: string; insee: string; lon: number; lat: number; x: number; y: number; precise: boolean };
 export type ParcelleCarte = { id: string; prefixe: string; section: string; numero: string; contenance: number; contour: Pt[] };
-export type Voisinage = { origine: [number, number]; parcelles: ParcelleCarte[]; batiments: Pt[][]; hauteurs: { centre: Pt; hauteur: number }[] | null };
+export type Voisinage = { origine: [number, number]; parcelles: ParcelleCarte[]; batiments: Pt[][]; hauteurs: { centre: Pt; hauteur: number }[] | null; /** Zone chargée, en cm. */ cadre: [number, number, number, number] };
 export type Mairie = { nom: string; telephone: string; email: string; adresse: string };
 export type ListeMonuments = { positions: [number, number][]; sansPosition: Record<string, number> };
 
@@ -41,23 +41,32 @@ export function lireAdresses(r: unknown): Adresse[] {
 }
 export const chercherAdresses = async (q: string, req = requete) => lireAdresses(await req(`${GEOPF}/geocodage/search?q=${encodeURIComponent(q)}&limit=5&index=address`));
 
-export function lireVoisinage([x0, y0]: [number, number], parcelles: unknown, batiments: unknown, bdtopo: unknown | null): Voisinage {
+export const adresseAutour = async (lon: number, lat: number, req = requete) => lireAdresses(await req(`${GEOPF}/geocodage/reverse?lon=${lon}&lat=${lat}&limit=3&index=address`));
+
+export function lireVoisinage([x0, y0]: [number, number], parcelles: unknown, batiments: unknown, bdtopo: unknown | null, cadre: Voisinage['cadre'] = [-7000, -7000, 7000, 7000]): Voisinage {
   const local = (c: unknown): Pt[] => { const r = (c as number[][]).map(([x, y]): Pt => [Math.round((x - x0) * 100) || 0, Math.round((y - y0) * 100) || 0]); return r.slice(0, -1); };
   // Un objet en plusieurs morceaux donne plusieurs contours extérieurs.
   const contours = (o: Objet): Pt[][] => (o.geometry!.type === 'Polygon' ? [o.geometry!.coordinates as unknown[]] : (o.geometry!.coordinates as unknown[][])).map((p) => local(p[0])).filter((c) => c.length >= 3);
   const centre = (c: Pt[]): Pt => [Math.round(c.reduce((s, p) => s + p[0], 0) / c.length), Math.round(c.reduce((s, p) => s + p[1], 0) / c.length)];
   return {
-    origine: [x0, y0],
+    origine: [x0, y0], cadre,
     parcelles: objets(parcelles).flatMap((o) => contours(o).slice(0, 1).map((contour) => { const p = o.properties, id = texte(p.idu); return { id, prefixe: id.slice(5, 8) || '000', section: texte(p.section).padStart(2, '0'), numero: texte(p.numero), contenance: Number(p.contenance) || 0, contour }; })),
-    batiments: objets(batiments).flatMap(contours),
+    // Le cadastre coupe parfois un mur droit en morceaux : on les réunit, à 10 cm près.
+    batiments: objets(batiments).flatMap(contours).map((c) => simplifier(c, 10)),
     hauteurs: bdtopo === null ? null : objets(bdtopo).flatMap((o) => { const h = Number(o.properties.hauteur); return h > 0 ? contours(o).slice(0, 1).map((c) => ({ centre: centre(c), hauteur: Math.round(h * 100) })) : []; }),
   };
 }
 export async function chercherVoisinage(x: number, y: number, req = requete): Promise<Voisinage> {
-  const o: [number, number] = [Math.round(x), Math.round(y)], b = [o[0] - 70, o[1] - 70, o[0] + 70, o[1] + 70].join();
-  const wfs = (couche: string) => req(`${GEOPF}/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${couche}&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=400&BBOX=${b},EPSG:2154`);
-  const [p, bat, topo] = await Promise.all([wfs('CADASTRALPARCELS.PARCELLAIRE_EXPRESS:parcelle'), wfs('CADASTRALPARCELS.PARCELLAIRE_EXPRESS:batiment'), wfs('BDTOPO_V3:batiment').catch(() => null)]);
-  return lireVoisinage(o, p, bat, topo);
+  const o: [number, number] = [Math.round(x), Math.round(y)];
+  const wfs = (couche: string, c: Voisinage['cadre']) => req(`${GEOPF}/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${couche}&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=600&BBOX=${[o[0] + c[0] / 100, o[1] + c[1] / 100, o[0] + c[2] / 100, o[1] + c[3] / 100].join()},EPSG:2154`);
+  const PARCELLES = 'CADASTRALPARCELS.PARCELLAIRE_EXPRESS:parcelle', base: Voisinage['cadre'] = [-7000, -7000, 7000, 7000];
+  let parcelles = await wfs(PARCELLES, base);
+  // On élargit pour voir en entier les parcelles proches de l'adresse, jusqu'à 250 m.
+  const c = [...base] as Voisinage['cadre'], moi: Pt = [0, 0];
+  for (const p of lireVoisinage(o, parcelles, { features: [] }, null).parcelles) if (dedans(p.contour, moi) || distance(p.contour, [moi, moi, moi]).d < 1500) for (const [a, b] of p.contour) { c[0] = Math.max(-25000, Math.min(c[0], a - 1000)); c[1] = Math.max(-25000, Math.min(c[1], b - 1000)); c[2] = Math.min(25000, Math.max(c[2], a + 1000)); c[3] = Math.min(25000, Math.max(c[3], b + 1000)); }
+  const [plus, bat, topo] = await Promise.all([c.join() === base.join() ? parcelles : wfs(PARCELLES, c), wfs('CADASTRALPARCELS.PARCELLAIRE_EXPRESS:batiment', c), wfs('BDTOPO_V3:batiment', c).catch(() => null)]);
+  parcelles = plus;
+  return lireVoisinage(o, parcelles, bat, topo, c);
 }
 
 export async function controler(lieu: { insee: string; geom: unknown; lon: number; lat: number }, req: Requete, liste: ListeMonuments): Promise<Contexte> {

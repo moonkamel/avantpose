@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { controler, lireAdresses, lireVoisinage, trouverMairies, type Requete } from '@/services/publics';
+import { chercherVoisinage, controler, lireAdresses, lireVoisinage, trouverMairies, type Requete } from '@/services/publics';
 import { evaluer } from '@/moteur/regles';
 
 const lieu = { insee: '28999', geom: { type: 'Point', coordinates: [1.5, 48.4] }, lon: 1.5, lat: 48.4 };
@@ -63,4 +63,14 @@ it('voisinage : contours ramenés en centimètres autour de l’adresse', () => 
 it('mairies : la commune d’abord, les mairies déléguées ensuite', () => {
   const m = trouverMairies({ results: [{ nom: 'Mairie déléguée - Fictif', telephone: '[]', adresse_courriel: '' }, { nom: 'Mairie - Exempleville', telephone: '[{"valeur":"01 00 00 00 00"}]', adresse_courriel: 'mairie@example.com', adresse: '[{"numero_voie":"1 place Fictive","code_postal":"28000","nom_commune":"Exempleville"}]' }] });
   expect(m[0]).toEqual({ nom: 'Mairie - Exempleville', telephone: '01 00 00 00 00', email: 'mairie@example.com', adresse: '1 place Fictive, 28000 Exempleville' });
+});
+
+it('grand terrain : on recharge assez large pour voir tous ses bâtiments', async () => {
+  const grand = { type: 'Polygon', coordinates: [[[1000, 1000], [1180, 1000], [1180, 1160], [1000, 1160], [1000, 1000]]] }, cadres: number[][] = [];
+  const v = await chercherVoisinage(1005, 1005, async (url) => {
+    cadres.push(url.match(/BBOX=([^E]+),EPSG/)![1].split(',').map(Number));
+    return url.includes('parcelle') ? { features: [{ properties: { idu: 'x', section: 'A', numero: '1', contenance: 28800 }, geometry: grand }] } : vide;
+  });
+  expect(cadres.at(-1)![2]).toBeGreaterThanOrEqual(1180); expect(cadres.at(-1)![3]).toBeGreaterThanOrEqual(1160);
+  expect(v.cadre[2]).toBeGreaterThanOrEqual(17500);
 });
