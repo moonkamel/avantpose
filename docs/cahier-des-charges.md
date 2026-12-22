@@ -390,6 +390,7 @@ Versions stables relevées sur npm le 22 décembre 2026. Prendre la version corr
 | Tests | Vitest, Playwright | 5.1, 1.66 |
 
 - Fonctions Vercel dans une région européenne, proche de la base. La région par défaut est aux États-Unis.
+- Projet Vercel « avant-pose », créé le 22 décembre 2026 : fonctions à Paris, Node 22, aucune clé. Il est verrouillé en entier (connexion Vercel demandée) et non relié à GitHub : la branche principale du dépôt étant celle du travail en cours, chaque envoi deviendrait la version en ligne. Avant toute ouverture au public ou vente : passer à l'offre Pro, puis lever le verrou.
 - Connexion par code reçu par e-mail, sans mot de passe.
 - Cibles : Safari iPhone et Chrome Android, deux dernières versions, à partir de 360 px de large. Utilisable d'une main, en plein soleil : contrastes forts, boutons de 48 px.
 
