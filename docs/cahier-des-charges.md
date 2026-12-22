@@ -1,6 +1,6 @@
 # Avant-Pose, cahier des charges
 
-Version 1.1, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`.
+Version 1.2, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`, puis après la phase 1 (carte, partie 15).
 
 Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les parties 7 à 18 servent à le construire. La partie 21 liste ce que je n'ai pas pu vérifier.
 
@@ -379,7 +379,7 @@ Versions stables relevées sur npm le 22 décembre 2026. Prendre la version corr
 | Application | Next.js (App Router), React, TypeScript | 16.5, 19.3, 7.1 |
 | Base, comptes, fichiers | Supabase, région européenne | supabase-js 2.121, ssr 0.12 |
 | Styles | Tailwind CSS, avec les couleurs et polices de la page de test | 4.3 |
-| Carte | MapLibre GL | 6.23 |
+| Carte | dessin SVG du cadastre, fait par l'application, sans bibliothèque ni vue aérienne | sans objet |
 | Géométrie | proj4, Turf | 2.23, 7.5 |
 | PDF et Cerfa | `@cantoo/pdf-lib`. L'original `pdf-lib` n'a plus de version depuis 2021 | 2.11 |
 | Image | three.js pour la 3D, sharp pour les fichiers, AI SDK pour le modèle | 0.188, 0.35, 7.1 |

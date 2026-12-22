@@ -54,8 +54,9 @@ Les huit étapes sont faites. Pour refaire les contrôles :
 
 Reste à faire par une personne : imprimer à 100 % et mesurer la barre d'échelle à la règle, ouvrir le PDF dans Adobe Acrobat.
 
+La carte simple du cadastre, à la place de MapLibre, est validée et inscrite dans le cahier (version 1.2).
+
 Écarts avec le cahier, à trancher :
 
-- la carte est un dessin simple du cadastre, pas MapLibre (partie 15) ;
 - le plan de masse ne montre ni les arbres ni les points de vue des photos, qui viennent avec la phase 2 ;
 - un terrain qui s'étend à plus de 250 m de l'adresse bloque le PDF final : des bâtiments pourraient manquer.
