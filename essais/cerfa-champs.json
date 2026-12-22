@@ -1,0 +1,4910 @@
+[
+ {
+  "nom": "M2C_dept",
+  "type": "PDFTextField",
+  "page": 3,
+  "max": 3,
+  "bulle": "M2C_dept",
+  "rect": [
+   326,
+   419,
+   52,
+   15
+  ]
+ },
+ {
+  "nom": "M2K_commune",
+  "type": "PDFTextField",
+  "page": 3,
+  "max": 3,
+  "bulle": "M2K_commune",
+  "rect": [
+   382,
+   418,
+   52,
+   15
+  ]
+ },
+ {
+  "nom": "M2S_annee",
+  "type": "PDFTextField",
+  "page": 3,
+  "max": 2,
+  "bulle": "M2S_annee",
+  "rect": [
+   438,
+   418,
+   33,
+   15
+  ]
+ },
+ {
+  "nom": "M2D_dossier",
+  "type": "PDFTextField",
+  "page": 3,
+  "max": 5,
+  "bulle": "M2D_dossier",
+  "rect": [
+   476,
+   418,
+   90,
+   15
+  ]
+ },
+ {
+  "nom": "M2E_date",
+  "type": "PDFTextField",
+  "page": 3,
+  "max": 8,
+  "bulle": "M2E_date",
+  "rect": [
+   300,
+   368,
+   147,
+   15
+  ]
+ },
+ {
+  "nom": "M2M_cachet",
+  "type": "PDFTextField",
+  "page": 3,
+  "bulle": "M2M_cachet",
+  "rect": [
+   288,
+   298,
+   276,
+   63
+  ]
+ },
+ {
+  "nom": "M2B_ABF",
+  "type": "PDFCheckBox",
+  "page": 3,
+  "bulle": "M2B_ABF",
+  "rect": [
+   288,
+   258,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "M2J_PN",
+  "type": "PDFCheckBox",
+  "page": 3,
+  "bulle": "M2J_PN",
+  "rect": [
+   288,
+   245,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "D1N_nom",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D1N_nom",
+  "rect": [
+   51,
+   769,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "D1P_prenom",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D1P_prenom",
+  "rect": [
+   313,
+   769,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "D1A_naissance",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 8,
+  "bulle": "D1A_naissance",
+  "rect": [
+   208,
+   748,
+   147,
+   16
+  ]
+ },
+ {
+  "nom": "D1C_commune",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 60,
+  "bulle": "D1C_commune",
+  "rect": [
+   105,
+   729,
+   340,
+   15
+  ]
+ },
+ {
+  "nom": "D1D_dept",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 3,
+  "bulle": "D1D_dept",
+  "rect": [
+   117,
+   708,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "D1E_pays",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D1E_pays",
+  "rect": [
+   216,
+   709,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "D2D_denomination",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 100,
+  "bulle": "D2D_denomination",
+  "rect": [
+   51,
+   649,
+   516,
+   15
+  ]
+ },
+ {
+  "nom": "D2R_raison",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 100,
+  "bulle": "D2R_raison",
+  "rect": [
+   51,
+   614,
+   516,
+   15
+  ]
+ },
+ {
+  "nom": "D2S_siret",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 14,
+  "bulle": "D2S_siret",
+  "rect": [
+   51,
+   579,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "D2J_type",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 35,
+  "bulle": "D2J_type",
+  "rect": [
+   313,
+   579,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "D2N_nom",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D2N_nom",
+  "rect": [
+   50,
+   529,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "D2P_prenom",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D2P_prenom",
+  "rect": [
+   313,
+   529,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "D3N_numero",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 10,
+  "bulle": "D3N_numero",
+  "rect": [
+   143,
+   469,
+   79,
+   15
+  ]
+ },
+ {
+  "nom": "D3V_voie",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D3V_voie",
+  "rect": [
+   260,
+   469,
+   229,
+   15
+  ]
+ },
+ {
+  "nom": "D3W_lieudit",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D3W_lieudit",
+  "rect": [
+   92,
+   449,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "D3L_localite",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 60,
+  "bulle": "D3L_localite",
+  "rect": [
+   94,
+   429,
+   340,
+   15
+  ]
+ },
+ {
+  "nom": "D3C_code",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 5,
+  "bulle": "D3C_code",
+  "rect": [
+   113,
+   409,
+   88,
+   15
+  ]
+ },
+ {
+  "nom": "D3B_boite",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 3,
+  "bulle": "D3B_boite",
+  "rect": [
+   232,
+   409,
+   51,
+   15
+  ]
+ },
+ {
+  "nom": "D3X_cedex",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 2,
+  "bulle": "D3X_cedex",
+  "rect": [
+   330,
+   409,
+   33,
+   14
+  ]
+ },
+ {
+  "nom": "D3T_telephone",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 10,
+  "bulle": "D3T_telephone",
+  "rect": [
+   110,
+   389,
+   180,
+   15
+  ]
+ },
+ {
+  "nom": "D3K_indicatif",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 4,
+  "bulle": "D3K_indicatif",
+  "rect": [
+   447,
+   388,
+   69,
+   15
+  ]
+ },
+ {
+  "nom": "D3P_pays",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D3P_pays",
+  "rect": [
+   82,
+   354,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "D3D_division",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 20,
+  "bulle": "D3D_division",
+  "rect": [
+   412,
+   354,
+   116,
+   15
+  ]
+ },
+ {
+  "nom": "D5GE1_email",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D5GE1_email",
+  "rect": [
+   51,
+   319,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "D5GE2_email",
+  "type": "PDFTextField",
+  "page": 4,
+  "max": 40,
+  "bulle": "D5GE2_email",
+  "rect": [
+   291,
+   319,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "D5A_acceptation",
+  "type": "PDFCheckBox",
+  "page": 4,
+  "bulle": "D5A_acceptation",
+  "rect": [
+   51,
+   304,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T2Q_numero",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 10,
+  "bulle": "T2Q_numero",
+  "rect": [
+   95,
+   704,
+   83,
+   16
+  ]
+ },
+ {
+  "nom": "T2V_voie",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 40,
+  "bulle": "T2V_voie",
+  "rect": [
+   216,
+   704,
+   229,
+   15
+  ]
+ },
+ {
+  "nom": "T2W_lieudit",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 40,
+  "bulle": "T2W_lieudit",
+  "rect": [
+   92,
+   684,
+   230,
+   16
+  ]
+ },
+ {
+  "nom": "T2L_localite",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 60,
+  "bulle": "T2L_localite",
+  "rect": [
+   94,
+   664,
+   341,
+   15
+  ]
+ },
+ {
+  "nom": "T2C_code",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 5,
+  "bulle": "T2C_code",
+  "rect": [
+   113,
+   644,
+   88,
+   15
+  ]
+ },
+ {
+  "nom": "T2F_prefixe",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 3,
+  "bulle": "T2F_prefixe",
+  "rect": [
+   90,
+   548,
+   46,
+   16
+  ]
+ },
+ {
+  "nom": "T2S_section",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 2,
+  "bulle": "T2S_section",
+  "rect": [
+   181,
+   548,
+   30,
+   16
+  ]
+ },
+ {
+  "nom": "T2N_numero",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 4,
+  "bulle": "T2N_numero",
+  "rect": [
+   258,
+   548,
+   63,
+   16
+  ]
+ },
+ {
+  "nom": "T2T_superficie",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 10,
+  "bulle": "T2T_superficie",
+  "rect": [
+   511,
+   549,
+   55,
+   15
+  ]
+ },
+ {
+  "nom": "T2FP2_prefixe",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 3,
+  "bulle": "T2FP2_prefixe",
+  "rect": [
+   90,
+   528,
+   46,
+   16
+  ]
+ },
+ {
+  "nom": "T2SP2_section",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 2,
+  "bulle": "T2SP2_section",
+  "rect": [
+   181,
+   528,
+   30,
+   16
+  ]
+ },
+ {
+  "nom": "T2NP2_numero",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 4,
+  "bulle": "T2NP2_numero",
+  "rect": [
+   259,
+   528,
+   63,
+   16
+  ]
+ },
+ {
+  "nom": "T2TP2_superficie",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 10,
+  "bulle": "T2TP2_superficie",
+  "rect": [
+   511,
+   528,
+   55,
+   16
+  ]
+ },
+ {
+  "nom": "T2FP3_prefixe",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 3,
+  "bulle": "T2FP3_prefixe",
+  "rect": [
+   90,
+   508,
+   46,
+   16
+  ]
+ },
+ {
+  "nom": "T2SP3_section",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 2,
+  "bulle": "T2SP3_section",
+  "rect": [
+   181,
+   508,
+   30,
+   16
+  ]
+ },
+ {
+  "nom": "T2NP3_numero",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 4,
+  "bulle": "T2NP3_numero",
+  "rect": [
+   258,
+   508,
+   63,
+   16
+  ]
+ },
+ {
+  "nom": "T2TP3_superficie",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 10,
+  "bulle": "T2TP3_superficie",
+  "rect": [
+   511,
+   509,
+   55,
+   15
+  ]
+ },
+ {
+  "nom": "D5T_total",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 10,
+  "bulle": "D5T_total",
+  "rect": [
+   229,
+   489,
+   69,
+   15
+  ]
+ },
+ {
+  "nom": "T3A_CUoui",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3A_CUoui",
+  "rect": [
+   411,
+   417,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3H_CUnon",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3H_CUnon",
+  "rect": [
+   450,
+   417,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3B_CUnc",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3B_CUnc",
+  "rect": [
+   488,
+   417,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3I_lotoui",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3I_lotoui",
+  "rect": [
+   411,
+   399,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3L_lotnon",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3L_lotnon",
+  "rect": [
+   450,
+   399,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3S_lotnc",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3S_lotnc",
+  "rect": [
+   488,
+   399,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3J_ZACoui",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3J_ZACoui",
+  "rect": [
+   411,
+   381,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3Q_ZACnon",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3Q_ZACnon",
+  "rect": [
+   449,
+   381,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3T_ZACnc",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3T_ZACnc",
+  "rect": [
+   488,
+   381,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3G_AFUoui",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3G_AFUoui",
+  "rect": [
+   411,
+   369,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3R_AFUnon",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3R_AFUnon",
+  "rect": [
+   449,
+   369,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3E_AFUnc",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3E_AFUnc",
+  "rect": [
+   488,
+   369,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3P_PUPoui",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3P_PUPoui",
+  "rect": [
+   411,
+   345,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3C_PUPnon",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3C_PUPnon",
+  "rect": [
+   450,
+   345,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3F_PUPnc",
+  "type": "PDFCheckBox",
+  "page": 5,
+  "bulle": "T3F_PUPnc",
+  "rect": [
+   488,
+   345,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "T3N_dates",
+  "type": "PDFTextField",
+  "page": 5,
+  "max": 80,
+  "bulle": "T3N_dates",
+  "rect": [
+   51,
+   279,
+   516,
+   23
+  ]
+ },
+ {
+  "nom": "C2ZA1_nouvelle",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C2ZA1_nouvelle",
+  "rect": [
+   51,
+   753,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZB1_existante",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C2ZB1_existante",
+  "rect": [
+   51,
+   738,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZC3_cloture",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C2ZC3_cloture",
+  "rect": [
+   51,
+   723,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZD1_description",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 1000,
+  "bulle": "C2ZD1_description",
+  "rect": [
+   51,
+   534,
+   516,
+   168
+  ]
+ },
+ {
+  "nom": "C5ZE1_piscine",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZE1_piscine",
+  "rect": [
+   51,
+   454,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZE2_garage",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZE2_garage",
+  "rect": [
+   112,
+   454,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZE3_veranda",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZE3_veranda",
+  "rect": [
+   175,
+   454,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZE4_abri",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZE4_abri",
+  "rect": [
+   241,
+   454,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZE5_annexes",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZE5_annexes",
+  "rect": [
+   329,
+   454,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZK1_extension",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZK1_extension",
+  "rect": [
+   488,
+   454,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZK2_surelevation",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZK2_surelevation",
+  "rect": [
+   51,
+   439,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZK3_supplementaires",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZK3_supplementaires",
+  "rect": [
+   140,
+   438,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZE6_piece",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZE6_piece",
+  "rect": [
+   328,
+   439,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZA7_autres",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 70,
+  "bulle": "C2ZA7_autres",
+  "rect": [
+   97,
+   404,
+   396,
+   15
+  ]
+ },
+ {
+  "nom": "C5ZA1_logements",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZA1_logements",
+  "rect": [
+   214,
+   378,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZA2_individuels",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZA2_individuels",
+  "rect": [
+   364,
+   378,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZA3_collectifs",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZA3_collectifs",
+  "rect": [
+   505,
+   378,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZC1_nombreLLS",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZC1_nombreLLS",
+  "rect": [
+   161,
+   338,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZC2_nombreAS",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZC2_nombreAS",
+  "rect": [
+   399,
+   337,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZC3_nombrePTZ",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZC3_nombrePTZ",
+  "rect": [
+   51,
+   318,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZC5_nombreautres",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZC5_nombreautres",
+  "rect": [
+   150,
+   298,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZD1_personnel",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZD1_personnel",
+  "rect": [
+   51,
+   264,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZF1_principale",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C2ZF1_principale",
+  "rect": [
+   51,
+   234,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZF2_secondaire",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C2ZF2_secondaire",
+  "rect": [
+   177,
+   234,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZD2_vente",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZD2_vente",
+  "rect": [
+   390,
+   264,
+   9,
+   8
+  ]
+ },
+ {
+  "nom": "C5ZD3_location",
+  "type": "PDFCheckBox",
+  "page": 6,
+  "bulle": "C5ZD3_location",
+  "rect": [
+   444,
+   264,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C5ZH1_agees",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH1_agees",
+  "rect": [
+   209,
+   198,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZH2_etudiants",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH2_etudiants",
+  "rect": [
+   392,
+   198,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZH3_tourisme",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH3_tourisme",
+  "rect": [
+   51,
+   178,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZH4_residence",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH4_residence",
+  "rect": [
+   289,
+   178,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZH5_sociale",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH5_sociale",
+  "rect": [
+   438,
+   178,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZH6_handicapes",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH6_handicapes",
+  "rect": [
+   188,
+   158,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZH8_autresprecision",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZH8_autresprecision",
+  "rect": [
+   89,
+   138,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZI1_chambres",
+  "type": "PDFTextField",
+  "page": 6,
+  "max": 3,
+  "bulle": "C5ZI1_chambres",
+  "rect": [
+   419,
+   113,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZI2_1piece",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZI2_1piece",
+  "rect": [
+   95,
+   783,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZI3_2pieces",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZI3_2pieces",
+  "rect": [
+   222,
+   783,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZI4_3pieces",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZI4_3pieces",
+  "rect": [
+   100,
+   763,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZI5_4pieces",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZI5_4pieces",
+  "rect": [
+   222,
+   763,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZI6_5pieces",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZI6_5pieces",
+  "rect": [
+   100,
+   744,
+   52,
+   15
+  ]
+ },
+ {
+  "nom": "C5ZI7_6pieces",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZI7_6pieces",
+  "rect": [
+   255,
+   743,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZJ1_niveaux",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZJ1_niveaux",
+  "rect": [
+   136,
+   703,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "C5ZJ2_dessous",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 3,
+  "bulle": "C5ZJ2_dessous",
+  "rect": [
+   291,
+   703,
+   52,
+   16
+  ]
+ },
+ {
+  "nom": "B1G_transport",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "B1G_transport",
+  "rect": [
+   60,
+   654,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "B1L_enseignement",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "B1L_enseignement",
+  "rect": [
+   172,
+   654,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "B1K_social",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "B1K_social",
+  "rect": [
+   335,
+   654,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "B1B_special",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "B1B_special",
+  "rect": [
+   60,
+   639,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "B1S_sante",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "B1S_sante",
+  "rect": [
+   172,
+   639,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "B1F_culture",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "B1F_culture",
+  "rect": [
+   335,
+   639,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C2ZP1_crete",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 9,
+  "bulle": "C2ZP1_crete",
+  "rect": [
+   186,
+   564,
+   63,
+   15
+  ]
+ },
+ {
+  "nom": "C2ZR1_destination",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 70,
+  "bulle": "C2ZR1_destination",
+  "rect": [
+   51,
+   533,
+   516,
+   15
+  ]
+ },
+ {
+  "nom": "C2ZE1_puissance",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 35,
+  "bulle": "C2ZE1_puissance",
+  "rect": [
+   272,
+   499,
+   295,
+   15
+  ]
+ },
+ {
+  "nom": "C2ZI0_agrivoltaique",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C2ZI0_agrivoltaique",
+  "rect": [
+   51,
+   484,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "W3ES1_avanttravaux",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 10,
+  "bulle": "W3ES1_avanttravaux",
+  "rect": [
+   223,
+   289,
+   93,
+   16
+  ]
+ },
+ {
+  "nom": "W3ES2_creee",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 10,
+  "bulle": "W3ES2_creee",
+  "rect": [
+   188,
+   269,
+   93,
+   16
+  ]
+ },
+ {
+  "nom": "W3ES3_supprimee",
+  "type": "PDFTextField",
+  "page": 7,
+  "max": 10,
+  "bulle": "W3ES3_supprimee",
+  "rect": [
+   210,
+   249,
+   93,
+   16
+  ]
+ },
+ {
+  "nom": "C6ZL1_modulaire",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZL1_modulaire",
+  "rect": [
+   60,
+   398,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZL2_metal",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZL2_metal",
+  "rect": [
+   172,
+   399,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZL3_bois",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZL3_bois",
+  "rect": [
+   335,
+   399,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZL4_ciment",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZL4_ciment",
+  "rect": [
+   59,
+   383,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZL5_beton",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZL5_beton",
+  "rect": [
+   172,
+   384,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZM1_classique",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZM1_classique",
+  "rect": [
+   59,
+   348,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZM2_profond",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZM2_profond",
+  "rect": [
+   180,
+   349,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "C6ZM3_terre",
+  "type": "PDFCheckBox",
+  "page": 7,
+  "bulle": "C6ZM3_terre",
+  "rect": [
+   299,
+   349,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "W2AB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2AB1",
+  "rect": [
+   275,
+   674,
+   48,
+   16
+  ]
+ },
+ {
+  "nom": "W2AF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2AF1",
+  "rect": [
+   499,
+   674,
+   68,
+   16
+  ]
+ },
+ {
+  "nom": "W2AA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2AA1",
+  "rect": [
+   216,
+   674,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2AC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2AC1",
+  "rect": [
+   323,
+   674,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2AD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2AD1",
+  "rect": [
+   382,
+   674,
+   55,
+   16
+  ]
+ },
+ {
+  "nom": "W2AE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2AE1",
+  "rect": [
+   438,
+   674,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2FA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2FA1",
+  "rect": [
+   216,
+   658,
+   58,
+   16
+  ]
+ },
+ {
+  "nom": "W2FB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2FB1",
+  "rect": [
+   275,
+   657,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2FC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2FC1",
+  "rect": [
+   323,
+   657,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2FD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2FD1",
+  "rect": [
+   382,
+   657,
+   55,
+   16
+  ]
+ },
+ {
+  "nom": "W2FE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2FE1",
+  "rect": [
+   438,
+   657,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2FF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2FF1",
+  "rect": [
+   499,
+   657,
+   68,
+   16
+  ]
+ },
+ {
+  "nom": "W2LA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2LA1",
+  "rect": [
+   216,
+   640,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2MA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2MA1",
+  "rect": [
+   216,
+   623,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2CA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2CA1",
+  "rect": [
+   216,
+   597,
+   58,
+   25
+  ]
+ },
+ {
+  "nom": "W2RA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2RA1",
+  "rect": [
+   216,
+   580,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2GA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2GA1",
+  "rect": [
+   216,
+   563,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2DA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2DA1",
+  "rect": [
+   216,
+   529,
+   59,
+   34
+  ]
+ },
+ {
+  "nom": "W2KA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2KA1",
+  "rect": [
+   216,
+   512,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2WA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2WA1",
+  "rect": [
+   216,
+   495,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2XA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2XA1",
+  "rect": [
+   216,
+   473,
+   58,
+   22
+  ]
+ },
+ {
+  "nom": "W2PA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2PA1",
+  "rect": [
+   216,
+   424,
+   58,
+   48
+  ]
+ },
+ {
+  "nom": "W2LB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2LB1",
+  "rect": [
+   275,
+   640,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2MB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2MB1",
+  "rect": [
+   275,
+   623,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2CB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2CB1",
+  "rect": [
+   275,
+   597,
+   48,
+   25
+  ]
+ },
+ {
+  "nom": "W2RB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2RB1",
+  "rect": [
+   275,
+   580,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2GB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2GB1",
+  "rect": [
+   275,
+   563,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2DB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2DB1",
+  "rect": [
+   275,
+   529,
+   48,
+   34
+  ]
+ },
+ {
+  "nom": "W2KB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2KB1",
+  "rect": [
+   275,
+   512,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2WB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2WB1",
+  "rect": [
+   275,
+   495,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2XB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2XB1",
+  "rect": [
+   275,
+   473,
+   48,
+   22
+  ]
+ },
+ {
+  "nom": "W2PB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2PB1",
+  "rect": [
+   275,
+   425,
+   48,
+   48
+  ]
+ },
+ {
+  "nom": "W2LC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2LC1",
+  "rect": [
+   323,
+   640,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2MC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2MC1",
+  "rect": [
+   323,
+   623,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2CC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2CC1",
+  "rect": [
+   323,
+   597,
+   59,
+   25
+  ]
+ },
+ {
+  "nom": "W2RC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2RC1",
+  "rect": [
+   323,
+   581,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2GC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2GC1",
+  "rect": [
+   323,
+   563,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2DC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2DC1",
+  "rect": [
+   323,
+   529,
+   59,
+   34
+  ]
+ },
+ {
+  "nom": "W2KC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2KC1",
+  "rect": [
+   323,
+   512,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2WC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2WC1",
+  "rect": [
+   323,
+   495,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2XC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2XC1",
+  "rect": [
+   323,
+   473,
+   59,
+   22
+  ]
+ },
+ {
+  "nom": "W2PC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2PC1",
+  "rect": [
+   323,
+   425,
+   59,
+   48
+  ]
+ },
+ {
+  "nom": "W2LD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2LD1",
+  "rect": [
+   382,
+   640,
+   55,
+   16
+  ]
+ },
+ {
+  "nom": "W2MD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2MD1",
+  "rect": [
+   382,
+   623,
+   56,
+   16
+  ]
+ },
+ {
+  "nom": "W2CD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2CD1",
+  "rect": [
+   382,
+   597,
+   56,
+   25
+  ]
+ },
+ {
+  "nom": "W2RD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2RD1",
+  "rect": [
+   382,
+   580,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2GD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2GD1",
+  "rect": [
+   382,
+   563,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2DD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2DD1",
+  "rect": [
+   382,
+   529,
+   55,
+   34
+  ]
+ },
+ {
+  "nom": "W2KD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2KD1",
+  "rect": [
+   382,
+   512,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2WD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2WD1",
+  "rect": [
+   382,
+   495,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2XD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2XD1",
+  "rect": [
+   382,
+   473,
+   55,
+   22
+  ]
+ },
+ {
+  "nom": "W2PD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2PD1",
+  "rect": [
+   382,
+   424,
+   55,
+   48
+  ]
+ },
+ {
+  "nom": "W2LE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2LE1",
+  "rect": [
+   438,
+   640,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2ME1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2ME1",
+  "rect": [
+   438,
+   623,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2CE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2CE1",
+  "rect": [
+   438,
+   597,
+   61,
+   25
+  ]
+ },
+ {
+  "nom": "W2RE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2RE1",
+  "rect": [
+   438,
+   580,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2GE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2GE1",
+  "rect": [
+   438,
+   563,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2DE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2DE1",
+  "rect": [
+   438,
+   529,
+   61,
+   33
+  ]
+ },
+ {
+  "nom": "W2KE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2KE1",
+  "rect": [
+   438,
+   512,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2WE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2WE1",
+  "rect": [
+   438,
+   495,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2XE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2XE1",
+  "rect": [
+   438,
+   473,
+   61,
+   22
+  ]
+ },
+ {
+  "nom": "W2PE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2PE1",
+  "rect": [
+   438,
+   424,
+   61,
+   48
+  ]
+ },
+ {
+  "nom": "W2LF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2LF1",
+  "rect": [
+   499,
+   640,
+   68,
+   16
+  ]
+ },
+ {
+  "nom": "W2MF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2MF1",
+  "rect": [
+   499,
+   623,
+   68,
+   16
+  ]
+ },
+ {
+  "nom": "W2CF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2CF1",
+  "rect": [
+   499,
+   597,
+   68,
+   25
+  ]
+ },
+ {
+  "nom": "W2RF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2RF1",
+  "rect": [
+   499,
+   580,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2GF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2GF1",
+  "rect": [
+   499,
+   563,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2DF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2DF1",
+  "rect": [
+   499,
+   529,
+   68,
+   34
+  ]
+ },
+ {
+  "nom": "W2KF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2KF1",
+  "rect": [
+   499,
+   512,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2WF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2WF1",
+  "rect": [
+   499,
+   495,
+   68,
+   16
+  ]
+ },
+ {
+  "nom": "W2XF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2XF1",
+  "rect": [
+   499,
+   473,
+   68,
+   22
+  ]
+ },
+ {
+  "nom": "W2PF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2PF1",
+  "rect": [
+   499,
+   425,
+   68,
+   48
+  ]
+ },
+ {
+  "nom": "W2TA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2TA1",
+  "rect": [
+   216,
+   376,
+   58,
+   48
+  ]
+ },
+ {
+  "nom": "W2TB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2TB1",
+  "rect": [
+   275,
+   376,
+   48,
+   48
+  ]
+ },
+ {
+  "nom": "W2TC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2TC1",
+  "rect": [
+   323,
+   376,
+   59,
+   48
+  ]
+ },
+ {
+  "nom": "W2TD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2TD1",
+  "rect": [
+   382,
+   376,
+   55,
+   48
+  ]
+ },
+ {
+  "nom": "W2TE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2TE1",
+  "rect": [
+   438,
+   376,
+   61,
+   48
+  ]
+ },
+ {
+  "nom": "W2TF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2TF1",
+  "rect": [
+   499,
+   376,
+   68,
+   48
+  ]
+ },
+ {
+  "nom": "W2UA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2UA1",
+  "rect": [
+   216,
+   325,
+   58,
+   51
+  ]
+ },
+ {
+  "nom": "W2UB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2UB1",
+  "rect": [
+   275,
+   325,
+   48,
+   51
+  ]
+ },
+ {
+  "nom": "W2UC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2UC1",
+  "rect": [
+   323,
+   325,
+   59,
+   51
+  ]
+ },
+ {
+  "nom": "W2UD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2UD1",
+  "rect": [
+   382,
+   325,
+   55,
+   51
+  ]
+ },
+ {
+  "nom": "W2UE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2UE1",
+  "rect": [
+   438,
+   325,
+   61,
+   51
+  ]
+ },
+ {
+  "nom": "W2UF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2UF1",
+  "rect": [
+   499,
+   325,
+   68,
+   52
+  ]
+ },
+ {
+  "nom": "W2JA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2JA1",
+  "rect": [
+   216,
+   300,
+   58,
+   25
+  ]
+ },
+ {
+  "nom": "W2JB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2JB1",
+  "rect": [
+   275,
+   300,
+   48,
+   25
+  ]
+ },
+ {
+  "nom": "W2JC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2JC1",
+  "rect": [
+   323,
+   300,
+   59,
+   25
+  ]
+ },
+ {
+  "nom": "W2JD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2JD1",
+  "rect": [
+   382,
+   300,
+   55,
+   25
+  ]
+ },
+ {
+  "nom": "W2JE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2JE1",
+  "rect": [
+   438,
+   300,
+   61,
+   25
+  ]
+ },
+ {
+  "nom": "W2JF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2JF1",
+  "rect": [
+   499,
+   300,
+   68,
+   25
+  ]
+ },
+ {
+  "nom": "W2VA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2VA1",
+  "rect": [
+   216,
+   283,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2VB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2VB1",
+  "rect": [
+   275,
+   283,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2VC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2VC1",
+  "rect": [
+   323,
+   283,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2VD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2VD1",
+  "rect": [
+   382,
+   283,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2VE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2VE1",
+  "rect": [
+   438,
+   283,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2VF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2VF1",
+  "rect": [
+   499,
+   283,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2HA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2HA1",
+  "rect": [
+   216,
+   266,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2HB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2HB1",
+  "rect": [
+   275,
+   266,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2HC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2HC1",
+  "rect": [
+   323,
+   266,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2HD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2HD1",
+  "rect": [
+   382,
+   266,
+   55,
+   16
+  ]
+ },
+ {
+  "nom": "W2HE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2HE1",
+  "rect": [
+   438,
+   266,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2HF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2HF1",
+  "rect": [
+   499,
+   266,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2NA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2NA1",
+  "rect": [
+   216,
+   240,
+   58,
+   25
+  ]
+ },
+ {
+  "nom": "W2NB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2NB1",
+  "rect": [
+   275,
+   240,
+   48,
+   25
+  ]
+ },
+ {
+  "nom": "W2NC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2NC1",
+  "rect": [
+   323,
+   240,
+   59,
+   25
+  ]
+ },
+ {
+  "nom": "W2ND1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2ND1",
+  "rect": [
+   382,
+   240,
+   55,
+   25
+  ]
+ },
+ {
+  "nom": "W2NE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2NE1",
+  "rect": [
+   438,
+   240,
+   61,
+   25
+  ]
+ },
+ {
+  "nom": "W2NF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2NF1",
+  "rect": [
+   499,
+   240,
+   68,
+   25
+  ]
+ },
+ {
+  "nom": "W2IA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2IA1",
+  "rect": [
+   216,
+   223,
+   58,
+   16
+  ]
+ },
+ {
+  "nom": "W2EA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2EA1",
+  "rect": [
+   216,
+   206,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2BA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2BA1",
+  "rect": [
+   216,
+   189,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2QA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2QA1",
+  "rect": [
+   216,
+   164,
+   58,
+   25
+  ]
+ },
+ {
+  "nom": "W2IB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2IB1",
+  "rect": [
+   275,
+   223,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2EB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2EB1",
+  "rect": [
+   275,
+   206,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2BB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2BB1",
+  "rect": [
+   275,
+   189,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2QB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2QB1",
+  "rect": [
+   275,
+   164,
+   48,
+   25
+  ]
+ },
+ {
+  "nom": "W2IC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2IC1",
+  "rect": [
+   323,
+   223,
+   59,
+   16
+  ]
+ },
+ {
+  "nom": "W2EC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2EC1",
+  "rect": [
+   323,
+   206,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2BC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2BC1",
+  "rect": [
+   323,
+   189,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2QC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2QC1",
+  "rect": [
+   323,
+   164,
+   59,
+   25
+  ]
+ },
+ {
+  "nom": "W2ID1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2ID1",
+  "rect": [
+   382,
+   223,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2ED1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2ED1",
+  "rect": [
+   382,
+   206,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2BD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2BD1",
+  "rect": [
+   382,
+   189,
+   55,
+   17
+  ]
+ },
+ {
+  "nom": "W2QD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2QD1",
+  "rect": [
+   382,
+   164,
+   55,
+   25
+  ]
+ },
+ {
+  "nom": "W2IE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2IE1",
+  "rect": [
+   438,
+   223,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2EE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2EE1",
+  "rect": [
+   438,
+   206,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2BE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2BE1",
+  "rect": [
+   438,
+   189,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "W2QE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2QE1",
+  "rect": [
+   438,
+   164,
+   61,
+   25
+  ]
+ },
+ {
+  "nom": "W2IF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2IF1",
+  "rect": [
+   499,
+   223,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2EF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2EF1",
+  "rect": [
+   499,
+   206,
+   68,
+   17
+  ]
+ },
+ {
+  "nom": "W2BF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2BF1",
+  "rect": [
+   499,
+   189,
+   68,
+   16
+  ]
+ },
+ {
+  "nom": "W2QF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2QF1",
+  "rect": [
+   499,
+   164,
+   68,
+   25
+  ]
+ },
+ {
+  "nom": "W2YA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2YA1",
+  "rect": [
+   216,
+   141,
+   58,
+   22
+  ]
+ },
+ {
+  "nom": "W2YB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2YB1",
+  "rect": [
+   275,
+   141,
+   48,
+   22
+  ]
+ },
+ {
+  "nom": "W2YC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2YC1",
+  "rect": [
+   323,
+   141,
+   59,
+   22
+  ]
+ },
+ {
+  "nom": "W2YD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2YD1",
+  "rect": [
+   382,
+   141,
+   55,
+   22
+  ]
+ },
+ {
+  "nom": "W2YE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2YE1",
+  "rect": [
+   438,
+   141,
+   61,
+   22
+  ]
+ },
+ {
+  "nom": "W2YF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2YF1",
+  "rect": [
+   499,
+   141,
+   68,
+   22
+  ]
+ },
+ {
+  "nom": "W2SE1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2SE1",
+  "rect": [
+   438,
+   124,
+   61,
+   16
+  ]
+ },
+ {
+  "nom": "W2SF1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2SF1",
+  "rect": [
+   499,
+   124,
+   67,
+   16
+  ]
+ },
+ {
+  "nom": "W2SA1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2SA1",
+  "rect": [
+   216,
+   124,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "W2SB1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2SB1",
+  "rect": [
+   275,
+   124,
+   48,
+   17
+  ]
+ },
+ {
+  "nom": "W2SC1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2SC1",
+  "rect": [
+   323,
+   124,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "W2SD1",
+  "type": "PDFTextField",
+  "page": 8,
+  "max": 10,
+  "bulle": "W2SD1",
+  "rect": [
+   382,
+   124,
+   55,
+   16
+  ]
+ },
+ {
+  "nom": "S1A_stationnementavant",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 3,
+  "bulle": "S1A_stationnementavant",
+  "rect": [
+   175,
+   759,
+   24,
+   17
+  ]
+ },
+ {
+  "nom": "S1M_stationnementapres",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 3,
+  "bulle": "S1M_stationnementapres",
+  "rect": [
+   353,
+   759,
+   24,
+   17
+  ]
+ },
+ {
+  "nom": "S1NA1_numero",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 10,
+  "bulle": "S1NA1_numero",
+  "rect": [
+   95,
+   679,
+   83,
+   17
+  ]
+ },
+ {
+  "nom": "S1VA1_voie",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 40,
+  "bulle": "S1VA1_voie",
+  "rect": [
+   216,
+   679,
+   229,
+   17
+  ]
+ },
+ {
+  "nom": "S1WA1_lieudit",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 40,
+  "bulle": "S1WA1_lieudit",
+  "rect": [
+   92,
+   659,
+   230,
+   17
+  ]
+ },
+ {
+  "nom": "S1LA1_localite",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 60,
+  "bulle": "S1LA1_localite",
+  "rect": [
+   94,
+   639,
+   340,
+   17
+  ]
+ },
+ {
+  "nom": "S1PA1_codepostal",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 5,
+  "bulle": "S1PA1_codepostal",
+  "rect": [
+   113,
+   619,
+   88,
+   15
+  ]
+ },
+ {
+  "nom": "S1NA2_numero",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 10,
+  "bulle": "S1NA2_numero",
+  "rect": [
+   95,
+   574,
+   83,
+   17
+  ]
+ },
+ {
+  "nom": "S1VA2_voie",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 40,
+  "bulle": "S1VA2_voie",
+  "rect": [
+   216,
+   574,
+   230,
+   17
+  ]
+ },
+ {
+  "nom": "S1WA2_lieudit",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 40,
+  "bulle": "S1WA2_lieudit",
+  "rect": [
+   92,
+   554,
+   230,
+   17
+  ]
+ },
+ {
+  "nom": "S1LA2_localite",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 60,
+  "bulle": "S1LA2_localite",
+  "rect": [
+   94,
+   534,
+   340,
+   17
+  ]
+ },
+ {
+  "nom": "S1PA2_codepostal",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 5,
+  "bulle": "S1PA2_codepostal",
+  "rect": [
+   113,
+   514,
+   88,
+   15
+  ]
+ },
+ {
+  "nom": "S1B_nombre",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 3,
+  "bulle": "S1B_nombre",
+  "rect": [
+   141,
+   489,
+   24,
+   17
+  ]
+ },
+ {
+  "nom": "S1H_surface",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 10,
+  "bulle": "S1H_surface",
+  "rect": [
+   239,
+   464,
+   59,
+   17
+  ]
+ },
+ {
+  "nom": "S1G_bati",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 10,
+  "bulle": "S1G_bati",
+  "rect": [
+   408,
+   464,
+   61,
+   17
+  ]
+ },
+ {
+  "nom": "S1I_emprise",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 10,
+  "bulle": "S1I_emprise",
+  "rect": [
+   397,
+   424,
+   58,
+   17
+  ]
+ },
+ {
+  "nom": "X1T_eau",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1T_eau",
+  "rect": [
+   176,
+   318,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1T0_eau",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1T0_eau",
+  "rect": [
+   221,
+   319,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1E_environnement",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1E_environnement",
+  "rect": [
+   138,
+   274,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1E0_environnement",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1E0_environnement",
+  "rect": [
+   182,
+   274,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1D_derogation",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1D_derogation",
+  "rect": [
+   102,
+   229,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1D0_derogation",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1D0_derogation",
+  "rect": [
+   146,
+   229,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1C_classe",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1C_classe",
+  "rect": [
+   177,
+   184,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1C0_classe",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1C0_classe",
+  "rect": [
+   221,
+   184,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1A_ABF",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1A_ABF",
+  "rect": [
+   475,
+   333,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1A0_ABF",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1A0_ABF",
+  "rect": [
+   519,
+   334,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1L_legislation",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1L_legislation",
+  "rect": [
+   474,
+   289,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1L0_legislation",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1L0_legislation",
+  "rect": [
+   518,
+   289,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1P_precisions",
+  "type": "PDFTextField",
+  "page": 9,
+  "max": 40,
+  "bulle": "X1P_precisions",
+  "rect": [
+   325,
+   254,
+   242,
+   15
+  ]
+ },
+ {
+  "nom": "X1U_raccordement",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1U_raccordement",
+  "rect": [
+   418,
+   209,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1U0_raccordement",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1U0_raccordement",
+  "rect": [
+   462,
+   209,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1V_toiture",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1V_toiture",
+  "rect": [
+   457,
+   179,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X1V0_toiture",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X1V0_toiture",
+  "rect": [
+   501,
+   179,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X2R_remarquable",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X2R_remarquable",
+  "rect": [
+   51,
+   84,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X2H_historique",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X2H_historique",
+  "rect": [
+   51,
+   54,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "X2C_classe",
+  "type": "PDFCheckBox",
+  "page": 9,
+  "bulle": "X2C_classe",
+  "rect": [
+   325,
+   94,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "V1N_nom",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1N_nom",
+  "rect": [
+   51,
+   714,
+   254,
+   17
+  ]
+ },
+ {
+  "nom": "V1P_prenom",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1P_prenom",
+  "rect": [
+   313,
+   714,
+   254,
+   17
+  ]
+ },
+ {
+  "nom": "V1MD1_denomination",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 100,
+  "bulle": "V1MD1_denomination",
+  "rect": [
+   51,
+   654,
+   516,
+   17
+  ]
+ },
+ {
+  "nom": "V1R_raison",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 100,
+  "bulle": "V1R_raison",
+  "rect": [
+   51,
+   619,
+   516,
+   17
+  ]
+ },
+ {
+  "nom": "V1MS1_siret",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 14,
+  "bulle": "V1MS1_siret",
+  "rect": [
+   51,
+   584,
+   254,
+   15
+  ]
+ },
+ {
+  "nom": "V1MT1_typesociete",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 35,
+  "bulle": "V1MT1_typesociete",
+  "rect": [
+   313,
+   584,
+   254,
+   17
+  ]
+ },
+ {
+  "nom": "V1MN1_nom",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1MN1_nom",
+  "rect": [
+   51,
+   534,
+   254,
+   17
+  ]
+ },
+ {
+  "nom": "V1MP1_prenom",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1MP1_prenom",
+  "rect": [
+   313,
+   534,
+   254,
+   17
+  ]
+ },
+ {
+  "nom": "V1Z_numero",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 10,
+  "bulle": "V1Z_numero",
+  "rect": [
+   143,
+   514,
+   79,
+   17
+  ]
+ },
+ {
+  "nom": "V1V_voie",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1V_voie",
+  "rect": [
+   260,
+   514,
+   230,
+   17
+  ]
+ },
+ {
+  "nom": "V1W_lieudit",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1W_lieudit",
+  "rect": [
+   92,
+   494,
+   230,
+   17
+  ]
+ },
+ {
+  "nom": "V1L_localite",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 60,
+  "bulle": "V1L_localite",
+  "rect": [
+   94,
+   473,
+   340,
+   17
+  ]
+ },
+ {
+  "nom": "V1C_code",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 5,
+  "bulle": "V1C_code",
+  "rect": [
+   111,
+   454,
+   88,
+   15
+  ]
+ },
+ {
+  "nom": "V1B_boite",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 3,
+  "bulle": "V1B_boite",
+  "rect": [
+   232,
+   454,
+   51,
+   15
+  ]
+ },
+ {
+  "nom": "V1X_cedex",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 2,
+  "bulle": "V1X_cedex",
+  "rect": [
+   331,
+   454,
+   33,
+   15
+  ]
+ },
+ {
+  "nom": "V1E_pays",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1E_pays",
+  "rect": [
+   81,
+   419,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "V1D_division",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 20,
+  "bulle": "V1D_division",
+  "rect": [
+   412,
+   419,
+   116,
+   17
+  ]
+ },
+ {
+  "nom": "V1EM1_email",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1EM1_email",
+  "rect": [
+   53,
+   384,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "V1EM2_email",
+  "type": "PDFTextField",
+  "page": 10,
+  "max": 40,
+  "bulle": "V1EM2_email",
+  "rect": [
+   291,
+   384,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "P5PA2",
+  "type": "PDFCheckBox",
+  "page": 13,
+  "bulle": "P5PA2",
+  "rect": [
+   55,
+   265,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P5PB1",
+  "type": "PDFCheckBox",
+  "page": 13,
+  "bulle": "P5PB1",
+  "rect": [
+   55,
+   143,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P3GE1",
+  "type": "PDFCheckBox",
+  "page": 13,
+  "bulle": "P3GE1",
+  "rect": [
+   55,
+   103,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P3GD1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P3GD1",
+  "rect": [
+   55,
+   801,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P5PC1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P5PC1",
+  "rect": [
+   55,
+   748,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P3GF1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P3GF1",
+  "rect": [
+   55,
+   633,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P3GG1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P3GG1",
+  "rect": [
+   55,
+   592,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P3GH1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P3GH1",
+  "rect": [
+   55,
+   564,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4LC1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P4LC1",
+  "rect": [
+   55,
+   523,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4CD1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P4CD1",
+  "rect": [
+   55,
+   292,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4CF1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P4CF1",
+  "rect": [
+   55,
+   236,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4EA1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P4EA1",
+  "rect": [
+   55,
+   192,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4EB1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P4EB1",
+  "rect": [
+   55,
+   164,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4EC1",
+  "type": "PDFCheckBox",
+  "page": 14,
+  "bulle": "P4EC1",
+  "rect": [
+   55,
+   96,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4EH1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4EH1",
+  "rect": [
+   55,
+   786,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4GE1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4GE1",
+  "rect": [
+   55,
+   729,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4GF1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4GF1",
+  "rect": [
+   55,
+   665,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4LA1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4LA1",
+  "rect": [
+   55,
+   585,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4LG1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4LG1",
+  "rect": [
+   55,
+   505,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4LD1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4LD1",
+  "rect": [
+   55,
+   438,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4LE1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4LE1",
+  "rect": [
+   55,
+   394,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P5PD1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P5PD1",
+  "rect": [
+   55,
+   326,
+   9,
+   8
+  ]
+ },
+ {
+  "nom": "P5PE1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P5PE1",
+  "rect": [
+   56,
+   234,
+   8,
+   9
+  ]
+ },
+ {
+  "nom": "P6PF1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P6PF1",
+  "rect": [
+   55,
+   167,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P1FP1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P1FP1",
+  "rect": [
+   55,
+   123,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4HG1",
+  "type": "PDFCheckBox",
+  "page": 15,
+  "bulle": "P4HG1",
+  "rect": [
+   55,
+   79,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4EG1",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4EG1",
+  "rect": [
+   55,
+   791,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P8EA1",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P8EA1",
+  "rect": [
+   55,
+   747,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P9ZA1",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P9ZA1",
+  "rect": [
+   55,
+   632,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4FJ1",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4FJ1",
+  "rect": [
+   55,
+   577,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4FK1",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4FK1",
+  "rect": [
+   55,
+   509,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4FK2",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4FK2",
+  "rect": [
+   55,
+   473,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4KB2",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4KB2",
+  "rect": [
+   55,
+   417,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4KB3",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4KB3",
+  "rect": [
+   55,
+   350,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P4KB4",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P4KB4",
+  "rect": [
+   55,
+   282,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "P3FA1",
+  "type": "PDFCheckBox",
+  "page": 16,
+  "bulle": "P3FA1",
+  "rect": [
+   55,
+   214,
+   9,
+   9
+  ]
+ },
+ {
+  "nom": "NAFCA_formulaire",
+  "type": "PDFTextField",
+  "page": 3,
+  "bulle": "NAFCA_formulaire",
+  "rect": [
+   496,
+   784,
+   63,
+   12
+  ]
+ },
+ {
+  "nom": "N1NCA_numero",
+  "type": "PDFTextField",
+  "page": 3,
+  "bulle": "N1NCA_numero",
+  "rect": [
+   496,
+   762,
+   63,
+   12
+  ]
+ },
+ {
+  "nom": "E1L_lieu",
+  "type": "PDFTextField",
+  "page": 11,
+  "max": 40,
+  "bulle": "E1L_lieu",
+  "rect": [
+   60,
+   568,
+   244,
+   15
+  ]
+ },
+ {
+  "nom": "E1D_date",
+  "type": "PDFTextField",
+  "page": 11,
+  "max": 8,
+  "bulle": "E1D_date",
+  "rect": [
+   65,
+   538,
+   147,
+   16
+  ]
+ },
+ {
+  "nom": "E1S_signature",
+  "type": "PDFTextField",
+  "page": 11,
+  "bulle": "E1S_signature",
+  "rect": [
+   323,
+   531,
+   245,
+   54
+  ]
+ },
+ {
+  "nom": "R2A_numero",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 15,
+  "bulle": "R2A_numero",
+  "rect": [
+   260,
+   774,
+   91,
+   17
+  ]
+ },
+ {
+  "nom": "R2M_date",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 8,
+  "bulle": "R2M_date",
+  "rect": [
+   161,
+   754,
+   147,
+   15
+  ]
+ },
+ {
+  "nom": "R3A_cachet",
+  "type": "PDFTextField",
+  "page": 2,
+  "bulle": "R3A_cachet",
+  "rect": [
+   429,
+   674,
+   134,
+   103
+  ]
+ },
+ {
+  "nom": "R2N_deposant",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 60,
+  "bulle": "R2N_deposant",
+  "rect": [
+   78,
+   734,
+   340,
+   17
+  ]
+ },
+ {
+  "nom": "R3D_denomination",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 100,
+  "bulle": "R3D_denomination",
+  "rect": [
+   179,
+   629,
+   383,
+   15
+  ]
+ },
+ {
+  "nom": "R3N_numero",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 10,
+  "bulle": "R3N_numero",
+  "rect": [
+   121,
+   604,
+   78,
+   15
+  ]
+ },
+ {
+  "nom": "R3V_voie",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 40,
+  "bulle": "R3V_voie",
+  "rect": [
+   237,
+   604,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "R3W_lieudit",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 40,
+  "bulle": "R3W_lieudit",
+  "rect": [
+   119,
+   579,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "R3L_localite",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 60,
+  "bulle": "R3L_localite",
+  "rect": [
+   120,
+   554,
+   340,
+   15
+  ]
+ },
+ {
+  "nom": "R3C_code",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 5,
+  "bulle": "R3C_code",
+  "rect": [
+   139,
+   529,
+   88,
+   15
+  ]
+ },
+ {
+  "nom": "R3B_boite",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 3,
+  "bulle": "R3B_boite",
+  "rect": [
+   259,
+   529,
+   51,
+   15
+  ]
+ },
+ {
+  "nom": "R3X_cedex",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 2,
+  "bulle": "R3X_cedex",
+  "rect": [
+   357,
+   529,
+   33,
+   15
+  ]
+ },
+ {
+  "nom": "R3T_telephone",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 10,
+  "bulle": "R3T_telephone",
+  "rect": [
+   133,
+   504,
+   180,
+   15
+  ]
+ },
+ {
+  "nom": "R3GE1_email",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 40,
+  "bulle": "R3GE1_email",
+  "rect": [
+   78,
+   464,
+   230,
+   15
+  ]
+ },
+ {
+  "nom": "R3GE2_email",
+  "type": "PDFTextField",
+  "page": 2,
+  "max": 40,
+  "bulle": "R3GE2_email",
+  "rect": [
+   317,
+   464,
+   230,
+   15
+  ]
+ }
+]

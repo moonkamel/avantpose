@@ -1,0 +1,388 @@
+chiffré false XFA false pages 20
+{ PDFTextField: 281, PDFCheckBox: 105 }
+3 TextField M2C_dept | M2C_dept 3
+3 TextField M2K_commune | M2K_commune 3
+3 TextField M2S_annee | M2S_annee 2
+3 TextField M2D_dossier | M2D_dossier 5
+3 TextField M2E_date | M2E_date 8
+3 TextField M2M_cachet | M2M_cachet 
+3 CheckBox M2B_ABF | M2B_ABF 
+3 CheckBox M2J_PN | M2J_PN 
+4 TextField D1N_nom | D1N_nom 40
+4 TextField D1P_prenom | D1P_prenom 40
+4 TextField D1A_naissance | D1A_naissance 8
+4 TextField D1C_commune | D1C_commune 60
+4 TextField D1D_dept | D1D_dept 3
+4 TextField D1E_pays | D1E_pays 40
+4 TextField D2D_denomination | D2D_denomination 100
+4 TextField D2R_raison | D2R_raison 100
+4 TextField D2S_siret | D2S_siret 14
+4 TextField D2J_type | D2J_type 35
+4 TextField D2N_nom | D2N_nom 40
+4 TextField D2P_prenom | D2P_prenom 40
+4 TextField D3N_numero | D3N_numero 10
+4 TextField D3V_voie | D3V_voie 40
+4 TextField D3W_lieudit | D3W_lieudit 40
+4 TextField D3L_localite | D3L_localite 60
+4 TextField D3C_code | D3C_code 5
+4 TextField D3B_boite | D3B_boite 3
+4 TextField D3X_cedex | D3X_cedex 2
+4 TextField D3T_telephone | D3T_telephone 10
+4 TextField D3K_indicatif | D3K_indicatif 4
+4 TextField D3P_pays | D3P_pays 40
+4 TextField D3D_division | D3D_division 20
+4 TextField D5GE1_email | D5GE1_email 40
+4 TextField D5GE2_email | D5GE2_email 40
+4 CheckBox D5A_acceptation | D5A_acceptation 
+5 TextField T2Q_numero | T2Q_numero 10
+5 TextField T2V_voie | T2V_voie 40
+5 TextField T2W_lieudit | T2W_lieudit 40
+5 TextField T2L_localite | T2L_localite 60
+5 TextField T2C_code | T2C_code 5
+5 TextField T2F_prefixe | T2F_prefixe 3
+5 TextField T2S_section | T2S_section 2
+5 TextField T2N_numero | T2N_numero 4
+5 TextField T2T_superficie | T2T_superficie 10
+5 TextField T2FP2_prefixe | T2FP2_prefixe 3
+5 TextField T2SP2_section | T2SP2_section 2
+5 TextField T2NP2_numero | T2NP2_numero 4
+5 TextField T2TP2_superficie | T2TP2_superficie 10
+5 TextField T2FP3_prefixe | T2FP3_prefixe 3
+5 TextField T2SP3_section | T2SP3_section 2
+5 TextField T2NP3_numero | T2NP3_numero 4
+5 TextField T2TP3_superficie | T2TP3_superficie 10
+5 TextField D5T_total | D5T_total 10
+5 CheckBox T3A_CUoui | T3A_CUoui 
+5 CheckBox T3H_CUnon | T3H_CUnon 
+5 CheckBox T3B_CUnc | T3B_CUnc 
+5 CheckBox T3I_lotoui | T3I_lotoui 
+5 CheckBox T3L_lotnon | T3L_lotnon 
+5 CheckBox T3S_lotnc | T3S_lotnc 
+5 CheckBox T3J_ZACoui | T3J_ZACoui 
+5 CheckBox T3Q_ZACnon | T3Q_ZACnon 
+5 CheckBox T3T_ZACnc | T3T_ZACnc 
+5 CheckBox T3G_AFUoui | T3G_AFUoui 
+5 CheckBox T3R_AFUnon | T3R_AFUnon 
+5 CheckBox T3E_AFUnc | T3E_AFUnc 
+5 CheckBox T3P_PUPoui | T3P_PUPoui 
+5 CheckBox T3C_PUPnon | T3C_PUPnon 
+5 CheckBox T3F_PUPnc | T3F_PUPnc 
+5 TextField T3N_dates | T3N_dates 80
+6 CheckBox C2ZA1_nouvelle | C2ZA1_nouvelle 
+6 CheckBox C2ZB1_existante | C2ZB1_existante 
+6 CheckBox C2ZC3_cloture | C2ZC3_cloture 
+6 TextField C2ZD1_description | C2ZD1_description 1000
+6 CheckBox C5ZE1_piscine | C5ZE1_piscine 
+6 CheckBox C5ZE2_garage | C5ZE2_garage 
+6 CheckBox C5ZE3_veranda | C5ZE3_veranda 
+6 CheckBox C5ZE4_abri | C5ZE4_abri 
+6 CheckBox C5ZE5_annexes | C5ZE5_annexes 
+6 CheckBox C5ZK1_extension | C5ZK1_extension 
+6 CheckBox C5ZK2_surelevation | C5ZK2_surelevation 
+6 CheckBox C5ZK3_supplementaires | C5ZK3_supplementaires 
+6 CheckBox C5ZE6_piece | C5ZE6_piece 
+6 TextField C2ZA7_autres | C2ZA7_autres 70
+6 TextField C5ZA1_logements | C5ZA1_logements 3
+6 TextField C5ZA2_individuels | C5ZA2_individuels 3
+6 TextField C5ZA3_collectifs | C5ZA3_collectifs 3
+6 TextField C5ZC1_nombreLLS | C5ZC1_nombreLLS 3
+6 TextField C5ZC2_nombreAS | C5ZC2_nombreAS 3
+6 TextField C5ZC3_nombrePTZ | C5ZC3_nombrePTZ 3
+6 TextField C5ZC5_nombreautres | C5ZC5_nombreautres 3
+6 CheckBox C5ZD1_personnel | C5ZD1_personnel 
+6 CheckBox C2ZF1_principale | C2ZF1_principale 
+6 CheckBox C2ZF2_secondaire | C2ZF2_secondaire 
+6 CheckBox C5ZD2_vente | C5ZD2_vente 
+6 CheckBox C5ZD3_location | C5ZD3_location 
+6 TextField C5ZH1_agees | C5ZH1_agees 3
+6 TextField C5ZH2_etudiants | C5ZH2_etudiants 3
+6 TextField C5ZH3_tourisme | C5ZH3_tourisme 3
+6 TextField C5ZH4_residence | C5ZH4_residence 3
+6 TextField C5ZH5_sociale | C5ZH5_sociale 3
+6 TextField C5ZH6_handicapes | C5ZH6_handicapes 3
+6 TextField C5ZH8_autresprecision | C5ZH8_autresprecision 3
+6 TextField C5ZI1_chambres | C5ZI1_chambres 3
+7 TextField C5ZI2_1piece | C5ZI2_1piece 3
+7 TextField C5ZI3_2pieces | C5ZI3_2pieces 3
+7 TextField C5ZI4_3pieces | C5ZI4_3pieces 3
+7 TextField C5ZI5_4pieces | C5ZI5_4pieces 3
+7 TextField C5ZI6_5pieces | C5ZI6_5pieces 3
+7 TextField C5ZI7_6pieces | C5ZI7_6pieces 3
+7 TextField C5ZJ1_niveaux | C5ZJ1_niveaux 3
+7 TextField C5ZJ2_dessous | C5ZJ2_dessous 3
+7 CheckBox B1G_transport | B1G_transport 
+7 CheckBox B1L_enseignement | B1L_enseignement 
+7 CheckBox B1K_social | B1K_social 
+7 CheckBox B1B_special | B1B_special 
+7 CheckBox B1S_sante | B1S_sante 
+7 CheckBox B1F_culture | B1F_culture 
+7 TextField C2ZP1_crete | C2ZP1_crete 9
+7 TextField C2ZR1_destination | C2ZR1_destination 70
+7 TextField C2ZE1_puissance | C2ZE1_puissance 35
+7 CheckBox C2ZI0_agrivoltaique | C2ZI0_agrivoltaique 
+7 TextField W3ES1_avanttravaux | W3ES1_avanttravaux 10
+7 TextField W3ES2_creee | W3ES2_creee 10
+7 TextField W3ES3_supprimee | W3ES3_supprimee 10
+7 CheckBox C6ZL1_modulaire | C6ZL1_modulaire 
+7 CheckBox C6ZL2_metal | C6ZL2_metal 
+7 CheckBox C6ZL3_bois | C6ZL3_bois 
+7 CheckBox C6ZL4_ciment | C6ZL4_ciment 
+7 CheckBox C6ZL5_beton | C6ZL5_beton 
+7 CheckBox C6ZM1_classique | C6ZM1_classique 
+7 CheckBox C6ZM2_profond | C6ZM2_profond 
+7 CheckBox C6ZM3_terre | C6ZM3_terre 
+8 TextField W2AB1 | W2AB1 10
+8 TextField W2AF1 | W2AF1 10
+8 TextField W2AA1 | W2AA1 10
+8 TextField W2AC1 | W2AC1 10
+8 TextField W2AD1 | W2AD1 10
+8 TextField W2AE1 | W2AE1 10
+8 TextField W2FA1 | W2FA1 10
+8 TextField W2FB1 | W2FB1 10
+8 TextField W2FC1 | W2FC1 10
+8 TextField W2FD1 | W2FD1 10
+8 TextField W2FE1 | W2FE1 10
+8 TextField W2FF1 | W2FF1 10
+8 TextField W2LA1 | W2LA1 10
+8 TextField W2MA1 | W2MA1 10
+8 TextField W2CA1 | W2CA1 10
+8 TextField W2RA1 | W2RA1 10
+8 TextField W2GA1 | W2GA1 10
+8 TextField W2DA1 | W2DA1 10
+8 TextField W2KA1 | W2KA1 10
+8 TextField W2WA1 | W2WA1 10
+8 TextField W2XA1 | W2XA1 10
+8 TextField W2PA1 | W2PA1 10
+8 TextField W2LB1 | W2LB1 10
+8 TextField W2MB1 | W2MB1 10
+8 TextField W2CB1 | W2CB1 10
+8 TextField W2RB1 | W2RB1 10
+8 TextField W2GB1 | W2GB1 10
+8 TextField W2DB1 | W2DB1 10
+8 TextField W2KB1 | W2KB1 10
+8 TextField W2WB1 | W2WB1 10
+8 TextField W2XB1 | W2XB1 10
+8 TextField W2PB1 | W2PB1 10
+8 TextField W2LC1 | W2LC1 10
+8 TextField W2MC1 | W2MC1 10
+8 TextField W2CC1 | W2CC1 10
+8 TextField W2RC1 | W2RC1 10
+8 TextField W2GC1 | W2GC1 10
+8 TextField W2DC1 | W2DC1 10
+8 TextField W2KC1 | W2KC1 10
+8 TextField W2WC1 | W2WC1 10
+8 TextField W2XC1 | W2XC1 10
+8 TextField W2PC1 | W2PC1 10
+8 TextField W2LD1 | W2LD1 10
+8 TextField W2MD1 | W2MD1 10
+8 TextField W2CD1 | W2CD1 10
+8 TextField W2RD1 | W2RD1 10
+8 TextField W2GD1 | W2GD1 10
+8 TextField W2DD1 | W2DD1 10
+8 TextField W2KD1 | W2KD1 10
+8 TextField W2WD1 | W2WD1 10
+8 TextField W2XD1 | W2XD1 10
+8 TextField W2PD1 | W2PD1 10
+8 TextField W2LE1 | W2LE1 10
+8 TextField W2ME1 | W2ME1 10
+8 TextField W2CE1 | W2CE1 10
+8 TextField W2RE1 | W2RE1 10
+8 TextField W2GE1 | W2GE1 10
+8 TextField W2DE1 | W2DE1 10
+8 TextField W2KE1 | W2KE1 10
+8 TextField W2WE1 | W2WE1 10
+8 TextField W2XE1 | W2XE1 10
+8 TextField W2PE1 | W2PE1 10
+8 TextField W2LF1 | W2LF1 10
+8 TextField W2MF1 | W2MF1 10
+8 TextField W2CF1 | W2CF1 10
+8 TextField W2RF1 | W2RF1 10
+8 TextField W2GF1 | W2GF1 10
+8 TextField W2DF1 | W2DF1 10
+8 TextField W2KF1 | W2KF1 10
+8 TextField W2WF1 | W2WF1 10
+8 TextField W2XF1 | W2XF1 10
+8 TextField W2PF1 | W2PF1 10
+8 TextField W2TA1 | W2TA1 10
+8 TextField W2TB1 | W2TB1 10
+8 TextField W2TC1 | W2TC1 10
+8 TextField W2TD1 | W2TD1 10
+8 TextField W2TE1 | W2TE1 10
+8 TextField W2TF1 | W2TF1 10
+8 TextField W2UA1 | W2UA1 10
+8 TextField W2UB1 | W2UB1 10
+8 TextField W2UC1 | W2UC1 10
+8 TextField W2UD1 | W2UD1 10
+8 TextField W2UE1 | W2UE1 10
+8 TextField W2UF1 | W2UF1 10
+8 TextField W2JA1 | W2JA1 10
+8 TextField W2JB1 | W2JB1 10
+8 TextField W2JC1 | W2JC1 10
+8 TextField W2JD1 | W2JD1 10
+8 TextField W2JE1 | W2JE1 10
+8 TextField W2JF1 | W2JF1 10
+8 TextField W2VA1 | W2VA1 10
+8 TextField W2VB1 | W2VB1 10
+8 TextField W2VC1 | W2VC1 10
+8 TextField W2VD1 | W2VD1 10
+8 TextField W2VE1 | W2VE1 10
+8 TextField W2VF1 | W2VF1 10
+8 TextField W2HA1 | W2HA1 10
+8 TextField W2HB1 | W2HB1 10
+8 TextField W2HC1 | W2HC1 10
+8 TextField W2HD1 | W2HD1 10
+8 TextField W2HE1 | W2HE1 10
+8 TextField W2HF1 | W2HF1 10
+8 TextField W2NA1 | W2NA1 10
+8 TextField W2NB1 | W2NB1 10
+8 TextField W2NC1 | W2NC1 10
+8 TextField W2ND1 | W2ND1 10
+8 TextField W2NE1 | W2NE1 10
+8 TextField W2NF1 | W2NF1 10
+8 TextField W2IA1 | W2IA1 10
+8 TextField W2EA1 | W2EA1 10
+8 TextField W2BA1 | W2BA1 10
+8 TextField W2QA1 | W2QA1 10
+8 TextField W2IB1 | W2IB1 10
+8 TextField W2EB1 | W2EB1 10
+8 TextField W2BB1 | W2BB1 10
+8 TextField W2QB1 | W2QB1 10
+8 TextField W2IC1 | W2IC1 10
+8 TextField W2EC1 | W2EC1 10
+8 TextField W2BC1 | W2BC1 10
+8 TextField W2QC1 | W2QC1 10
+8 TextField W2ID1 | W2ID1 10
+8 TextField W2ED1 | W2ED1 10
+8 TextField W2BD1 | W2BD1 10
+8 TextField W2QD1 | W2QD1 10
+8 TextField W2IE1 | W2IE1 10
+8 TextField W2EE1 | W2EE1 10
+8 TextField W2BE1 | W2BE1 10
+8 TextField W2QE1 | W2QE1 10
+8 TextField W2IF1 | W2IF1 10
+8 TextField W2EF1 | W2EF1 10
+8 TextField W2BF1 | W2BF1 10
+8 TextField W2QF1 | W2QF1 10
+8 TextField W2YA1 | W2YA1 10
+8 TextField W2YB1 | W2YB1 10
+8 TextField W2YC1 | W2YC1 10
+8 TextField W2YD1 | W2YD1 10
+8 TextField W2YE1 | W2YE1 10
+8 TextField W2YF1 | W2YF1 10
+8 TextField W2SE1 | W2SE1 10
+8 TextField W2SF1 | W2SF1 10
+8 TextField W2SA1 | W2SA1 10
+8 TextField W2SB1 | W2SB1 10
+8 TextField W2SC1 | W2SC1 10
+8 TextField W2SD1 | W2SD1 10
+9 TextField S1A_stationnementavant | S1A_stationnementavant 3
+9 TextField S1M_stationnementapres | S1M_stationnementapres 3
+9 TextField S1NA1_numero | S1NA1_numero 10
+9 TextField S1VA1_voie | S1VA1_voie 40
+9 TextField S1WA1_lieudit | S1WA1_lieudit 40
+9 TextField S1LA1_localite | S1LA1_localite 60
+9 TextField S1PA1_codepostal | S1PA1_codepostal 5
+9 TextField S1NA2_numero | S1NA2_numero 10
+9 TextField S1VA2_voie | S1VA2_voie 40
+9 TextField S1WA2_lieudit | S1WA2_lieudit 40
+9 TextField S1LA2_localite | S1LA2_localite 60
+9 TextField S1PA2_codepostal | S1PA2_codepostal 5
+9 TextField S1B_nombre | S1B_nombre 3
+9 TextField S1H_surface | S1H_surface 10
+9 TextField S1G_bati | S1G_bati 10
+9 TextField S1I_emprise | S1I_emprise 10
+9 CheckBox X1T_eau | X1T_eau 
+9 CheckBox X1T0_eau | X1T0_eau 
+9 CheckBox X1E_environnement | X1E_environnement 
+9 CheckBox X1E0_environnement | X1E0_environnement 
+9 CheckBox X1D_derogation | X1D_derogation 
+9 CheckBox X1D0_derogation | X1D0_derogation 
+9 CheckBox X1C_classe | X1C_classe 
+9 CheckBox X1C0_classe | X1C0_classe 
+9 CheckBox X1A_ABF | X1A_ABF 
+9 CheckBox X1A0_ABF | X1A0_ABF 
+9 CheckBox X1L_legislation | X1L_legislation 
+9 CheckBox X1L0_legislation | X1L0_legislation 
+9 TextField X1P_precisions | X1P_precisions 40
+9 CheckBox X1U_raccordement | X1U_raccordement 
+9 CheckBox X1U0_raccordement | X1U0_raccordement 
+9 CheckBox X1V_toiture | X1V_toiture 
+9 CheckBox X1V0_toiture | X1V0_toiture 
+9 CheckBox X2R_remarquable | X2R_remarquable 
+9 CheckBox X2H_historique | X2H_historique 
+9 CheckBox X2C_classe | X2C_classe 
+10 TextField V1N_nom | V1N_nom 40
+10 TextField V1P_prenom | V1P_prenom 40
+10 TextField V1MD1_denomination | V1MD1_denomination 100
+10 TextField V1R_raison | V1R_raison 100
+10 TextField V1MS1_siret | V1MS1_siret 14
+10 TextField V1MT1_typesociete | V1MT1_typesociete 35
+10 TextField V1MN1_nom | V1MN1_nom 40
+10 TextField V1MP1_prenom | V1MP1_prenom 40
+10 TextField V1Z_numero | V1Z_numero 10
+10 TextField V1V_voie | V1V_voie 40
+10 TextField V1W_lieudit | V1W_lieudit 40
+10 TextField V1L_localite | V1L_localite 60
+10 TextField V1C_code | V1C_code 5
+10 TextField V1B_boite | V1B_boite 3
+10 TextField V1X_cedex | V1X_cedex 2
+10 TextField V1E_pays | V1E_pays 40
+10 TextField V1D_division | V1D_division 20
+10 TextField V1EM1_email | V1EM1_email 40
+10 TextField V1EM2_email | V1EM2_email 40
+13 CheckBox P5PA2 | P5PA2 
+13 CheckBox P5PB1 | P5PB1 
+13 CheckBox P3GE1 | P3GE1 
+14 CheckBox P3GD1 | P3GD1 
+14 CheckBox P5PC1 | P5PC1 
+14 CheckBox P3GF1 | P3GF1 
+14 CheckBox P3GG1 | P3GG1 
+14 CheckBox P3GH1 | P3GH1 
+14 CheckBox P4LC1 | P4LC1 
+14 CheckBox P4CD1 | P4CD1 
+14 CheckBox P4CF1 | P4CF1 
+14 CheckBox P4EA1 | P4EA1 
+14 CheckBox P4EB1 | P4EB1 
+14 CheckBox P4EC1 | P4EC1 
+15 CheckBox P4EH1 | P4EH1 
+15 CheckBox P4GE1 | P4GE1 
+15 CheckBox P4GF1 | P4GF1 
+15 CheckBox P4LA1 | P4LA1 
+15 CheckBox P4LG1 | P4LG1 
+15 CheckBox P4LD1 | P4LD1 
+15 CheckBox P4LE1 | P4LE1 
+15 CheckBox P5PD1 | P5PD1 
+15 CheckBox P5PE1 | P5PE1 
+15 CheckBox P6PF1 | P6PF1 
+15 CheckBox P1FP1 | P1FP1 
+15 CheckBox P4HG1 | P4HG1 
+16 CheckBox P4EG1 | P4EG1 
+16 CheckBox P8EA1 | P8EA1 
+16 CheckBox P9ZA1 | P9ZA1 
+16 CheckBox P4FJ1 | P4FJ1 
+16 CheckBox P4FK1 | P4FK1 
+16 CheckBox P4FK2 | P4FK2 
+16 CheckBox P4KB2 | P4KB2 
+16 CheckBox P4KB3 | P4KB3 
+16 CheckBox P4KB4 | P4KB4 
+16 CheckBox P3FA1 | P3FA1 
+3 TextField NAFCA_formulaire | NAFCA_formulaire 
+3 TextField N1NCA_numero | N1NCA_numero 
+11 TextField E1L_lieu | E1L_lieu 40
+11 TextField E1D_date | E1D_date 8
+11 TextField E1S_signature | E1S_signature 
+2 TextField R2A_numero | R2A_numero 15
+2 TextField R2M_date | R2M_date 8
+2 TextField R3A_cachet | R3A_cachet 
+2 TextField R2N_deposant | R2N_deposant 60
+2 TextField R3D_denomination | R3D_denomination 100
+2 TextField R3N_numero | R3N_numero 10
+2 TextField R3V_voie | R3V_voie 40
+2 TextField R3W_lieudit | R3W_lieudit 40
+2 TextField R3L_localite | R3L_localite 60
+2 TextField R3C_code | R3C_code 5
+2 TextField R3B_boite | R3B_boite 3
+2 TextField R3X_cedex | R3X_cedex 2
+2 TextField R3T_telephone | R3T_telephone 10
+2 TextField R3GE1_email | R3GE1_email 40
+2 TextField R3GE2_email | R3GE2_email 40
