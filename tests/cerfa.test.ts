@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { aCompleter, remplirCerfa, valeursCerfa } from '@/moteur/cerfa';
 import { dossierFictif, photosFictives } from './fixtures';
+import { lireTextes } from './pdf-lecture';
 
 const modele = fs.readFileSync('public/cerfa/cerfa_16702-03.pdf');
 const relire = async (d = dossierFictif()) => (await PDFDocument.load(await remplirCerfa(modele, d, { aplatir: false }))).getForm();
@@ -23,6 +24,13 @@ describe('Cerfa', () => {
     expect(f.getCheckBox('P5PA2').isChecked()).toBe(true); // DPC1
     expect(f.getCheckBox('P5PB1').isChecked()).toBe(true); // DPC2
     expect(f.getCheckBox('P3GD1').isChecked()).toBe(true); // DPC4
+  });
+  it('dans les cases à un chiffre, les caractères ont la taille du reste', async () => {
+    const pdf = await remplirCerfa(modele, dossierFictif((d) => { d.lieuSignature = 'Exempleville'; }), { aplatir: true }), vierge = new Uint8Array(modele);
+    for (const page of [4, 5, 11]) {
+      const avant = new Set((await lireTextes(vierge, page)).map((t) => `${t.s}|${t.x}|${t.y}`)), saisis = (await lireTextes(pdf, page)).filter((t) => t.s.trim() && !avant.has(`${t.s}|${t.x}|${t.y}`));
+      expect(saisis.length).toBeGreaterThan(5); for (const t of saisis) { expect(t.h, `page ${page} : ${t.s}`).toBeGreaterThanOrEqual(9); expect(t.h, `page ${page} : ${t.s}`).toBeLessThanOrEqual(12); }
+    }
   });
   it('une donnée inconnue reste vide et figure dans « à compléter »', async () => {
     const d = dossierFictif((d) => { d.declarant.naissance = ''; d.declarant.empriseExistante = ''; d.declarant.residence = ''; });

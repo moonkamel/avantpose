@@ -57,7 +57,12 @@ export async function remplirCerfa(modele: Uint8Array | ArrayBuffer, d: Dossier,
   const doc = await PDFDocument.load(modele), f = doc.getForm(), { textes, cases } = valeursCerfa(d);
   // Sans taille imposée, la description sort en énorme.
   f.getTextField('C2ZD1_description').acroField.setDefaultAppearance('0 g /Helvetica 10 Tf');
-  for (const [k, s] of Object.entries(textes)) f.getTextField(k).setText(s);
+  for (const [k, s] of Object.entries(textes)) {
+    const c = f.getTextField(k);
+    // Une case par caractère : la taille automatique remplit toute la case.
+    if (c.isCombed()) c.acroField.setDefaultAppearance('0 g /Helvetica 11 Tf');
+    c.setText(s);
+  }
   for (const k of cases) f.getCheckBox(k).check();
   f.getCheckBox('P5PA2').defaultUpdateAppearances(); // Coche défectueuse dans le PDF officiel.
   const rempli = await doc.save();
