@@ -73,7 +73,7 @@ La page est dans `landing/`. Elle a deux entrées : `#poseur` et `#particulier`.
 
 **Ce qu'on mesure** : visites, utilisation du mètre, clics sur les prix, inscriptions, réponse à « vous prenez ? ». Les noms des événements sont dans `page.js`.
 
-Les textes à envoyer et l'annonce sont prêts dans `docs/textes-du-test.md`.
+Les textes à envoyer et l'annonce sont prêts dans `docs/textes-du-test.md`. Décision du 22 décembre 2026 : les poseurs d'abord, la publicité pour les particuliers attend.
 
 **Quand décider** (mes seuils) : le 17 janvier 2027.
 

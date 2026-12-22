@@ -4,9 +4,9 @@ Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser 
 
 ## 1. Poseurs : l'e-mail
 
-**À qui.** 100 poseurs de pergolas, de clims et d'abris, à leur adresse générale (`contact@…`, `info@…`) trouvée sur leur site. La CNIL ne demande ni accord préalable ni droit d'opposition pour ces adresses. On laisse quand même un moyen de dire non. Pas d'adresse du type `prenom.nom@…` : les règles y sont plus strictes.
+**À qui.** 100 poseurs de pergolas, de clims et d'abris, à leur adresse générale (`contact@…`, `info@…`), tirée de l'annuaire public des entreprises RGE (ADEME, licence ouverte). La CNIL ne demande ni accord préalable ni droit d'opposition pour ces adresses. On laisse quand même un moyen de dire non. Pas d'adresse du type `prenom.nom@…` : les règles y sont plus strictes.
 
-**Comment.** Un par un, depuis votre adresse, 20 par jour au plus. Pas de pièce jointe, pas d'image, pas de suivi d'ouverture.
+**Comment.** Un par un, depuis votre adresse, 20 par jour au plus. Pas de pièce jointe, pas d'image, pas de suivi d'ouverture. **Pas avec Brevo** : il interdit les listes collectées sur internet et demande la preuve de l'accord de chaque contact ([règles de Brevo](https://www.brevo.com/fr/legal/antispampolicy)). Brevo pourra servir pour l'e-mail d'ouverture, aux inscrits de la page.
 
 **Objet, au choix**
 - Vos dossiers de mairie pour les pergolas
@@ -29,7 +29,7 @@ Brouillons du 22 décembre 2026. **Rien n'est envoyé ni acheté.** À utiliser 
 > [Prénom Nom]
 > Avant-Pose, service privé, [téléphone]
 >
-> J'ai trouvé votre adresse sur votre site. Répondez « non » et je ne vous écrirai plus.
+> J'ai trouvé votre adresse dans l'annuaire public des entreprises RGE. Répondez « non » et je ne vous écrirai plus.
 
 **Selon le métier**, changer l'objet et la première phrase :
 - Clim : « Vous posez des clims à [ville]. Qui prépare le dossier de mairie pour l'unité extérieure ? »
@@ -72,6 +72,8 @@ Demander d'abord à l'administrateur si ce type de message est accepté.
 La liste des poseurs contient des données personnelles : la garder hors de ce dépôt, qui est public.
 
 ## 5. Particuliers : annonce Google
+
+**Mise en attente le 22 décembre 2026** : on commence par les poseurs seulement.
 
 **À vérifier avant de payer.** Google encadre les annonces sur les documents et services publics. Je n'ai pas pu établir si l'aide à une déclaration de travaux est concernée. Lire la [liste de Google](https://support.google.com/adspolicy/answer/13156083?hl=fr). Si l'annonce est refusée, demander l'exclusion par leur formulaire, sans chercher à contourner. Tant qu'elle n'est pas acceptée, rien n'est dépensé.
 
@@ -116,7 +118,7 @@ La liste des poseurs contient des données personnelles : la garder hors de ce d
 | Quand | Quoi |
 |---|---|
 | Avant le 4 janvier | Page en ligne, une inscription d'essai vérifiée puis effacée |
-| 4 au 8 janvier | 100 e-mails, 20 par jour. Début de l'annonce, si Google l'accepte |
+| 4 au 8 janvier | 100 e-mails, 20 par jour. |
 | 11 au 16 janvier | Relances, puis lecture des résultats |
 | 17 janvier | Décision, avec les seuils de la partie 4 du cahier |
 
