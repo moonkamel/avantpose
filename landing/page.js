@@ -245,7 +245,7 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-suivi]'); if (!a) return;
   suivre(a.dataset.suivi);
-  if (a.dataset.offre) { profil(a.dataset.offre); $('p-oui').checked = true; }
+  if (a.dataset.offre) profil(a.dataset.offre);
 });
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
