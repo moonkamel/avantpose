@@ -73,6 +73,8 @@ La page est dans `landing/`. Elle a deux entrées : `#poseur` et `#particulier`.
 
 **Ce qu'on mesure** : visites, utilisation du mètre, clics sur les prix, inscriptions, réponse à « vous prenez ? ». Les noms des événements sont dans `page.js`.
 
+Les textes à envoyer et l'annonce sont prêts dans `docs/textes-du-test.md`.
+
 **Quand décider** (mes seuils) : le 17 janvier 2027.
 
 | Public | Comment l'amener | On continue | On change l'angle |
