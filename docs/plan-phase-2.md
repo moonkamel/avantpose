@@ -50,6 +50,8 @@ L'étape 9 suffit pour déposer. Si aucun modèle d'IA ne convient, on s'en pass
 
 **État au 22 décembre 2026.** Étapes 6, 7 et 8 réalisées. Étape 9 construite, **pas validée** : elle attend vos 20 photos. Étape 10 pas commencée : elle attend votre accord sur la dépense. 458 tests, 17 parcours au format téléphone et 5 essais sur les vrais services passent.
 
+**Photos mises de côté** à votre demande le 22 décembre 2026. L'étape 9 reste ouverte et l'étape 10 attend.
+
 À savoir :
 
 - Les essais utilisent un décor dessiné, pas de vraies photos. Le comportement sur un vrai téléphone reste à vérifier.
