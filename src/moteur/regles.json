@@ -12,5 +12,10 @@
     { "id": "clim", "types": ["clim"], "issue": "aucune", "texte": "L'aspect extérieur ne change pas : aucune formalité.", "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36778", "verifieLe": "2026-12-22" },
     { "id": "pac_visible", "types": ["pac"], "si": "visible", "issue": "declaration", "texte": "Pompe à chaleur visible de la rue ou d'un voisin : déclaration préalable.", "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36778", "verifieLe": "2026-12-22" },
     { "id": "pac", "types": ["pac"], "issue": "aucune", "texte": "Pompe à chaleur non visible : aucune formalité.", "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36778", "verifieLe": "2026-12-22" }
-  ]
+  ],
+  "delais": {
+    "reponse": { "mois": 1, "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17578", "verifieLe": "2026-12-22" },
+    "complement": { "mois": 3, "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17578", "verifieLe": "2026-12-22" },
+    "validite": { "mois": 36, "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17578", "verifieLe": "2026-12-22" }
+  }
 }

@@ -105,11 +105,13 @@ test('abri isolé, avec mandat, relu et signé au doigt', async ({ page }) => {
   const signe = await relireEtSigner(page, 25);
   expect((await PDFDocument.load(signe)).getPageCount()).toBe(25); if (process.env.SORTIE) fs.writeFileSync(`${process.env.SORTIE}/abri-signe.pdf`, signe);
   expect(envois.filter((e) => /EXEMPLE|Zo%C3|Zoé|1980|Sam/.test(e))).toEqual([]); expect(erreurs).toEqual([]);
-  // La signature survit à un rechargement ; une modification l'annule et efface le document relu.
-  await page.waitForTimeout(600); await page.reload(); await expect(page.getByRole('link', { name: 'Télécharger le dossier signé' })).toBeVisible();
-  await page.getByLabel('Teinte').fill('gris'); await expect(page.getByRole('link', { name: 'Télécharger le dossier signé' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Relire le dossier' })).toBeVisible(); await page.waitForTimeout(600);
-  expect(await page.evaluate(() => new Promise((ok) => { const r = indexedDB.open('avant-pose'); r.onsuccess = () => { const q = r.result.transaction('brouillons').objectStore('brouillons').getAllKeys(); q.onsuccess = () => ok(q.result); }; }))).toEqual(['courant']);
+  // La signature survit à un rechargement. Le dossier signé ne change plus.
+  await page.waitForTimeout(600); await page.reload(); await expect(page.getByRole('link', { name: 'Télécharger le dossier signé' })).toBeVisible(); await expect(page.locator('[data-statut]')).toHaveText('Prêt');
+  await expect(page.locator('[data-verrou]')).toContainText('Ce dossier est signé.'); expect(await page.getByLabel('Teinte').evaluate((e) => !!e.closest('[inert]'))).toBe(true);
+  // Corriger rouvre la saisie, demande une nouvelle signature, et garde la version signée.
+  page.on('dialog', (x) => x.accept()); await page.getByRole('button', { name: 'Corriger ce dossier' }).click(); await expect(page.getByRole('link', { name: 'Télécharger le dossier signé' })).toHaveCount(0);
+  await page.getByLabel('Teinte').fill('gris'); await expect(page.getByRole('button', { name: 'Relire le dossier' })).toBeVisible();
+  const [v1] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Version 1, signée' }).click()]); expect(fs.readFileSync(await v1.path()).equals(Buffer.from(signe))).toBe(true);
 });
 
 test('clim au mur : du projet au PDF', async ({ page }) => {

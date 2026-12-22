@@ -12,12 +12,15 @@ import { planMasse } from '@/moteur/plan-masse';
 import { appliquer, homographie } from '@/moteur/pose';
 import { estimerOuverture } from '@/moteur/releve';
 import { NOMS_SECTEURS, reculADouter, type CodeSecteur, type Contexte } from '@/moteur/regles';
+import { statut, type Avant } from '@/moteur/suivi';
 import type { Maj } from './Etape';
 import { appeler, lieuDuTerrain } from './appels';
 import Carte from './Carte';
 import { Case, Choix, Cote, Texte } from './champs';
 import { fabriquer } from './fabriquer';
-import { effacer, garder, garderDocument, relire, relireDocument } from './memoire';
+import { dossierSigne, effacer, fiches, garder, garderDocument, nouvelleFiche, oublierDocument, relire, relireDocument, type Fiche } from './memoire';
+import { EtapeSuivi } from './EtapeSuivi';
+import { Liste } from './Liste';
 import { Etape } from './Etape';
 import { EtapeImage } from './EtapeImage';
 import { EtapePhotos } from './EtapePhotos';
@@ -28,25 +31,69 @@ const aujourdhui = () => { const d = new Date(); return [d.getFullYear(), d.getM
 const ISSUES = { aucune: 'Rien à déposer', declaration: 'Déclaration préalable', hors_offre: 'Nous ne faisons pas ce cas', controle_manuel: 'Un contrôle est à faire à la main' };
 const cap = (a: Pt, b: Pt) => vent([b[0] - a[0], b[1] - a[1]]);
 
+type Ouvert = { fiche: Fiche; brouillon: Brouillon };
+const demande = () => location.hash.match(/^#dossier=([\w-]+)$/)?.[1] ?? null;
+const neuf = (): Ouvert => ({ fiche: nouvelleFiche(aujourdhui()), brouillon: nouveauBrouillon(aujourdhui()) });
 export default function Application() {
-  const [b, setB] = useState<Brouillon | null>(null), [garde, setGarde] = useState(true);
-  useEffect(() => { relire().catch(() => { setGarde(false); return null; }).then((x) => setB(x ? { ...x, date: aujourdhui() } : nouveauBrouillon(aujourdhui()))); }, []);
-  useEffect(() => { if (!b) return; const t = setTimeout(() => garder(b).then(() => setGarde(true), () => setGarde(false)), 400); return () => clearTimeout(t); }, [b]);
-  const maj = useCallback<Maj>((m) => setB((x) => x && modifier(x, typeof m === 'function' ? m(x) : m)), []);
-  if (!b) return <main className="p-4">Chargement…</main>;
+  const [vue, setVue] = useState<Ouvert | Fiche[] | null>(null), [garde, setGarde] = useState(true), enregistrer = useRef<() => Promise<void>>(async () => {});
+  const ouvrir = (o: Ouvert) => { history.pushState(null, '', `#dossier=${o.fiche.id}`); setVue(o); scrollTo(0, 0); };
+  useEffect(() => {
+    // L'adresse de la page dit quel dossier est ouvert. Elle ne contient qu'un numéro tiré au hasard, et il ne part pas au serveur.
+    const charger = async () => {
+      await enregistrer.current(); const id = demande(), x = id ? await relire(id) : null; if (x) { setVue(x); return; }
+      const f = await fiches(); if (f.length) { history.replaceState(null, '', location.pathname); setVue(f); } else { const o = neuf(); history.replaceState(null, '', `#dossier=${o.fiche.id}`); setVue(o); }
+    };
+    const sur = () => { charger().catch(() => { setGarde(false); setVue((v) => v ?? neuf()); }); };
+    sur(); addEventListener('popstate', sur); return () => removeEventListener('popstate', sur);
+  }, []);
+  const liste = async () => { await enregistrer.current(); const f = await fiches().catch(() => []); history.pushState(null, '', location.pathname); setVue(f); scrollTo(0, 0); };
+  const logo = <p className="font-titre text-[32px] leading-none text-noir">Avant-Pose</p>;
+  if (!vue) return <main className="p-4">Chargement…</main>;
+  if (Array.isArray(vue)) return <main className="mx-auto max-w-[760px] px-4 pb-24"><header className="py-4">{logo}</header><Liste fiches={vue} jour={aujourdhui()} nouveau={() => ouvrir(neuf())} /></main>;
   return <main className="mx-auto max-w-[760px] px-4 pb-24">
-    <header className="flex items-center justify-between py-4"><p className="font-titre text-[32px] leading-none text-noir">Avant-Pose</p>
-      <button type="button" className="bouton clair" onClick={async () => { if (confirm('Effacer ce dossier de cet appareil ?')) { await effacer().catch(() => {}); setB(nouveauBrouillon(aujourdhui())); } }}>Effacer</button></header>
+    <header className="flex flex-wrap items-center justify-between gap-2 py-4">{logo}<button type="button" className="bouton clair" onClick={liste}>Mes dossiers</button></header>
     <h1 className="text-[clamp(40px,11vw,64px)] mb-3">Votre dossier de mairie</h1>
-    <p className="mb-8">Avant-Pose est un service privé. La mairie décide. {garde ? 'Votre saisie reste sur cet appareil, 30 jours au plus.' : 'Cet appareil ne garde pas votre saisie : ne fermez pas la page.'}</p>
-    <Parcours b={b} maj={maj} />
+    <p className="mb-8">Avant-Pose est un service privé. La mairie décide. {garde ? 'Votre saisie reste sur cet appareil. Un brouillon s’efface après 30 jours sans modification.' : 'Cet appareil ne garde pas votre saisie : ne fermez pas la page.'}</p>
+    <UnDossier key={vue.fiche.id} depart={vue} enregistrer={enregistrer} setGarde={setGarde} liste={liste} />
   </main>;
 }
-
-function Parcours({ b, maj }: P) {
-  const terrain = useMemo(() => terrainDe(b), [b]), r = useMemo(() => bilan(b), [b]), groupe = !!b.type && estGroupe({ type: b.type }), abri = b.type === 'abri';
-  const pret = b.type && b.pose && b.maisonIndividuelle && !!b.largeur && !!b.profondeur && projetDe(b), continuer = r.resultat?.issue === 'declaration', facade = b.pose === 'accole' && !!r.implante?.mur;
+/** Un dossier ouvert : sa saisie, sa fiche, et ce qui les garde sur l'appareil. */
+function UnDossier({ depart, enregistrer, setGarde, liste }: { depart: Ouvert; enregistrer: React.RefObject<() => Promise<void>>; setGarde: (x: boolean) => void; liste: () => void }) {
+  const [e, setE] = useState<Ouvert>(() => ({ ...depart, brouillon: { ...depart.brouillon, date: aujourdhui() } })), courant = useRef(e), garde = useRef(e), b = e.brouillon; courant.current = e;
+  const r = useMemo(() => bilan(b), [b]), avancement: Avant = b.signature ? 'pret' : r.final ? 'a_signer' : 'brouillon', f = useMemo(() => ({ ...e.fiche, avancement }), [e.fiche, avancement]), aGarder = useRef(f); aGarder.current = f;
+  const verrou = !!b.signature || (!!f.evenements.length && !f.correction);
+  useEffect(() => {
+    const sauver = async () => { const x = courant.current; if (x === garde.current || (!x.brouillon.type && !x.brouillon.adresse)) return; await garder(aGarder.current, x.brouillon).then(() => { if (!garde.current.fiche.le) navigator.storage?.persist?.().catch(() => {}); garde.current = x; setGarde(true); }, () => setGarde(false)); };
+    const cache = () => { if (document.visibilityState === 'hidden') sauver(); };
+    enregistrer.current = sauver; document.addEventListener('visibilitychange', cache); return () => { document.removeEventListener('visibilitychange', cache); enregistrer.current = async () => {}; };
+  }, [enregistrer, setGarde]);
+  useEffect(() => { const t = setTimeout(() => enregistrer.current(), 400); return () => clearTimeout(t); }, [e, enregistrer]);
+  const change = useCallback<Maj>((m) => setE((x) => ({ ...x, brouillon: modifier(x.brouillon, typeof m === 'function' ? m(x.brouillon) : m) })), []), rien = useCallback<Maj>(() => {}, []), maj = verrou ? rien : change;
+  const majFiche = useCallback((m: Partial<Fiche>) => setE((x) => ({ ...x, fiche: { ...x.fiche, ...m } })), []);
+  /** Garde la version remplacée, puis rouvre la saisie. */
+  const corriger = async () => {
+    if (!confirm(b.signature ? 'Corriger ce dossier ? Le client devra le relire et le signer à nouveau. La version signée reste disponible.' : 'Corriger ce dossier ? La version déposée reste disponible.')) return;
+    const { id, version: n, versions } = f; let garde = false;
+    try { const octets = b.signature ? await dossierSigne(id, b.signature, b.veutMandat) : await relireDocument(id, 'final'); if (octets) { await garderDocument(id, `v${n}`, octets); garde = true; } await oublierDocument(id, 'relu'); await oublierDocument(id, 'signe'); await oublierDocument(id, 'final'); } catch { if (!confirm('La version actuelle n’a pas pu être gardée. Continuer quand même ?')) return; }
+    change({ signature: null }); majFiche({ correction: !!f.evenements.length, version: n + 1, versions: garde ? [...versions, { n, signe: !!b.signature }] : versions });
+  };
+  const supprimer = async () => { if (!confirm('Effacer ce dossier de cet appareil ? Ses photos et ses PDF seront perdus.')) return; enregistrer.current = async () => {}; garde.current = courant.current; await effacer(f.id).catch(() => {}); liste(); };
   return <>
+    {verrou && <div className="note" data-verrou><p className="font-bold text-noir text-[20px]">{!f.evenements.length ? 'Ce dossier est signé.' : f.evenements.at(-1)!.quoi === 'abandon' ? 'Ce projet est abandonné.' : 'Ce dossier est déposé.'}</p><p className="mb-3">{f.evenements.at(-1)?.quoi === 'abandon' ? 'Pour le reprendre, annulez la dernière étape.' : `Il ne change plus, pour rester identique au document ${f.evenements.length ? 'déposé' : 'signé'}.`}</p>
+      {!['accorde', 'refuse', 'abandonne'].includes(statut(f.evenements, f.avancement)) && <button type="button" className="bouton clair" onClick={corriger}>Corriger ce dossier</button>}</div>}
+    {/* Une fois déposé, le suivi passe avant la saisie. */}
+    {!!f.evenements.length && <EtapeSuivi f={f} majFiche={majFiche} jour={aujourdhui()} />}
+    <Parcours b={b} maj={maj} r={r} f={f} majFiche={majFiche} verrou={verrou} />
+    <button type="button" className="bouton clair" onClick={supprimer}>Effacer ce dossier</button>
+  </>;
+}
+
+type Bilan = ReturnType<typeof bilan>;
+type Suivi = { f: Fiche; majFiche: (m: Partial<Fiche>) => void; verrou: boolean };
+function Parcours({ b, maj, r, f, majFiche, verrou }: P & Suivi & { r: Bilan }) {
+  const terrain = useMemo(() => terrainDe(b), [b]), groupe = !!b.type && estGroupe({ type: b.type }), abri = b.type === 'abri';
+  const pret = b.type && b.pose && b.maisonIndividuelle && !!b.largeur && !!b.profondeur && projetDe(b), continuer = r.resultat?.issue === 'declaration', facade = b.pose === 'accole' && !!r.implante?.mur;
+  return <><div inert={verrou} className={verrou ? 'opacity-60' : undefined}>
     <Etape n={1} titre="Le projet">
       <Choix libelle="Que voulez-vous poser ?" valeur={b.type} options={[['pergola', 'Pergola'], ['carport', 'Carport'], ['abri', 'Abri de jardin'], ['clim', 'Climatisation'], ['pac', 'Pompe à chaleur']]} change={(type) => maj({ type })} />
       {b.type && !groupe && <Choix libelle="Où ?" valeur={b.pose} options={[['accole', 'Contre la maison'], ['isole', 'Isolé dans le jardin']]} change={(pose) => maj({ pose })} />}
@@ -69,8 +116,9 @@ function Parcours({ b, maj }: P) {
       {facade && <EtapeFacade b={b} maj={maj} longueur={b.longueursMurs[b.mur!]} n={7} />}
       <EtapeImage b={b} maj={maj} dossier={r.dossier} pret={r.facadePrete} n={facade ? 8 : 7} />
       <EtapeClient b={b} maj={maj} n={facade ? 9 : 8} />
-      <EtapeDossier b={b} maj={maj} r={r} n={facade ? 10 : 9} />
-    </>}
+    </>}</div>
+    {((continuer && terrain) || verrou) && <EtapeDossier b={b} maj={maj} r={r} n={facade ? 10 : 9} f={f} majFiche={majFiche} verrou={verrou} />}
+    {f.avancement !== 'brouillon' && !f.evenements.length && <EtapeSuivi f={f} majFiche={majFiche} jour={aujourdhui()} n={facade ? 11 : 10} />}
   </>;
 }
 const FACES: [Face, string][] = [['avant', 'Avant'], ['arriere', 'Arrière'], ['gauche', 'Côté gauche'], ['droite', 'Côté droit']];
@@ -289,22 +337,22 @@ function Planches({ dossier, facade }: { dossier: Dossier; facade: boolean }) {
   return <><button type="button" className="bouton clair" aria-pressed={grande} onClick={() => setGrande(!grande)}>{grande ? 'Réduire les plans' : 'Agrandir les plans'}</button>{pages.map((p, i) => <figure key={i} className="my-5"><figcaption className="font-bold mb-1">{p.titre}</figcaption><div className={`planche ${grande ? 'grande' : ''}`} tabIndex={0} role="img" aria-label={p.titre} dangerouslySetInnerHTML={{ __html: p.svg }} /></figure>)}</>;
 }
 /** Un lien vers le PDF, et le partage du téléphone quand il existe. */
-function Sortie({ octets, nom, libelle }: { octets: Uint8Array; nom: string; libelle: string }) {
+function Sortie({ octets, nom, libelle, clair }: { octets: Uint8Array; nom: string; libelle: string; clair?: boolean }) {
   const [url, setUrl] = useState(''), fichier = useMemo(() => new File([octets as BlobPart], nom, { type: 'application/pdf' }), [octets, nom]);
   useEffect(() => { const u = URL.createObjectURL(fichier); setUrl(u); return () => URL.revokeObjectURL(u); }, [fichier]);
   const partage = typeof navigator !== 'undefined' && !!navigator.canShare?.({ files: [fichier] });
-  return <div className="flex flex-wrap gap-3 my-3"><a className="bouton" href={url || undefined} download={nom}>{libelle}</a>{partage && <button type="button" className="bouton clair" onClick={() => { navigator.share({ files: [fichier] }).catch(() => {}); }}>Partager</button>}</div>;
+  return <div className="flex flex-wrap gap-3 my-3"><a className={`bouton ${clair ? 'clair' : ''}`} href={url || undefined} download={nom}>{libelle}</a>{partage && <button type="button" className="bouton clair" onClick={() => { navigator.share({ files: [fichier] }).catch(() => {}); }}>Partager</button>}</div>;
 }
-function SignerEcran({ b, maj, r }: P & { r: ReturnType<typeof bilan> }) {
+function SignerEcran({ b, maj, r, f, majFiche }: P & Omit<Suivi, 'verrou'> & { r: Bilan }) {
   const [etat, setEtat] = useState(''), [occupe, setOccupe] = useState(false), [relu, setRelu] = useState<{ octets: Uint8Array; empreinte: string; cle: string; jour: string } | null>(null), [pages, setPages] = useState(0), [vu, setVu] = useState(false), [trace, setTrace] = useState<[number, number][][]>([]), [signe, setSigne] = useState<Uint8Array | null>(null);
   const cle = useMemo(() => JSON.stringify({ ...b, signature: null }), [b]), courante = useRef(cle); courante.current = cle;
   useEffect(() => { if (relu && relu.cle !== cle) { setRelu(null); setVu(false); setTrace([]); setPages(0); setEtat('Le dossier a changé : relisez-le avant de signer.'); } }, [cle, relu]);
-  // Le PDF signé est toujours refait à partir du document relu, gardé sur l'appareil.
+  // Le PDF signé vient du document relu, gardé sur l'appareil. Il n'est fabriqué qu'une fois.
   useEffect(() => {
     let actif = true; setSigne(null); const s = b.signature; if (!s) return;
-    (async () => { const doc = await relireDocument(); if (!doc) throw new Error('Le document signé n’est plus sur cet appareil. Il faut le signer à nouveau.'); const { signer } = await import('@/moteur/signature'); const x = await signer(doc, s, b.veutMandat); if (actif) setSigne(x); })().catch((e) => { if (actif) setEtat((e as Error).message); });
+    (async () => { const x = await dossierSigne(f.id, s, b.veutMandat); if (!x) throw new Error('Le document signé n’est plus sur cet appareil. Il faut le signer à nouveau.'); if (actif) setSigne(x); })().catch((e) => { if (actif) setEtat((e as Error).message); });
     return () => { actif = false; };
-  }, [b.signature, b.veutMandat]);
+  }, [b.signature, b.veutMandat, f.id]);
   const preparer = async () => {
     setOccupe(true); setEtat('Préparation du dossier…'); const depart = cle, jour = aujourdhui();
     try { const { octets } = await fabriquer({ ...r.dossier!, date: aujourdhui(), lieuSignature: b.lieuSignature.trim() }, true, r.facadePrete), { empreinte } = await import('@/moteur/signature'), e = await empreinte(octets); if (courante.current === depart) { setPages(0); setVu(false); setTrace([]); setRelu({ octets, empreinte: e, cle: depart, jour }); setEtat(''); } else setEtat('Le dossier a changé pendant la préparation. Recommencez.'); } catch (e) { setEtat((e as Error).message || 'Le dossier n’a pas pu être préparé.'); }
@@ -314,12 +362,12 @@ function SignerEcran({ b, maj, r }: P & { r: ReturnType<typeof bilan> }) {
     if (!relu) return;
     if (relu.jour !== aujourdhui()) { setRelu(null); setEtat('La date a changé depuis la relecture. Relisez le dossier avant de signer.'); return; }
     setOccupe(true);
-    try { await garderDocument(relu.octets); maj({ signature: { empreinte: relu.empreinte, le: new Date().toISOString(), trace } }); setRelu(null); setEtat(''); } catch { setEtat('Cet appareil ne peut pas garder le document signé. Fabriquez le PDF et signez sur papier.'); }
+    try { await oublierDocument(f.id, 'signe'); await garderDocument(f.id, 'relu', relu.octets); majFiche({ compteLe: f.compteLe ?? aujourdhui() }); maj({ signature: { empreinte: relu.empreinte, le: new Date().toISOString(), trace } }); setRelu(null); setEtat(''); } catch { setEtat('Cet appareil ne peut pas garder le document signé. Fabriquez le PDF et signez sur papier.'); }
     setOccupe(false);
   };
   return <div className="mt-8" data-signer>
     <h3 className="font-bold text-[20px] text-noir mb-2">Signer à l’écran</h3>
-    {b.signature && signe ? <><p className="note">Signé le {new Date(b.signature.le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}. Toute modification du dossier annule la signature.</p><Sortie octets={signe} nom="dossier-signe.pdf" libelle="Télécharger le dossier signé" />
+    {b.signature && signe ? <><p className="note">Signé le {new Date(b.signature.le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}. Une correction demandera une nouvelle signature.</p><Sortie octets={signe} nom="dossier-signe.pdf" libelle="Télécharger le dossier signé" />
       <p className="text-[15px]">Certaines mairies peuvent demander une signature sur papier.</p></> : <>
       <p className="mb-3">Le client relit toutes les pages, puis signe au doigt. {b.veutMandat ? 'Sa signature est posée sur le Cerfa et sur le mandat.' : 'Sa signature est posée sur le Cerfa.'} Une mairie peut demander une signature sur papier.</p>
       <Texte libelle="Fait à" valeur={b.lieuSignature} change={(lieuSignature) => maj({ lieuSignature })} maxLength={40} aide="Commune où vous signez" />
@@ -331,23 +379,30 @@ function SignerEcran({ b, maj, r }: P & { r: ReturnType<typeof bilan> }) {
     <p role="status" className="my-3">{etat}</p>
   </div>;
 }
-function EtapeDossier({ b, maj, r, n }: P & { r: ReturnType<typeof bilan>; n: number }) {
+function Ancienne({ id, n, signe }: { id: string; n: number; signe: boolean }) {
+  const [octets, setOctets] = useState<Uint8Array | null>(null);
+  useEffect(() => { let actif = true; relireDocument(id, `v${n}`).then((x) => { if (actif) setOctets(x); }, () => {}); return () => { actif = false; }; }, [id, n]);
+  return octets && <Sortie octets={octets} nom={`dossier-version-${n}.pdf`} libelle={`Version ${n}${signe ? ', signée' : ''}`} clair />;
+}
+function EtapeDossier({ b, maj, r, n, f, majFiche, verrou }: P & Suivi & { r: Bilan; n: number }) {
   const [etat, setEtat] = useState(''), [lien, setLien] = useState<{ octets: Uint8Array; nom: string } | null>(null), [mairies, setMairies] = useState<Mairie[] | null>(null), insee = b.adresse!.insee;
-  useEffect(() => { setLien(null); }, [b]);
+  // Le dernier PDF fait pour ce dossier déposé sur papier reste disponible.
+  useEffect(() => { let actif = true; setLien(null); if (verrou && !b.signature) relireDocument(f.id, 'final').then((octets) => { if (actif && octets) setLien({ octets, nom: 'dossier-declaration-prealable.pdf' }); }, () => {}); return () => { actif = false; }; }, [b, verrou, f.id]);
   useEffect(() => { let actif = true; setMairies(null); appeler<Mairie[]>('mairies', { insee }).then((m) => { if (actif) setMairies(m); }, () => { if (actif) setMairies([]); }); return () => { actif = false; }; }, [insee]);
   const faire = async (final: boolean) => {
     setEtat('Fabrication du PDF…');
-    try { const x = await fabriquer({ ...r.dossier!, date: aujourdhui() }, final, r.facadePrete), nom = final ? 'dossier-declaration-prealable.pdf' : 'brouillon-declaration-prealable.pdf'; setLien({ octets: x.octets, nom }); setEtat(x.carte ? 'Le PDF est prêt.' : 'Le PDF est prêt, sans la carte de l’IGN qui ne répond pas.'); } catch (e) { setEtat((e as Error).message || 'Le PDF n’a pas pu être fabriqué.'); }
+    try { const x = await fabriquer({ ...r.dossier!, date: aujourdhui() }, final, r.facadePrete), nom = final ? 'dossier-declaration-prealable.pdf' : 'brouillon-declaration-prealable.pdf'; setLien({ octets: x.octets, nom }); if (final) { await garderDocument(f.id, 'final', x.octets).catch(() => {}); majFiche({ compteLe: f.compteLe ?? aujourdhui() }); } setEtat(x.carte ? 'Le PDF est prêt.' : 'Le PDF est prêt, sans la carte de l’IGN qui ne répond pas.'); } catch (e) { setEtat((e as Error).message || 'Le PDF n’a pas pu être fabriqué.'); }
   };
   return <Etape n={n} titre="Le dossier">
     {r.dossier && <Planches dossier={r.dossier} facade={r.facadePrete} />}
-    {!!r.blocages.length && <div className="note attention" data-blocages><p className="font-bold">Avant le PDF final :</p><ul className="list-disc pl-5">{[...new Set(r.blocages)].map((x) => <li key={x}>{x}</li>)}</ul></div>}
-    <h3 className="font-bold text-[20px] text-noir mb-2">Signer sur papier</h3><p className="mb-3">Le PDF sort sans signature : imprimez, signez, datez.</p>
-    <div className="flex flex-wrap gap-3"><button type="button" className="bouton" disabled={!r.final || etat === 'Fabrication du PDF…'} onClick={() => faire(true)}>Fabriquer le PDF</button><button type="button" className="bouton clair" disabled={!r.dossier || etat === 'Fabrication du PDF…'} onClick={() => faire(false)}>Voir un brouillon</button></div>
+    {!verrou && !!r.blocages.length && <div className="note attention" data-blocages><p className="font-bold">Avant le PDF final :</p><ul className="list-disc pl-5">{[...new Set(r.blocages)].map((x) => <li key={x}>{x}</li>)}</ul></div>}
+    {!verrou && <><h3 className="font-bold text-[20px] text-noir mb-2">Signer sur papier</h3><p className="mb-3">Le PDF sort sans signature : imprimez, signez, datez.</p>
+    <div className="flex flex-wrap gap-3"><button type="button" className="bouton" disabled={!r.final || etat === 'Fabrication du PDF…'} onClick={() => faire(true)}>Fabriquer le PDF</button><button type="button" className="bouton clair" disabled={!r.dossier || etat === 'Fabrication du PDF…'} onClick={() => faire(false)}>Voir un brouillon</button></div></>}
     <p role="status" className="my-3">{etat}</p>
     {lien && <Sortie octets={lien.octets} nom={lien.nom} libelle="Télécharger le PDF" />}
-    {r.dossier && <SignerEcran b={b} maj={maj} r={r} />}
-    {r.dossier && <><h3 className="font-bold text-[20px] text-noir mt-8 mb-2">À compléter avant le dépôt</h3><ul className="list-disc pl-5">{aCompleter(r.dossier).map((x) => <li key={x}>{x}</li>)}</ul></>}
+    {r.dossier && (!verrou || b.signature) && <SignerEcran b={b} maj={maj} r={r} f={f} majFiche={majFiche} />}
+    {!!f.versions.length && <><h3 className="font-bold text-[20px] text-noir mt-8 mb-2">Versions précédentes</h3>{f.versions.map((v) => <Ancienne key={v.n} id={f.id} {...v} />)}</>}
+    {r.dossier && !f.evenements.length && <><h3 className="font-bold text-[20px] text-noir mt-8 mb-2">À compléter avant le dépôt</h3><ul className="list-disc pl-5">{aCompleter(r.dossier).map((x) => <li key={x}>{x}</li>)}</ul></>}
     <h3 className="font-bold text-[20px] text-noir mt-8 mb-2">Où déposer</h3>
     {mairies === null ? <p>Recherche de la mairie…</p> : mairies.length ? <ul>{mairies.slice(0, 3).map((m) => <li key={m.nom} className="mb-3"><b>{m.nom}</b><br />{m.adresse}{m.telephone && <><br /><a className="underline" href={`tel:${m.telephone.replace(/\s/g, '')}`}>{m.telephone}</a></>}{m.email && <><br /><a className="underline break-all" href={`mailto:${m.email}`}>{m.email}</a></>}</li>)}</ul> : <p>L’annuaire ne répond pas. Cherchez votre mairie sur <a className="underline" href="https://www.service-public.gouv.fr/">service-public.gouv.fr</a>.</p>}
     {/^75/.test(insee) ? <p>À Paris, le dépôt se fait seulement en ligne.</p> : <p>En ligne sur le service de la commune, ou sur papier : 2 dossiers complets, plus 2 exemplaires de DPC1 et de DPC2. Imprimez à 100 %, sans ajuster à la page.</p>}

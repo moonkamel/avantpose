@@ -1,6 +1,6 @@
 # Plan de la phase 3 : comptes, paiement, suivi
 
-À valider avant d'écrire du code. Périmètre : partie 17 du cahier des charges.
+Validé le 22 décembre 2026, avec ses deux exceptions : lot A tout de suite, lot B après la décision du 17 janvier. Périmètre : partie 17 du cahier des charges.
 
 **À la fin** : un poseur se connecte, retrouve tous ses dossiers, paie, et suit la réponse de la mairie. Un particulier paie son dossier sans créer de compte.
 
@@ -28,6 +28,20 @@
 | 3 | **Le suivi après dépôt** : date et numéro de dossier, statuts, pièce demandée, accord, refus | Le statut ne change que sur une action de l'utilisateur. L'application n'annonce jamais un accord d'elle-même |
 | 4 | **Les échéances** : calcul des dates, chacune avec sa source et sa date de vérification | Fins de mois, années bissextiles et changements d'heure testés. Rappel prévu trois jours avant et le jour même |
 | 5 | **Le décompte des dossiers** : un dossier compte à son premier PDF final, ses corrections sont gratuites | Deux demandes au même instant ne comptent qu'une fois. Le onzième dossier du mois propose l'achat à 9 € HT |
+
+**Lot A réalisé le 22 décembre 2026.** 552 tests, 20 parcours au format téléphone et 5 essais sur les vrais services passent.
+
+À savoir :
+
+- **Le onzième dossier.** Le calcul est fait et testé dans la base, qui répond « à acheter ». L'écran d'achat viendra avec le paiement, au lot B. Au lot A, l'application affiche seulement le nombre de dossiers terminés dans le mois, sans rien bloquer.
+- **Un mois veut dire un mois civil**, à l'heure de Paris.
+- **Effacer un dossier ne rend pas un dossier au compteur**, dans la base. Sur l'appareil, le nombre affiché baisse : il est seulement indicatif.
+- **Le PDF signé est fabriqué une seule fois.** Toutes ses copies sont identiques.
+- **Signé ou déposé, un dossier ne change plus.** « Corriger » garde l'ancienne version et rouvre la saisie.
+- **Effacement automatique** : seul un brouillon incomplet s'efface, après 30 jours sans modification, comme avant. Un dossier prêt ou déposé reste.
+- **Un navigateur peut effacer les données d'un site peu visité.** L'application lui demande de les garder, sans certitude. L'écran conseille de garder une copie des PDF.
+- **La base est dans `supabase/migrations`.** Elle n'est installée nulle part. Les fichiers (photos, PDF) et l'accès d'un particulier sans compte seront protégés au lot B.
+- **Les délais** (un mois, trois mois, trois ans) sont dans `src/moteur/regles.json`, avec leur source, vérifiée le 22 décembre 2026.
 
 ### Lot B. Avec les comptes extérieurs, après le 17 janvier
 
