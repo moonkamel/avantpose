@@ -11,6 +11,7 @@
     "types": "tsc --noEmit",
     "e2e": "next build && playwright test",
     "monuments": "node scripts/monuments.mjs",
+    "page": "node scripts/verifier-page.ts",
     "exemple": "vitest run --config vitest.exemple.config.ts"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const PAGE = pathToFileURL('landing/index.html').href;
@@ -32,4 +33,14 @@ test('page de test : les pièces portent les codes imprimés sur le Cerfa', asyn
   await page.goto(PAGE); await page.waitForTimeout(1500);
   const codes = async () => (await page.locator('body').evaluate((e) => [...e.querySelectorAll('svg text, b, dd, p, span')].map((x) => x.textContent).join(' '))).match(/\bDPC?\d+/g) ?? [];
   for (const cote of ['Largeur', 'Hauteur']) { await page.locator('#cotes label', { hasText: cote }).click(); const c = await codes(); expect(c.filter((x) => !x.startsWith('DPC'))).toEqual([]); expect(c).toEqual(expect.arrayContaining(['DPC1', 'DPC2', 'DPC4', 'DPC6', 'DPC7', 'DPC8'])); }
+});
+test('page de test : textes légaux remplis depuis les réglages, et sécurité sans blocage', async ({ page }) => {
+  const bloques: string[] = []; page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) bloques.push(m.text()); });
+  const csp = readFileSync('landing/.htaccess', 'utf8').match(/Content-Security-Policy "([^"]+)"/)![1], type = (f: string) => ({ html: 'text/html', js: 'text/javascript', woff2: 'font/woff2' })[f.split('.').pop()!] ?? 'text/plain';
+  let envoye = false; await page.route('https://abcd.supabase.co/**', (r) => { envoye = true; return r.fulfill({ status: 201, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } }); });
+  await page.route('https://page.example/**', (r) => { const f = new URL(r.request().url()).pathname.slice(1) || 'index.html'; const body = f === 'config.js' ? "window.AVANT_POSE = { supabaseUrl: 'https://abcd.supabase.co', supabaseKey: 'x', editeur: 'Société Fictive', contact: 'contact@example.com', hebergeur: 'Hébergeur Fictif' };" : readFileSync(`landing/${f}`); return r.fulfill({ contentType: type(f), headers: { 'Content-Security-Policy': csp }, body }); });
+  await page.goto('https://page.example/'); await page.getByText('Mentions légales').click(); await expect(page.locator('#mentions')).toContainText('Société Fictive'); await expect(page.locator('#mentions')).toContainText('Hébergeur Fictif');
+  await page.locator('footer').getByText('Confidentialité').click(); for (const t of ['Société Fictive', 'Supabase', 'Paris', '30 juin 2027', 'CNIL', 'sans cookie']) await expect(page.locator('#confidentialite')).toContainText(t);
+  await expect(page.locator('#confidentialite a[href="mailto:contact@example.com"]')).toBeVisible();
+  await page.locator('#f-email').fill('zoe@example.com'); await page.locator('#envoyer').click(); await expect(page.locator('#retour')).toContainText('C’est noté'); expect(envoye).toBe(true); expect(bloques).toEqual([]);
 });

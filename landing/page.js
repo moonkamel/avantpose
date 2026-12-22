@@ -267,7 +267,10 @@ $('form').addEventListener('submit', async e => {
 
 /* ---------- démarrage ---------- */
 $('mentions').textContent = CFG.editeur ? `Éditeur : ${CFG.editeur}. Hébergeur : ${CFG.hebergeur}. Contact : ${CFG.contact}.` : "Éditeur, adresse, SIRET et hébergeur : à compléter avant la mise en ligne.";
-$('contact').textContent = CFG.contact || 'adresse à compléter avant la mise en ligne.';
+$('responsable').textContent = CFG.editeur || 'à compléter avant la mise en ligne';
+$('mesure').hidden = !CFG.posthogKey;
+if (CFG.contact) $('contact').append(Object.assign(document.createElement('a'), { href: 'mailto:' + CFG.contact, textContent: CFG.contact }), '.');
+else $('contact').textContent = 'adresse à compléter avant la mise en ligne.';
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ S, v: Object.fromEntries(Object.entries(PROJETS).map(([k, p]) => [k, Object.fromEntries(Object.entries(p.cotes).map(([q, d]) => [q, d.v]))])), f: Object.fromEntries(new FormData($('form'))), p: document.querySelector('[name=public]:checked').value }));
 function reprendre(d) {

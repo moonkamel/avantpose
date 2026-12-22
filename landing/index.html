@@ -7,6 +7,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd208'/%3E%3Cpath d='M4 0v14M10 0v8M16 0v20M22 0v8M28 0v14' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="description" content="Une adresse, les cotes, trois photos : Avant-Pose remplit le Cerfa, dessine les plans et place l'ouvrage sur la photo du terrain. Pergolas, abris de jardin, clims. Ouverture en mars 2027.">
+<meta property="og:title" content="Avant-Pose, dossier de mairie">
+<meta property="og:description" content="Une adresse, les cotes, trois photos : Avant-Pose remplit le Cerfa, dessine les plans et place l'ouvrage sur la photo du terrain. Pergolas, abris de jardin, clims. Ouverture en mars 2027.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
 <style>
 /* Principe : le papier est blanc, le trait est noir, le mètre est jaune.
    Le rouge ne sert qu'à une chose : montrer le projet, comme sur un vrai plan. */
@@ -267,7 +271,7 @@ form .piege{position:absolute;left:-9999px}
 
 <style>
 footer{background:#000;color:#fff;padding:36px var(--marge);font-size:15px}
-footer p{padding:11px 0}footer details p{padding:0}footer .large{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer p{padding:11px 0}footer details p{padding:0 0 10px}footer details a{color:#fff}footer .large{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 footer summary{cursor:pointer;font-weight:700;padding:13px 0}
 footer :focus-visible{outline-color:#fff}
 @media(max-width:720px){footer .large{grid-template-columns:minmax(0,1fr)}}
@@ -275,7 +279,13 @@ footer :focus-visible{outline-color:#fff}
 <footer><div class="large">
   <p>Avant-Pose est un service privé, sans lien avec l’administration.</p>
   <details><summary>Mentions légales</summary><p id="mentions"></p></details>
-  <details><summary>Confidentialité</summary><p>Votre e-mail et vos réponses servent à vous prévenir de l’ouverture et à choisir ce qu’on construit en premier. Ils ne sont ni vendus ni transmis. Pour les faire supprimer : <span id="contact"></span></p></details>
+  <details><summary>Confidentialité</summary><div id="confidentialite">
+    <p>Responsable : <span id="responsable"></span>.</p>
+    <p>Avec votre accord, votre e-mail sert à vous prévenir de l’ouverture. Vos réponses et les cotes essayées servent à choisir ce qu’on construit en premier. Seul l’e-mail est obligatoire.</p>
+    <p>Ces données ne sont pas vendues. Elles sont conservées à Paris chez notre prestataire Supabase, et effacées au plus tard le 30 juin 2027.</p>
+    <p>Cette page est sans cookie.<span id="mesure" hidden> Nous comptons les visites et les clics avec PostHog, sans votre e-mail.</span></p>
+    <p>Pour voir, corriger ou effacer vos données, ou retirer votre accord : <span id="contact"></span> Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+  </div></details>
 </div></footer>
 
 <script src="config.js"></script>

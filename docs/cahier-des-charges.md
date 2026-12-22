@@ -65,10 +65,11 @@ Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les partie
 La page est dans `landing/`. Elle a deux entrées : `#poseur` et `#particulier`.
 
 **La mettre en ligne**
-1. Créer un projet Supabase en Europe et passer `landing/supabase.sql` dans l'éditeur SQL.
-2. Remplir `landing/config.js` : adresse du projet, clé publique, éditeur, contact, hébergeur.
-3. Déployer le dossier `landing/` tel quel, sans étape de construction.
+1. Créer un projet Supabase à Paris (la page l'annonce) et passer `landing/supabase.sql` dans l'éditeur SQL.
+2. Remplir `landing/config.js` : adresse du projet, clé publique, éditeur, contact, hébergeur. Puis `npm run page` : il dit ce qui manque, et refuse une clé secrète.
+3. Déployer le dossier `landing/` tel quel, fichier `.htaccess` compris, sans étape de construction. L'offre gratuite de Vercel est réservée à un usage non commercial : elle ne convient pas à cette page.
 4. S'inscrire une fois soi-même, vérifier la ligne dans Supabase, la supprimer.
+5. Au plus tard le 30 juin 2027, effacer les inscriptions, comme la page l'annonce.
 
 **Ce qu'on mesure** : visites, utilisation du mètre, clics sur les prix, inscriptions, réponse à « vous prenez ? ». Les noms des événements sont dans `page.js`.
 
