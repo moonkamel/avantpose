@@ -177,7 +177,7 @@ Un seul fichier de règles, en données, avec pour chacune sa source et sa date 
 | Pergola, carport | plus de 20 m² | Hors offre. En droit : permis, sauf accolé jusqu'à 40 m² en zone urbaine d'un PLU | F36773 |
 | Abri isolé | jusqu'à 5 m² | Aucune formalité | F662 |
 | Abri | plus de 5, jusqu'à 20 m² | Déclaration | F662 |
-| Abri accolé | jusqu'à 5 m² | Déclaration, comme une extension | À revérifier (F662) |
+| Abri accolé | jusqu'à 5 m² | Déclaration, car l'aspect du bâtiment change | F662, vérifié le 22 décembre 2026 |
 | Abri | plus de 20 m² | Hors offre | F662 |
 | Clim | change l'aspect extérieur (fixée en façade, par exemple) | Déclaration | F36778 |
 | Clim | ne change pas l'aspect extérieur | Aucune formalité | F36778 |
