@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Logo } from './Logo';
 import type { Adresse, Mairie, Voisinage } from '@/services/publics';
 import { bilan, batimentsDuTerrain, hauteurIgn, modifier, nouveauBrouillon, projetDe, terrainDe, type Brouillon, type OuvertureAbri, type OuvertureSaisie } from '@/moteur/brouillon';
 import { aCompleter } from '@/moteur/cerfa';
@@ -48,7 +49,7 @@ export default function Application() {
     sur(); addEventListener('popstate', sur); return () => removeEventListener('popstate', sur);
   }, []);
   const liste = async () => { await enregistrer.current(); const f = await fiches().catch(() => []); history.pushState(null, '', location.pathname); setVue(f); scrollTo(0, 0); };
-  const logo = <p className="font-titre text-[32px] leading-none text-noir">Préalable</p>;
+  const logo = <Logo />;
   if (!vue) return <main className="p-4">Chargement…</main>;
   if (Array.isArray(vue)) return <main className="mx-auto max-w-[760px] px-4 pb-24"><header className="py-4">{logo}</header><Liste fiches={vue} jour={aujourdhui()} nouveau={() => ouvrir(neuf())} /></main>;
   return <main className="mx-auto max-w-[760px] px-4 pb-24">

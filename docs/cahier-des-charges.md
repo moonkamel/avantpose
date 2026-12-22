@@ -66,6 +66,8 @@ La page est dans `landing/`. Elle a deux entrées : `#poseur` et `#particulier`.
 
 Design validé le 22 décembre 2026, pour la page et l'application : grand bloc jaune, coins arrondis, vrais écrans et pages de l'exemple fictif, barre d'étapes en haut de l'application. À garder pour les prochains écrans. Pour relire la page en privé : `/accueil` sur le projet Vercel verrouillé, formulaire débranché. Si l'application ou l'exemple change, refaire les images de `landing/images/`.
 
+Logo « L'accent », choisi le 22 décembre 2026 : l'accent de Préalable devient le toit d'une maison, et le « é » du nom reprend la même pente. Fichiers dans `marque/` (noir, blanc, icône jaune, onglet). Noir sur blanc ou sur jaune, blanc ou jaune sur noir, jamais en rouge. Ne pas le déformer. Recherche de logos proches à l'INPI : à faire.
+
 **La mettre en ligne**
 1. Fait le 22 décembre 2026 : projet Supabase « avant-pose », gratuit, à Paris, avec la table de `landing/supabase.sql`.
 2. Remplir `landing/config.js` : adresse du projet, clé publique, éditeur, contact, hébergeur. Puis `npm run page` : il dit ce qui manque, et refuse une clé secrète.

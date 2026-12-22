@@ -222,7 +222,8 @@ ${DELAIS}
 /* ---------- habillage ---------- */
 const de = (f: string) => PAGES.find((p) => p.fichier === f)!;
 const voir = (l: string[]) => `<ul class="voir">${l.map((f) => `<li><a href="${f}">${de(f).menu}</a></li>`).join('')}</ul>`;
-const ICONE = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd208'/%3E%3Cpath d='M4 0v14M10 0v8M16 0v20M22 0v8M28 0v14' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">`;
+const ICONE = `<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">`;
 const inscription = (p: Page) => `index.html?pour=particulier&amp;utm_source=page&amp;utm_campaign=${p.fichier.replace('.html', '')}#inscription`;
 
 function page(p: Page): string {
@@ -248,7 +249,7 @@ ${ICONE}
 <body>
 
 <header class="tete"><div>
-  <a class="logo" href="index.html">Préalable</a>
+  <a class="logo" href="index.html"><img src="images/logo.svg" alt="Préalable" width="163" height="34"></a>
   <a href="${G}">Le guide</a><a href="index.html?pour=particulier#tarifs">Tarifs</a>
   <a class="bouton" href="${inscription(p)}">Être prévenu</a>
 </div></header>

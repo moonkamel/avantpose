@@ -1,3 +1,4 @@
+import { Logo } from './Logo';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { EXEMPLES } from '@/exemple/pages';
@@ -7,7 +8,7 @@ const PORTRAIT = ['Notice', 'Mandat'];
 export function Exemple({ nom }: { nom: keyof typeof EXEMPLES }) {
   const x = EXEMPLES[nom], src = (n: number) => `/exemple-${nom}/page-${n}.png`;
   return <main className="mx-auto max-w-[1000px] px-4 pb-24">
-    <p className="font-titre text-[32px] leading-none text-noir py-4">Préalable</p>
+    <div className="py-4"><Logo /></div>
     <h1 className="text-[clamp(38px,8vw,64px)] mb-4">{x.titre}</h1>
     <p className="note attention font-bold">Exemple fictif : la personne, le terrain et l’adresse sont inventés.</p>
     <p className="max-w-[62ch] mb-5">{x.intro}</p>

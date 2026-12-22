@@ -32,7 +32,7 @@ img{display:block;max-width:100%;height:auto}
 
 .tete{position:sticky;top:0;z-index:10;background:#fff}
 .tete>div{display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:10px var(--marge);max-width:calc(1240px + 2*var(--marge));margin-inline:auto}
-.tete b{font:800 32px/1 var(--titre);color:var(--noir);margin-right:auto}
+.tete b{margin-right:auto}.tete b img,.logo img{display:block;height:34px;width:auto}
 .tete a{min-height:48px;display:flex;align-items:center}
 .tete .bouton{min-height:48px;padding:6px 20px;font-size:17px;border-radius:14px}
 .tete a:not(.bouton){text-decoration:none}.tete a:not(.bouton):hover{text-decoration:underline;text-underline-offset:5px}
@@ -165,7 +165,7 @@ footer summary{cursor:pointer;font-weight:700;padding:13px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- pages d'explication ---------- */
-.tete a.logo{font:800 32px/1 var(--titre);color:var(--noir);margin-right:auto;display:flex!important}.tete a.logo:hover{text-decoration:none!important}
+.tete a.logo{margin-right:auto;display:flex!important}
 .article{max-width:980px;margin-inline:auto;padding:clamp(20px,4vw,48px) var(--marge) clamp(56px,7vw,96px)}
 .fil{font-size:15px;max-width:none}.fil a{display:inline-flex;align-items:center;min-height:48px}
 .article h1{font-size:clamp(42px,6.4vw,76px);line-height:.97;margin:10px 0 20px}
