@@ -5,3 +5,4 @@ node_modules/
 .vercel/
 # photos et PDF de test : peuvent contenir des données personnelles
 essais/fichiers/
+__pycache__/
