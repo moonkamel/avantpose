@@ -1,4 +1,5 @@
-import { m2, metres, NOMS, type Dossier } from './dossier';
+import { m2, metres, type Dossier } from './dossier';
+import { estGroupe, projete, texteHauteur } from './ouvrage';
 import { dedans, enveloppe, type Pt } from './geometrie';
 import { centre, coteRue, implanter, type DistanceLimite, type Implante } from './implantation';
 import { cartouche, CODES, references } from './cartouche';
@@ -18,9 +19,9 @@ export function planMasse(d: Dossier): FeuilleMasse[] {
   for (const f of FORMATS) choix ??= ECHELLES.filter((e) => tient(e, f)).map((e): [number, [number, number]] => [e, f])[0];
   for (const f of FORMATS) choix ??= tient(1000, f) ? [1000, f] : undefined;
   if (!choix) throw new Error('Terrain trop grand pour un plan au 1/1000.');
-  const [echelle, format] = choix, detail = echelle >= 500;
+  const [echelle, format] = choix, groupe = estGroupe(d.ouvrage), detail = echelle >= 500 || groupe;
   const pages = [dessiner(d, im, echelle, format, [b.x0 + b.l / 2, b.y0 + b.h / 2], detail ? 'ensemble' : 'complet')];
-  if (detail) pages.push(dessiner(d, im, 200, FORMATS[0], centre(im.emprise), 'detail'));
+  if (detail) pages.push(dessiner(d, im, groupe ? 50 : 200, FORMATS[0], centre(im.emprise), 'detail'));
   return pages;
 }
 
@@ -75,10 +76,10 @@ function dessiner(d: Dossier, im: Implante, echelle: number, [L, H]: [number, nu
   for (const x of fixes) ecrireCote(f, x.a, x.b, valeur(x.m), ROUGE, evite);
 
   // 3. Les noms.
-  const nom = `${NOMS[d.ouvrage.type]} projeté${d.ouvrage.type === 'pergola' ? 'e' : ''}`, lignes = [nom, `hauteur ${metres(Math.max(d.ouvrage.hauteurMur, d.ouvrage.hauteurJardin))}`];
+  const nom = projete(d.ouvrage), lignes = [nom, ...texteHauteur(d.ouvrage)];
   const st = { taille: 3, gras: true, couleur: ROUGE, ancre: 'middle' as const }, dedansOuvrage = lignes.map((s, i) => f.coins([c[0], c[1] - 0.6 + i * 3.9], s, st));
   if (dedansOuvrage.every((q) => f.libre(q, souples)) && dedansOuvrage.flat().every((x) => dedans(e, x))) lignes.forEach((s, i) => f.texte([c[0], c[1] - 0.6 + i * 3.9], s, st));
-  else etiquette(f, c, lignes, ROUGE, evite, 8);
+  else etiquette(f, c, lignes, ROUGE, evite, 8, existants.map((b) => enveloppe(b.map(P))), [...im.voisins, ...im.autres.filter((b) => !surTerrain(b))].flatMap(coupes).map((s) => ruban(...s)));
   const poser = (s: string, points: Pt[], style: { taille?: number; couleur?: string; angle?: number; gras?: boolean }, dansQuoi?: Pt[]) => {
     for (const taille of [style.taille ?? 3, 2.4]) for (const p of points) {
       const x = { ...style, taille, ancre: 'middle' as const, fond: true }, q = f.coins(p, s, x);
@@ -87,7 +88,7 @@ function dessiner(d: Dossier, im: Implante, echelle: number, [L, H]: [number, nu
   };
   const grille = (c: Pt[], pas = 5): Pt[] => { const m = centre(c), b = emprisePapier(c), r: Pt[] = [m]; for (let x = b.x0 + pas; x < b.x0 + b.l; x += pas) for (let y = b.y0 + pas; y < b.y0 + b.h; y += pas) if (dedans(c, [x, y])) r.push([x, y]); return r.sort((p, q) => Math.hypot(p[0] - m[0], p[1] - m[1]) - Math.hypot(q[0] - m[0], q[1] - m[1])).slice(0, 400); };
   existants.forEach((b, i) => { const p = b.map(P); poser(im.maison && i === 0 ? 'Maison' : 'Bâtiment', grille(p, 4), { gras: true }, p); });
-  { const p = im.contour.map(P); poser(`Terrain : ${references(d)}`, grille(p).reverse(), { taille: 3 }, p); }
+  { const p = im.contour.map(P); poser(`Terrain : ${references(d)}`, grille(p).reverse().filter((x) => !existants.some((b) => dedans(b.map(P), x))), { taille: 3 }, p); }
   const rue = coteRue(d, im.contour);
   if (rue) {
     const a = P(rue.a), b = P(rue.b), voie = d.terrain.adresse.voie; let u: Pt = [b[0] - a[0], b[1] - a[1]]; if (u[0] < 0) u = [-u[0], -u[1]];
@@ -98,8 +99,8 @@ function dessiner(d: Dossier, im: Implante, echelle: number, [L, H]: [number, nu
   const approx = f.textes.some((t) => t.texte.startsWith('≈'));
   cartouche(f, d, [
     { s: 'Noir : existant. Rouge : projet. Gris : voisinage.' },
-    { s: `${nom} : ${metres(d.ouvrage.largeur)} × ${metres(d.ouvrage.profondeur)}, hauteur ${metres(Math.max(d.ouvrage.hauteurMur, d.ouvrage.hauteurJardin))}`, couleur: ROUGE },
-    { s: `Emprise au sol créée : ${m2(im.empriseCm2)} m²`, couleur: ROUGE },
+    { s: `${nom} : ${metres(d.ouvrage.largeur)} × ${metres(d.ouvrage.profondeur)}, ${texteHauteur(d.ouvrage).join(', ')}`, couleur: ROUGE },
+    ...(estGroupe(d.ouvrage) ? [] : [{ s: `Emprise au sol créée : ${m2(im.empriseCm2)} m²`, couleur: ROUGE }]),
     ...(genre === 'ensemble' ? [{ s: 'Cotes de l’ouvrage : voir la feuille de détail.' }] : []),
     ...(approx ? [{ s: '≈ : relevé sur la carte, à mesurer sur place' }] : []),
   ], true, [d.fictif ? 'Terrain inventé.' : 'Fond : cadastre (DGFiP, IGN).']);

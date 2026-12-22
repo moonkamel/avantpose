@@ -35,10 +35,11 @@ export function simplifier(p: Pt[], tolerance: number): Pt[] {
 }
 
 const VENTS = ['est', 'nord-est', 'nord', 'nord-ouest', 'ouest', 'sud-ouest', 'sud', 'sud-est'];
+export const vent = (v: Pt) => VENTS[(Math.round(Math.atan2(v[1], v[0]) / (Math.PI / 4)) + 8) % 8];
 export function murs(contour: Pt[]): Mur[] {
   return cotes(orienter(contour)).map(([a, b], index) => {
     const dir = unite(moins(b, a)), normale: Pt = [dir[1], -dir[0]];
-    return { index, a, b, dir, normale, longueur: Math.round(norme(moins(b, a))), orientation: VENTS[(Math.round(Math.atan2(normale[1], normale[0]) / (Math.PI / 4)) + 8) % 8] };
+    return { index, a, b, dir, normale, longueur: Math.round(norme(moins(b, a))), orientation: vent(normale) };
   });
 }
 

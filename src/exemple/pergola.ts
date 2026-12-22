@@ -1,4 +1,4 @@
-import type { Dossier } from '@/moteur/dossier';
+import { SANS_OBJET, type Dossier } from '@/moteur/dossier';
 import type { Pt } from '@/moteur/geometrie';
 
 const rect = (x: number, y: number, l: number, h: number): Pt[] => [[x, y], [x + l, y], [x + l, y + h], [x, y + h]];
@@ -14,13 +14,13 @@ export function dossierFictif(modif: (d: Dossier) => void = () => {}): Dossier {
       batiments: [rect(500, 1500, 1000, 800), rect(-1500, 1500, 900, 900), rect(2600, 1400, 900, 1000)],
     },
     maison: 0,
-    ouvrage: { type: 'pergola', pose: 'accole', largeur: 400, profondeur: 300, hauteurMur: 280, hauteurJardin: 260, poteaux: 2, structure: 'Aluminium', teinte: 'gris anthracite (RAL 7016)', couverture: 'lames orientables' },
+    ouvrage: { ...SANS_OBJET, type: 'pergola', pose: 'accole', largeur: 400, profondeur: 300, hauteurMur: 280, hauteurJardin: 260, poteaux: 2, structure: 'Aluminium', teinte: 'gris anthracite (RAL 7016)', couverture: 'lames orientables' },
     implantation: { mur: 0, decalage: 100, centre: [1000, 700], angle: 0 },
     mesures: { 3: 600, 1: 1000 }, mesureMaison: null, longueursMurs: { 0: 1000 },
     facade: { hauteurEgout: 300, hauteurFaitage: 620, toit: 'egout', materiaux: 'enduit ton pierre, tuiles brunes', confirmee: true,
       ouvertures: [{ nature: 'porte', x: 190, allege: 0, largeur: 240, hauteur: 215 }, { nature: 'fenetre', x: 700, allege: 95, largeur: 120, hauteur: 120 }] },
-    declarant: { nom: 'EXEMPLE-LEFÈVRE', prenom: 'Zoé Anaïs', naissance: '1980-02-01', communeNaissance: "Saint-Étienne-d'Exemple", departementNaissance: '28', paysNaissance: 'France', numero: '12 bis', voie: 'rue des Tilleuls', codePostal: '28000', commune: 'Exempleville', telephone: '0100000000', email: 'zoe@example.com', accordEmail: true, residence: 'principale', empriseExistante: '86,40' },
-    poseur: '', date: '2026-12-22', fictif: true,
+    declarant: { nom: 'EXEMPLE-LEFÈVRE', prenom: 'Zoé Anaïs', naissance: '1980-02-01', communeNaissance: "Saint-Étienne-d'Exemple", departementNaissance: '28', paysNaissance: 'France', numero: '12 bis', voie: 'rue des Tilleuls', codePostal: '28000', commune: 'Exempleville', telephone: '0100000000', email: 'zoe@example.com', accordEmail: true, residence: 'principale', empriseExistante: '86,40', plancherExistant: '74,20', plancherCree: '' },
+    poseur: '', date: '2026-12-22', fictif: true, mandat: null, lieuSignature: '',
   };
   modif(d);
   return d;

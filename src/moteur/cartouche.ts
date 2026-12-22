@@ -21,10 +21,10 @@ export function cartouche(f: Feuille, d: Dossier, notes: { s: string; couleur?: 
   if (f.echelle) {
     f.texte([a, b + 4.4], `Échelle 1/${f.echelle.toLocaleString('fr-FR').replace(/\s/g, ' ')}`, { taille: 3.8, gras: true });
     // Règle graphique : la plus grande longueur ronde qui tient.
-    const m = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1].find((k) => (k * 1000) / f.echelle <= l - 16)!, w = (m * 1000) / f.echelle;
+    const m = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5].find((k) => (k * 1000) / f.echelle <= l - 16)!, w = (m * 1000) / f.echelle;
     f.trait([[a, b + 8], [a + w, b + 8], [a + w, b + 9.4], [a, b + 9.4]], { ferme: true, ep: 0.18, couche: 4 });
     f.trait([[a, b + 8], [a + w / 2, b + 8], [a + w / 2, b + 9.4], [a, b + 9.4]], { ferme: true, ep: 0.18, fond: NOIR, couche: 4 });
-    f.texte([a, b + 12.4], '0', { taille: 2.4 }); f.texte([a + w, b + 12.4], `${m} m`, { taille: 2.4, ancre: 'middle' });
+    f.texte([a, b + 12.4], '0', { taille: 2.4 }); f.texte([a + w, b + 12.4], `${String(m).replace(".", ",")} m`, { taille: 2.4, ancre: 'middle' });
   }
   if (nord) {
     const cx = a + l - 4, cy = b + 6;

@@ -149,14 +149,15 @@ export function ecrireCote(f: Feuille, p: Pt, q: Pt, s: string, couleur: string,
   return essai ? false : etiquette(f, m, [s], couleur, souples);
 }
 /** Texte horizontal relié à un point par un trait fin. */
-export function etiquette(f: Feuille, c: Pt, lignes: string[], couleur: string, souples: Pt[][] = [], rayon = 6): boolean {
-  for (const obstacles of [souples, []]) for (const taille of [3, 2.6, 2.2]) for (let r = rayon; r < 90; r += 3) for (let k = 0; k < 24; k++) {
+export function etiquette(f: Feuille, c: Pt, lignes: string[], couleur: string, souples: Pt[][] = [], rayon = 6, barrieres: Pt[][] = [], voisinage: Pt[][] = []): boolean {
+  // D'abord sans que le trait traverse un bâtiment ni que le texte morde sur le voisinage.
+  for (const [obstacles, murs] of [[[...souples, ...voisinage], barrieres], [souples, barrieres], [souples, []], [[], []]]) for (const taille of [3, 2.6, 2.2]) for (let r = rayon; r < 90; r += 3) for (let k = 0; k < 24; k++) {
     const t = -Math.PI / 4 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 12), a: Pt = [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)], droite = Math.cos(t) >= 0;
     const st: StyleTexte = { taille, gras: true, couleur, ancre: droite ? 'start' : 'end', fond: true }, h = taille * 1.3;
     const pos = lignes.map((_, i): Pt => [a[0] + (droite ? 1 : -1), a[1] + i * h + 0.27 * taille]);
     if (!lignes.every((s, i) => f.libre(f.coins(pos[i], s, st), obstacles))) continue;
     const trait = ruban(c, a);
-    if ([...f.textes.map((x) => x.coins)].some((o) => seTouchent(trait, o, 0.2))) continue;
+    if ([...f.textes.map((x) => x.coins), ...murs].some((o) => seTouchent(trait, o, 0.2))) continue;
     f.trait([c, a], { couleur, ep: 0.15, couche: 3 }); f.cotes.push(ruban([c[0] + (a[0] - c[0]) * 0.02, c[1] + (a[1] - c[1]) * 0.02], a));
     lignes.forEach((s, i) => f.texte(pos[i], s, st));
     return true;

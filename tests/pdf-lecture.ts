@@ -27,3 +27,8 @@ export async function lireTraits(pdf: Uint8Array, numero = 0): Promise<Trace[]> 
   }
   return r;
 }
+/** Relit les textes d'une page (numérotée à partir de 1), en points depuis le bas. */
+export async function lireTextes(pdf: Uint8Array, page: number) {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs'), t = getDocument({ data: pdf.slice(), verbosity: 0 }), c = await (await (await t.promise).getPage(page)).getTextContent();
+  const r = c.items.flatMap((i) => ('str' in i ? [{ s: i.str, x: i.transform[4] as number, y: i.transform[5] as number, l: i.width, h: i.height }] : [])); await t.destroy(); return r;
+}

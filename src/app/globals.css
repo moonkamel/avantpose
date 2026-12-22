@@ -29,5 +29,7 @@
   .cote-unite{@apply relative}.cote-unite input{padding-right:40px}.cote-unite i{@apply absolute not-italic right-3 top-0 flex items-center h-full pointer-events-none}
   .planche{@apply border-2 border-noir bg-white overflow-auto}
   .planche svg{display:block;width:100%;height:auto}
+  .planche img{display:block;width:100%;height:auto}
+  .planche.grande img{width:1100px;max-width:none}
   .planche.grande svg{width:1100px;max-width:none}
 }

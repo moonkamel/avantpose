@@ -1,5 +1,6 @@
 import type { Dossier } from './dossier';
-import { aire, ajusterMur, appliquerDistances, contient, dedans, distance, limitesProches, milieu, murs, placerAccole, placerIsole, type Mesure, type Mur, type Pt } from './geometrie';
+import { estGroupe } from './ouvrage';
+import { aire, ajusterMur, appliquerDistances, contient, dedans, distance, limitesProches, milieu, murs, plus, placerAccole, placerIsole, type Mesure, type Mur, type Pt } from './geometrie';
 
 export type DistanceLimite = Mesure & { limite: number; confirmee: boolean };
 export type Implante = {
@@ -7,6 +8,7 @@ export type Implante = {
   distances: DistanceLimite[]; versMaison: (Mesure & { confirmee: boolean }) | null;
   problemes: string[]; avertissements: string[]; empriseCm2: number;
 };
+export const NB_LIMITES = (d: Dossier) => (estGroupe(d.ouvrage) ? 1 : 2);
 export const centre = (p: Pt[]): Pt => [p.reduce((s, x) => s + x[0], 0) / p.length, p.reduce((s, x) => s + x[1], 0) / p.length];
 
 /** Place l'ouvrage et rassemble tout ce qui empêche encore de produire le dossier final. */
@@ -16,10 +18,10 @@ export function implanter(d: Dossier): Implante {
   if (maison) for (const [i, l] of Object.entries(d.longueursMurs)) if (murs(maison)[+i]) maison = ajusterMur(maison, +i, l);
   const mur = maison && ouvrage.pose === 'accole' ? murs(maison)[pose.mur] ?? null : null;
   if (ouvrage.pose === 'accole' && !mur) problemes.push('Choisissez la maison et le mur concerné.');
-  const emprise = mur ? placerAccole(mur, pose.decalage, ouvrage.largeur, ouvrage.profondeur) : placerIsole(pose.centre, pose.angle, ouvrage.largeur, ouvrage.profondeur);
+  const emprise = mur ? placerAccole(mur, pose.decalage, ouvrage.largeur, ouvrage.profondeur).map((p) => plus(p, mur.normale, ouvrage.ecart)) : placerIsole(pose.centre, pose.angle, ouvrage.largeur, ouvrage.profondeur);
   if (mur && (pose.decalage < 0 || pose.decalage + ouvrage.largeur > mur.longueur)) problemes.push('L’ouvrage dépasse du mur.');
 
-  const proches = limitesProches(emprise, terrain.contour, maison);
+  const proches = limitesProches(emprise, terrain.contour, maison, NB_LIMITES(d));
   const mesures = Object.fromEntries(proches.filter((x) => d.mesures[x.limite] !== undefined).map((x) => [x.limite, d.mesures[x.limite]]));
   const r = appliquerDistances(emprise, terrain.contour, mesures);
   if (!r.ajuste) problemes.push('Les distances mesurées ne sont pas compatibles avec la forme du terrain. Vérifiez-les.');
@@ -27,7 +29,7 @@ export function implanter(d: Dossier): Implante {
   const apres = new Map(limitesProches(emprise, r.contour, maison, 99).map((x) => [x.limite, x]));
   const distances = proches.map((x) => { const y = apres.get(x.limite) ?? x, m = r.ajuste ? mesures[x.limite] : undefined; return { ...y, d: m ?? Math.round(y.d), confirmee: m !== undefined }; });
   for (const x of distances) if (!x.confirmee) problemes.push(`Distance à la limite ${distances.indexOf(x) + 1} : à mesurer sur place.`);
-  if (proches.length < 2) problemes.push('Moins de deux limites de terrain mesurables. Vérifiez la parcelle.');
+  if (proches.length < NB_LIMITES(d)) problemes.push('Pas assez de limites de terrain mesurables. Vérifiez la parcelle.');
   if (!contient(r.contour, emprise)) problemes.push('L’ouvrage dépasse du terrain.');
 
   let versMaison: Implante['versMaison'] = null;

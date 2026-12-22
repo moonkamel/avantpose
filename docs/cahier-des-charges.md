@@ -1,6 +1,6 @@
 # Avant-Pose, cahier des charges
 
-Version 1.2, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`, puis après la phase 1 (carte, partie 15).
+Version 1.3, 22 décembre 2026. Corrigée après la phase 0, voir `docs/verifications.md`, puis après la phase 1 (carte, partie 15) et avec le plan de la phase 2 (parties 4 et 11).
 
 Les parties 1 à 6 se lisent en dix minutes et décrivent le produit. Les parties 7 à 18 servent à le construire. La partie 21 liste ce que je n'ai pas pu vérifier.
 
@@ -81,7 +81,7 @@ La page est dans `landing/`. Elle a deux entrées : `#poseur` et `#particulier`.
 
 Entre les deux, on prolonge. Cent visites suffisent à écarter une page qui n'intéresse personne, pas à mesurer un taux précis : une page qui convertit réellement 2 % des visiteurs n'atteindrait 5 inscrits que 5 fois sur 100.
 
-Les phases 0 et 1 avancent pendant le test. La suite attend la décision du 17 janvier.
+Les phases 0 et 1 avancent pendant le test. La suite attend la décision du 17 janvier, sauf le lot A de la phase 2 (`docs/plan-phase-2.md`), sans photo ni dépense : exception acceptée le 22 décembre 2026.
 
 ---
 
@@ -286,7 +286,7 @@ La taille et la position viennent de la géométrie, jamais de l'IA.
 4. Sur demande, une IA règle la lumière, les ombres et les matières, uniquement dans une zone autour de l'ouvrage.
 5. On recolle toujours la photo d'origine en dehors de cette zone. Le reste du terrain ne peut donc pas changer.
 6. L'utilisateur compare avec le tracé et valide. Sans validation, pas d'image dans le dossier. Trois essais au maximum.
-7. La page porte la mention « Simulation, image modifiée par IA ». Le règlement européen sur l'IA demande de signaler ce type d'image depuis le 2 août 2026.
+7. La page porte la mention « Simulation, image modifiée par IA » si l'IA est passée, « Simulation, ouvrage dessiné sur la photo » sinon. Le règlement européen sur l'IA demande de signaler ce type d'image depuis le 2 août 2026.
 
 **Choix du modèle** en phase 0, sur 20 photos (10 pergolas, 5 abris, 5 clims) : taille respectée, réalisme, moins de 20 secondes, prix. À comparer via Vercel AI Gateway, prix relevés le 22 décembre : `bytedance/seedream-5.5` (0,02 à 0,035 $), `bfl/flux-3.1-image` (0,015 à 0,03 $), `klingai/kling-image-4.0` (0,063 $), `bfl/flux-3-image` (0,048 à 0,10 $). Plafond : 0,30 $ par dossier.
 

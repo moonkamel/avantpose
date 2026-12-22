@@ -1,23 +1,22 @@
 import { PDFDocument } from '@cantoo/pdf-lib';
 import table from './cerfa-16702-03.json';
-import { m2, metres, NOMS, type Dossier } from './dossier';
+import { m2, type Dossier } from './dossier';
+import { surface } from './cerfa-valeurs';
+import { manquesNotice } from './pages';
+import { description, estGroupe, typeTravaux } from './ouvrage';
 import { implanter } from './implantation';
 
-export function description(d: Dossier): string {
-  const o = d.ouvrage, im = implanter(d), nom = NOMS[o.type].toLowerCase(), une = o.type === 'pergola' ? 'une' : 'un', e = o.type === 'pergola' ? 'e' : '';
-  const ou = im.mur ? `accolé${e} à la façade ${im.mur.orientation} de la maison` : `isolé${e} dans le jardin`;
-  return `Pose d'${une} ${nom} ${ou}.\nLargeur ${metres(o.largeur)}, avancée ${metres(o.profondeur)}, hauteur ${metres(Math.max(o.hauteurMur, o.hauteurJardin))}. `
-    + `Structure : ${o.structure.toLowerCase()} ${o.teinte}, ${o.poteaux} poteaux. Couverture : ${o.couverture}. Emprise au sol créée : ${m2(im.empriseCm2)} m².`;
-}
 function donnees(d: Dossier): Record<string, string | boolean> {
-  const { declarant: q, terrain: t, ouvrage: o } = d, email = q.email.split('@'), r: Record<string, string | boolean> = {
+  const { declarant: q, terrain: t, ouvrage: o } = d, email = q.email.split('@'), groupe = estGroupe(o), A = surface(q.plancherExistant), B = surface(q.plancherCree), abri = o.type === 'abri' && A !== null && B !== null, r: Record<string, string | boolean> = {
     nom: q.nom, prenom: q.prenom, naissance: q.naissance.split('-').reverse().join(''), communeNaissance: q.communeNaissance, departementNaissance: q.departementNaissance, paysNaissance: q.paysNaissance,
     numero: q.numero, voie: q.voie, commune: q.commune, codePostal: q.codePostal, telephone: q.telephone.replace(/\D/g, ''),
     emailGauche: email.length === 2 ? email[0] : '', emailDroite: email.length === 2 ? email[1] : '',
     terrainNumero: t.adresse.numero, terrainVoie: t.adresse.voie, terrainCommune: t.adresse.commune, terrainCodePostal: t.adresse.codePostal,
-    surfaceTotale: String(t.parcelles.reduce((s, p) => s + p.contenance, 0)), description: description(d), typeTravaux: `${NOMS[o.type]} ${o.pose === 'accole' ? 'accolé' : 'isolé'}${o.type === 'pergola' ? 'e' : ''}`,
-    empriseExistante: q.empriseExistante, empriseCreee: m2(o.largeur * o.profondeur), empriseSupprimee: '0',
-    accordEmail: q.accordEmail, isole: o.pose === 'isole', accole: o.pose === 'accole', residencePrincipale: q.residence === 'principale', residenceSecondaire: q.residence === 'secondaire',
+    surfaceTotale: String(t.parcelles.reduce((s, p) => s + p.contenance, 0)), description: description(d, implanter(d)), typeTravaux: typeTravaux(o),
+    empriseExistante: q.empriseExistante, empriseCreee: groupe ? '' : m2(o.largeur * o.profondeur), empriseSupprimee: groupe ? '' : '0',
+    accordEmail: q.accordEmail, isole: o.pose === 'isole', accole: o.pose === 'accole', abri: o.type === 'abri', annexe: o.pose === 'isole' && o.type !== 'abri', residencePrincipale: q.residence === 'principale', residenceSecondaire: q.residence === 'secondaire',
+    ...(abri ? { plancherA: q.plancherExistant, plancherB: q.plancherCree, plancherF: m2((A + B) * 100) } : {}),
+    ...(d.lieuSignature ? { lieu: d.lieuSignature, dateSignature: d.date.split('-').reverse().join('') } : {}),
     dpc1: true, dpc2: true, dpc4: true,
   };
   t.parcelles.slice(0, 3).forEach((p, i) => Object.assign(r, { [`prefixe${i + 1}`]: p.prefixe, [`section${i + 1}`]: p.section, [`numero${i + 1}`]: p.numero, [`surface${i + 1}`]: String(p.contenance) }));
@@ -36,13 +35,15 @@ export function aCompleter(d: Dossier): string[] {
   for (const x of table.textes) {
     const s = String(v[x.cle] ?? '').trim();
     if (s.length > x.max) r.add(`${x.libelle} : trop long pour la case (${x.max} caractères)`);
-    else if (!s && !x.facultatif) r.add(x.libelle);
+    else if (!s && !x.facultatif && x.cle !== 'empriseSupprimee') r.add(x.cle === 'empriseCreee' ? 'Emprise au sol créée et supprimée : demandez à la mairie s’il faut compter le groupe' : x.libelle);
   }
   if (!d.declarant.residence) r.add('Résidence principale ou secondaire');
   if (d.terrain.parcelles.length > 3) r.add('Plus de trois parcelles : joindre l’annexe « Références cadastrales complémentaires »');
   r.add('Certificat d’urbanisme, lotissement, autres situations du terrain (rubrique 3.2) : à cocher si cela vous concerne');
-  r.add('Tableau des surfaces de plancher (rubrique 4.4) : à remplir si la mairie le demande');
-  r.add('Lieu, date et Signature du déclarant (rubrique 7)');
+  if (d.ouvrage.type !== 'abri') r.add('Tableau des surfaces de plancher (rubrique 4.4) : à remplir si la mairie le demande');
+  else if (!v.plancherB) r.add('Surface de plancher existante et créée (rubrique 4.4)');
+  if (!d.lieuSignature) r.add('Lieu, date et Signature du déclarant (rubrique 7)');
+  for (const m of manquesNotice(d)) r.add(m);
   r.add('DPC6, image du projet dans son environnement');
   r.add('DPC7 et DPC8, photos de près et de loin');
   return [...r];

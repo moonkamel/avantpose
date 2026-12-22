@@ -34,7 +34,7 @@ Le cahier des charges fait foi : `docs/cahier-des-charges.md`. Lis-le avant de p
 6. Un plan est un SVG en millimètres de papier, le même à l'écran et dans le PDF (`@cantoo/pdf-lib`, `drawSvg`). Pas de `<pattern>` : il fait planter la bibliothèque. Hachures tracées ligne par ligne.
 7. Noir pour l'existant, rouge pour le projet.
 8. La taille et la position de l'ouvrage sur la photo viennent de la géométrie. L'IA ne touche que la lumière et les matières, dans une zone. En dehors, on recolle la photo d'origine.
-9. Pas d'image dans le dossier sans validation de l'utilisateur ni sans la mention « Simulation, image modifiée par IA ».
+9. Pas d'image dans le dossier sans validation de l'utilisateur ni sans sa mention : « Simulation, image modifiée par IA » si l'IA est passée, « Simulation, ouvrage dessiné sur la photo » sinon.
 
 **Sécurité**
 

@@ -1,6 +1,6 @@
 # Plan de la phase 2 : un dossier complet et réel
 
-À valider avant d'écrire du code. Périmètre : partie 17 du cahier des charges.
+Validé le 22 décembre 2026 : lot A tout de suite, lots B et C après la décision du 17 janvier. Périmètre : partie 17 du cahier des charges.
 
 **À la fin** : un dossier complet pour une pergola, un carport, un abri, une clim ou une pompe à chaleur, avec photos, image du projet, notice et signature. Cinq dossiers réels sont déposés dans cinq communes.
 
@@ -25,6 +25,16 @@ Comptes, paiement, suivi après dépôt, rappels, e-mails envoyés par l'applica
 | 3 | **Notice** d'une page : matériaux, teintes, implantation | Elle ne contient que des données saisies. Une donnée absente est signalée, jamais inventée |
 | 4 | **Relecture, signature, mandat.** Le client relit chaque page, signe au doigt, le PDF porte la date et l'empreinte du document signé. Version à signer sur papier toujours possible | Modifier le dossier après la signature l'annule. Le mandat reste facultatif |
 | 5 | **Trois exemples fictifs** : la pergola complétée, un abri, une clim | Chaque page vous est montrée en image |
+
+**Réalisé le 22 décembre 2026.** 379 tests, 9 parcours au format téléphone et 5 essais sur les vrais services passent. Les trois exemples ont été regardés page par page.
+
+À savoir :
+
+- `npm run exemple` refait les trois exemples, dans `public/exemple-pergola`, `public/exemple-abri` et `public/exemple-clim`.
+- Le mandat attend la relecture d'un juriste.
+- La signature est un tracé avec date et empreinte. Ce n'est pas une signature électronique certifiée par un prestataire. L'acceptation par les mairies n'est pas vérifiée.
+- Pour une clim ou une pompe à chaleur, la case « emprise créée » du Cerfa reste vide et figure dans « à compléter ».
+- Contre une maison, le toit à deux pans avec pointes sur les côtés n'est pas proposé : il verserait l'eau sur le mur.
 
 ### Lot B. Avec les photos
 

@@ -57,7 +57,7 @@ test('de l’adresse au PDF, au téléphone', async ({ page }) => {
   await final(page).click(); await expect(page.getByText('Le PDF est prêt.')).toBeVisible({ timeout: 20000 });
   const [t] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Télécharger le PDF' }).click()]);
   const pdf = await PDFDocument.load(fs.readFileSync(await t.path()));
-  expect(pdf.getPageCount()).toBe(23); // 20 pages de Cerfa, situation, masse, façades
+  expect(pdf.getPageCount()).toBe(24); // 20 pages de Cerfa, situation, masse, façades, notice
   if (process.env.SORTIE) { fs.copyFileSync(await t.path(), `${process.env.SORTIE}/parcours.pdf`); await page.screenshot({ path: `${process.env.SORTIE}/ecran.png`, fullPage: true }); }
   // L'identité du déclarant ne quitte pas l'appareil.
   expect(envois.filter((e) => /LEF|Zo%C3|Zoé|1980/.test(e))).toEqual([]);
@@ -97,4 +97,80 @@ test('pergola isolée : distance à la maison, et brouillon sans la carte', asyn
   await expect(page.getByLabel('De l’ouvrage à la maison')).toBeVisible();
   await page.getByRole('button', { name: 'Voir un brouillon' }).click(); await expect(page.getByText('sans la carte de l’IGN')).toBeVisible({ timeout: 20000 });
   await expect(final(page)).toBeDisabled();
+});
+
+async function terrainEtControles(page: Page) {
+  await page.getByLabel('Adresse du terrain').fill('12 bis rue des Tilleuls'); await page.getByRole('button', { name: adresse.libelle }).click();
+  await page.getByRole('button', { name: 'C’est mon terrain, contrôler' }).click();
+}
+async function client(page: Page) {
+  await page.getByLabel('Nom', { exact: true }).fill('EXEMPLE'); await page.getByLabel('Prénom').fill('Zoé'); await page.getByLabel('Date de naissance').fill('1980-02-01');
+  await page.getByRole('button', { name: 'Habite à l’adresse du terrain' }).click(); await choix(page, 'Principale');
+}
+const accessible = async (page: Page) => {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  expect(await page.locator('button:visible, .choix span:visible, input:not([type=radio]):not([type=checkbox]):visible').evaluateAll((l) => l.map((e) => [e.textContent, e.getBoundingClientRect().height] as const).filter(([, h]) => h < 48))).toEqual([]);
+};
+async function relireEtSigner(page: Page, pages: number) {
+  await page.getByLabel('Fait à').fill('Exempleville'); await page.getByRole('button', { name: 'Relire le dossier' }).click();
+  await expect(page.locator(`[data-relecture="${pages}"]`)).toBeVisible({ timeout: 45000 });
+  await expect(page.locator('[data-signature]')).toHaveCount(0); // pas de signature avant la relecture
+  await page.getByLabel(`J’ai relu les ${pages} pages`).check(); await expect(page.getByRole('button', { name: 'Signer le dossier' })).toBeDisabled();
+  const c = page.locator('[data-signature]'); await c.scrollIntoViewIfNeeded(); const r = (await c.boundingBox())!;
+  await page.mouse.move(r.x + 40, r.y + 110); await page.mouse.down(); for (const [x, y] of [[80, 40], [110, 130], [150, 60], [190, 120], [270, 70]]) await page.mouse.move(r.x + x, r.y + y, { steps: 4 }); await page.mouse.up();
+  await accessible(page);
+  if (process.env.SORTIE) await page.screenshot({ path: `${process.env.SORTIE}/signature.png` });
+  await page.getByRole('button', { name: 'Signer le dossier' }).click();
+  const lien = page.getByRole('link', { name: 'Télécharger le dossier signé' }); await expect(lien).toBeVisible();
+  const [t] = await Promise.all([page.waitForEvent('download'), lien.click()]); return fs.readFileSync(await t.path());
+}
+
+test('abri isolé, avec mandat, relu et signé au doigt', async ({ page }) => {
+  test.setTimeout(100000);
+  const { envois, erreurs } = await ouvrir(page);
+  await choix(page, 'Abri de jardin'); await choix(page, 'Isolé dans le jardin'); await choix(page, 'Oui');
+  await page.getByLabel('Longueur').fill('3'); await page.getByLabel('Profondeur').fill('2,5'); await terrainEtControles(page);
+  await choix(page, 'Deux pans, pointe devant'); await page.getByLabel('Haut du toit').fill('2,4'); await page.getByLabel('Bas du toit').fill('2');
+  await choix(page, 'Bois'); await page.getByLabel('Teinte').fill('chêne clair'); await choix(page, 'Bac acier');
+  await page.getByRole('button', { name: 'Ajouter une porte' }).click(); const porte = page.locator('.note', { hasText: 'Porte 1' }); await choix(page, 'Avant');
+  await porte.getByLabel('Depuis la gauche').fill('1,05'); await porte.getByLabel('Largeur').fill('0,9'); await porte.getByLabel('Hauteur').fill('1,9');
+  // Au départ l'abri touche la maison : on le glisse au fond du jardin, puis on saisit les distances relevées.
+  await expect(page.locator('[data-blocages]')).toContainText('touche la maison');
+  const o = page.locator('[data-ouvrage]'); await o.scrollIntoViewIfNeeded(); const r = (await o.boundingBox())!;
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 10, r.y + r.height / 2 + 75, { steps: 6 }); await page.mouse.up();
+  for (const m of await page.getByLabel(/De l’ouvrage à (la limite|la maison)/).all()) await m.fill((await page.locator(`[id="${await m.getAttribute('aria-describedby')}"]`).textContent())!.match(/(\d+,\d+)/)![1]);
+  await client(page); await page.getByLabel('Nom du poseur').fill('Abris Fictifs');
+  await page.getByLabel('Le poseur dépose le dossier').check(); await expect(page.locator('[data-blocages]')).toContainText('Mandat');
+  await expect(page.getByLabel('Entreprise', { exact: true })).toHaveValue('Abris Fictifs'); await page.getByLabel('Représentée par').fill('Sam Exemple'); await page.getByLabel('Adresse de l’entreprise').fill('1 rue Inventée, 28000 Exempleville');
+  await expect(page.locator('[data-blocages]')).toHaveCount(0); await accessible(page);
+  const signe = await relireEtSigner(page, 25);
+  expect((await PDFDocument.load(signe)).getPageCount()).toBe(25); if (process.env.SORTIE) fs.writeFileSync(`${process.env.SORTIE}/abri-signe.pdf`, signe);
+  expect(envois.filter((e) => /EXEMPLE|Zo%C3|Zoé|1980|Sam/.test(e))).toEqual([]); expect(erreurs).toEqual([]);
+  // La signature survit à un rechargement ; une modification l'annule et efface le document relu.
+  await page.waitForTimeout(600); await page.reload(); await expect(page.getByRole('link', { name: 'Télécharger le dossier signé' })).toBeVisible();
+  await page.getByLabel('Teinte').fill('gris'); await expect(page.getByRole('link', { name: 'Télécharger le dossier signé' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Relire le dossier' })).toBeVisible(); await page.waitForTimeout(600);
+  expect(await page.evaluate(() => new Promise((ok) => { const r = indexedDB.open('avant-pose'); r.onsuccess = () => { const q = r.result.transaction('brouillons').objectStore('brouillons').getAllKeys(); q.onsuccess = () => ok(q.result); }; }))).toEqual(['courant']);
+});
+
+test('clim au mur : du projet au PDF', async ({ page }) => {
+  const { erreurs } = await ouvrir(page);
+  await choix(page, 'Climatisation'); await expect(page.getByText('Contre la maison')).toHaveCount(0); await choix(page, 'Fixé au mur'); await choix(page, 'Oui');
+  await page.getByLabel('Largeur').fill('0,8'); await page.getByLabel('Profondeur').fill('0,35'); await terrainEtControles(page);
+  await page.getByLabel('Hauteur du groupe').fill('0,6'); await page.getByLabel('Hauteur de pose').fill('2,3'); await choix(page, 'Aucun'); await page.getByLabel('Teinte').fill('blanc');
+  await page.locator('.choix label', { hasText: 'sud' }).click(); await page.getByLabel('Vraie longueur du mur').fill('10'); await page.getByLabel('Du coin gauche du mur à l’ouvrage').fill('5,5');
+  const mesures = page.getByLabel(/De l’ouvrage à la limite/); await expect(mesures).toHaveCount(1); await mesures.fill('8,7');
+  await choix(page, 'Pan de toit'); await page.getByLabel('Hauteur du bas du toit').fill('3'); await page.getByLabel('Hauteur du haut du toit').fill('6,2'); await page.getByLabel('Matériaux de la maison').fill('enduit ton pierre'); await page.getByLabel(/Aucune porte|ni porte ni fenêtre/).check();
+  await client(page); await expect(page.locator('[data-blocages]')).toHaveCount(0); await accessible(page);
+  await final(page).click(); await expect(page.getByText('Le PDF est prêt.')).toBeVisible({ timeout: 20000 });
+  const [t] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Télécharger le PDF' }).click()]);
+  expect((await PDFDocument.load(fs.readFileSync(await t.path()))).getPageCount()).toBe(26); if (process.env.SORTIE) fs.copyFileSync(await t.path(), `${process.env.SORTIE}/clim.pdf`);
+  expect(erreurs).toEqual([]);
+});
+
+test('pompe à chaleur non visible : rien à déposer, pas de dossier', async ({ page }) => {
+  await ouvrir(page);
+  await choix(page, 'Pompe à chaleur'); await choix(page, 'Posé au sol'); await page.locator('.choix label', { hasText: /^Non$/ }).first().click(); await page.locator('.choix label', { hasText: /^Oui$/ }).last().click();
+  await page.getByLabel('Largeur').fill('1,1'); await page.getByLabel('Profondeur').fill('0,4'); await terrainEtControles(page);
+  await expect(page.locator('[data-issue=aucune]')).toBeVisible(); await expect(page.getByRole('heading', { name: 'Le groupe extérieur' })).toHaveCount(0);
 });

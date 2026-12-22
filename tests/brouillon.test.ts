@@ -48,3 +48,45 @@ describe('modifier', () => {
   });
   it('changer de maison efface les longueurs de murs', () => expect(modifier(plein(), { maison: null }).longueursMurs).toEqual({}));
 });
+
+const abri = (): Brouillon => ({ ...modifier(plein(), { type: 'abri' }), pose: 'isole', largeur: 300, profondeur: 250, hauteurMur: 240, hauteurJardin: 200, toitAbri: 'pignon', structure: 'Bois', teinte: 'chêne clair', couverture: 'bac acier', maison: 0, centre: [1500, 475], mesures: { 0: 350, 1: 350 }, mesureMaison: 900,
+  ouverturesAbri: [{ face: 'avant', nature: 'porte', x: 105, allege: 0, largeur: 90, hauteur: 190 }] });
+const clim = (): Brouillon => ({ ...modifier(plein(), { type: 'clim' }), largeur: 80, profondeur: 35, hauteurMur: 60, fixation: 'mur', pied: 230, habillage: 'sans habillage', teinte: 'blanc', mur: 0, decalage: 550, mesures: { 1: 870 }, longueursMurs: { 0: 1000 } });
+describe('abri', () => {
+  it('complet : final permis', () => { const b = bilan(abri()); expect(b.blocages).toEqual([]); expect(b.final).toBe(true); });
+  it.each([
+    ['toit non choisi', { toitAbri: null }], ['bas du toit plus haut que le haut', { hauteurJardin: 300 }], ['ni porte ni « aucune »', { ouverturesAbri: [] }],
+    ['porte plus haute que le mur', { ouverturesAbri: [{ face: 'avant' as const, nature: 'porte' as const, x: 105, allege: 0, largeur: 90, hauteur: 210 }] }],
+    ['fenêtre qui sort du côté', { ouverturesAbri: [{ face: 'gauche' as const, nature: 'fenetre' as const, x: 200, allege: 90, largeur: 90, hauteur: 60 }] }],
+    ['surface de plancher plus grande que l’emprise', { declarant: { ...abri().declarant, plancherExistant: '80', plancherCree: '9' } }],
+  ])('%s : final bloqué', (_, m) => expect(bilan({ ...abri(), ...m }).final).toBe(false));
+  it('toit plat : une seule hauteur suffit', () => expect(bilan({ ...abri(), toitAbri: 'plat', hauteurJardin: null }).final).toBe(true));
+  it('toit qui verse l’eau vers la maison : bloqué contre un mur, permis isolé', () => {
+    const m = /verse l’eau/; expect(bilan({ ...abri(), toitAbri: 'deux_pans' }).blocages.join()).not.toMatch(m); expect(bilan({ ...abri(), toitAbri: 'deux_pans', pose: 'accole', mur: 0, decalage: 100 }).blocages.join()).toMatch(m);
+  });
+  it('5 m² isolé : rien à déposer', () => expect(bilan({ ...abri(), profondeur: 166 }).resultat?.issue).toBe('aucune'));
+});
+describe('clim et pompe à chaleur', () => {
+  it('clim en façade : déclaration, final permis, sans autre question', () => { const b = bilan(clim()); expect(b.blocages).toEqual([]); expect(b.final).toBe(true); });
+  it('clim au sol : la réponse sur l’aspect décide', () => {
+    const sol = { ...clim(), fixation: 'sol' as const, pied: null, ecart: 30 };
+    expect(bilan(sol).resultat).toBeNull(); expect(bilan({ ...sol, aspectModifie: false }).resultat?.issue).toBe('aucune'); expect(bilan({ ...sol, aspectModifie: true }).resultat?.issue).toBe('declaration');
+  });
+  it('pompe à chaleur : la visibilité décide', () => {
+    const pac = { ...clim(), type: 'pac' as const };
+    expect(bilan(pac).resultat).toBeNull(); expect(bilan({ ...pac, visible: false }).resultat?.issue).toBe('aucune'); expect(bilan({ ...pac, visible: true }).final).toBe(true);
+  });
+  it.each([['hauteur de pose manquante', { pied: null }], ['groupe plus haut que le mur', { pied: 280 }], ['habillage manquant', { habillage: '' }], ['écart au mur manquant', { fixation: 'sol' as const, aspectModifie: true, pied: null, ecart: null }]])('%s : final bloqué', (_, m) => expect(bilan({ ...clim(), ...m }).final).toBe(false));
+});
+describe('changer de projet, signer', () => {
+  it('changer de type efface les dimensions et les matériaux du précédent', () => { const b = modifier(plein(), { type: 'abri' }); expect([b.largeur, b.hauteurMur, b.structure, b.couverture]).toEqual([null, null, '', '']); });
+  it('une hauteur non saisie n’est jamais supposée', () => expect(bilan({ ...plein(), hauteurMur: null, hauteurJardin: null }).dossier!.ouvrage.hauteurMur).toBe(0));
+  it('toute modification annule la signature', () => {
+    const signe = { ...plein(), signature: { empreinte: 'x', le: '2026-12-22T10:00:00Z', trace: [[[0, 0], [1, 0.1]]] as [number, number][][] } };
+    expect(modifier(signe, { teinte: 'blanc' }).signature).toBeNull(); expect(modifier(signe, { poseur: 'X' }).signature).toBeNull(); expect(modifier(signe, { teinte: 'gris' }).signature).not.toBeNull();
+  });
+  it('mandat demandé mais incomplet : final bloqué', () => {
+    expect(bilan({ ...plein(), veutMandat: true }).final).toBe(false);
+    expect(bilan({ ...plein(), veutMandat: true, mandataire: { nom: 'Pergolas Fictives', representant: 'Sam Exemple', adresse: '1 rue Inventée, 28000 Exempleville' }, declarant: { ...plein().declarant, nom: 'EXEMPLE', prenom: 'Zoé' } }).final).toBe(true);
+  });
+});
